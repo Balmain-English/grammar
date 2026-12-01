@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gradable Adjectives Revision</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one narrow column, rules reminder, four parts, score at end */
+:root{--bg:#f3f6f8;--card:#fff;--fg:#17242f;--mute:#546674;--line:#cdd8e0;--accent:#1c5d99;--on:#fff;--ok:#17693f;--okbg:#e3f3ea;--no:#a83232;--nobg:#fbe9e9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101820;--card:#18232d;--fg:#e8eef3;--mute:#9fb0bd;--line:#32434f;--accent:#7bb6ee;--on:#0c1620;--ok:#7fd6a6;--okbg:#153326;--no:#ff9d9d;--nobg:#3a1f23;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101820;--card:#18232d;--fg:#e8eef3;--mute:#9fb0bd;--line:#32434f;--accent:#7bb6ee;--on:#0c1620;--ok:#7fd6a6;--okbg:#153326;--no:#ff9d9d;--nobg:#3a1f23;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+main{max-width:660px;margin:0 auto}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:1.15rem;margin:32px 0 4px}
+p{margin:0 0 10px}.mute{color:var(--mute)}
+details,.q,.end{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--accent);border-radius:6px;padding:7px 16px;cursor:pointer}
+button.go{background:var(--accent);color:var(--on)}
+button:disabled{cursor:default;border-color:var(--line)}
+input{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:7px 10px;flex:1 1 240px;min-width:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+button.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{margin:10px 0 0;padding:8px 10px;border-radius:6px}
+.fb.right{background:var(--okbg);color:var(--ok)}.fb.wrong{background:var(--nobg);color:var(--no)}
+.end{text-align:center;margin-top:28px}.score{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body style="margin:0">
+<main>
+<h1>Gradable and non-gradable adjectives</h1>
+<p class="mute">B1–B2 revision. Each attempt draws 20 questions at random from a pool of 100. You get feedback after each answer.</p>
+<details><summary>Quick reminder of the rules</summary>
+<p><b>Gradable</b> (cold, tired, funny): a bit, quite, very, extremely.</p>
+<p><b>Absolute</b> (finished, impossible, destroyed): absolutely, totally, completely.</p>
+<p><b>Extreme</b> (freezing, exhausted, delicious): absolutely, really.</p></details>
+<div id="quiz"></div>
+<div class="end"><p class="score" id="score" aria-live="polite"></p><p id="msg" class="mute"></p><button class="go" id="reset">New set of questions</button></div>
+</main>
+<script>
+// Question bank: 30 + 20 + 25 + 25 = 100
+const WHY={g:"is gradable.",a:"is an absolute adjective.",e:"is an extreme adjective."};
+// A: sentence | adjective | type | correct | wrong
+const A=`I'm ___ tired, but I can keep working.|tired|g|a bit|absolutely
+That hotel is ___ expensive.|expensive|g|extremely|absolutely
+She was ___ angry when she found out.|angry|g|very|absolutely
+The second half of the film was ___ boring.|boring|g|a bit|absolutely
+These shoes were ___ cheap, so I bought two pairs.|cheap|g|very|absolutely
+It can be ___ cold here in January.|cold|g|extremely|absolutely
+His new flat is ___ small, but he likes it.|small|g|a bit|absolutely
+The museum was ___ interesting.|interesting|g|very|absolutely
+This exercise is ___ difficult.|difficult|g|very|absolutely
+Can you open a window? It's ___ hot in here.|hot|g|a bit|absolutely
+The last question was ___ impossible.|impossible|a|completely|very
+His behaviour at the meeting was ___ unacceptable.|unacceptable|a|totally|very
+My homework is ___ finished.|finished|a|completely|very
+The village was ___ destroyed by the storm.|destroyed|a|totally|very
+Thank you for the present. It's ___ perfect!|perfect|a|absolutely|very
+The rain came and our picnic was ___ ruined.|ruined|a|completely|a bit
+Is it ___ necessary to leave so early?|necessary|a|absolutely|very
+The plant is ___ dead. We forgot to water it.|dead|a|completely|a bit
+Children under five can travel ___ free.|free|a|completely|very
+His explanation was ___ acceptable to the manager.|acceptable|a|totally|very
+Your mum's chocolate cake was ___ delicious.|delicious|e|absolutely|a bit
+Be careful! That water is ___ boiling.|boiling|e|absolutely|very
+Did you see the match? It was ___ amazing!|amazing|e|absolutely|very
+After the long flight we were ___ exhausted.|exhausted|e|absolutely|a bit
+Put your coat on. It's ___ freezing outside.|freezing|e|absolutely|very
+The elephant at the zoo was ___ enormous.|enormous|e|absolutely|very
+The food on the plane was ___ awful.|awful|e|absolutely|a bit
+The view from the top was ___ gorgeous.|gorgeous|e|absolutely|very
+The storm last night was ___ terrifying.|terrifying|e|absolutely|a bit
+The kitten's paws are ___ tiny.|tiny|e|absolutely|very`.split("\n").map(l=>{const [t,k,y,r,w]=l.split("|");return {t,k,opts:[r,w],ans:r,why:k[0].toUpperCase()+k.slice(1)+" "+WHY[y]}});
+// B: adjective | type
+const B="angry g,big g,cheap g,funny g,old g,interesting g,frightening g,acceptable a,necessary a,impossible a,perfect a,finished a,dead a,ruined a,gorgeous e,excellent e,ancient e,terrible e,fascinating e,freezing e".split(",").map(x=>{const [k,y]=x.split(" ");const names={g:"Gradable",a:"Absolute",e:"Extreme"};return {t:k,k,opts:Object.values(names),ans:names[y],why:k[0].toUpperCase()+k.slice(1)+" "+WHY[y]}});
+// C: sentence | everyday adjective | accepted words (first is the model)
+const C=`They live in a VERY BIG house.|big|enormous
+I was VERY TIRED after the night shift.|tired|exhausted
+It's VERY COLD in this office.|cold|freezing
+The weather on holiday was VERY BAD.|bad|awful,appalling,atrocious,abysmal
+The documentary was VERY INTERESTING.|interesting|fascinating
+Don't touch the pan. It's VERY HOT.|hot|boiling,burning,baking
+Our hotel room was VERY SMALL.|small|tiny
+The soup was VERY TASTY.|tasty|delicious
+We visited a VERY OLD temple.|old|ancient
+The horror film was VERY FRIGHTENING.|frightening|terrifying
+The service at the restaurant was VERY GOOD.|good|excellent,exceptional
+She looked VERY BEAUTIFUL in that dress.|beautiful|gorgeous
+His jokes are VERY FUNNY.|funny|hilarious,hysterical
+Dad was VERY ANGRY about the broken window.|angry|furious,fuming
+Your boots are VERY DIRTY.|dirty|filthy
+What's for dinner? I'm VERY HUNGRY.|hungry|starving,famished
+She was VERY HAPPY with her exam results.|happy|thrilled,delighted,ecstatic,overjoyed
+The little boy was VERY SCARED of the dog.|scared|terrified,petrified
+The kitchen was VERY CLEAN.|clean|spotless,sparkling
+I forgot my umbrella and got VERY WET.|wet|soaked,drenched,saturated
+The train was VERY CROWDED this morning.|crowded|packed,jammed,crammed
+He felt VERY SAD after his team lost.|sad|miserable,devastated,heartbroken
+We were VERY SURPRISED by the news.|surprised|astonished,amazed,astounded
+My sister is VERY CLEVER.|clever|brilliant
+The music at the party was VERY LOUD.|loud|deafening`.split("\n").map(l=>{const [t,k,w]=l.split("|");const all=w.split(",");const m=all[0];const accept=all.filter(x=>x[0]===m[0]);return {t:t+" → "+m[0]+"…",k:m,base:k,accept,model:m,why:m[0].toUpperCase()+m.slice(1)+" means very "+k+"."}});
+// D: frame (# = modifier + adjective) | wrong modifier | adjective | type | partner adjective
+const MODS={g:["","a bit","a little","quite","pretty","really","very","extremely"],a:["","absolutely","totally","completely"],e:["","absolutely","really"]};
+const D=`It was # last night.|very|freezing|e|cold
+The comedian was #.|absolutely|funny|g|hilarious
+My project is #.|very|finished|a|
+After the marathon, she was #.|a bit|exhausted|e|tired
+The old bridge was # in the flood.|extremely|destroyed|a|
+This curry is #.|very|delicious|e|tasty
+The test was #.|very|impossible|a|
+My new neighbours' garden is #.|very|enormous|e|big
+I thought the lesson was #.|absolutely|boring|g|
+The sea was #, so we couldn't swim.|a bit|freezing|e|cold
+The tickets for the concert were #.|absolutely|expensive|g|
+His rudeness was #.|very|unacceptable|a|
+The acrobats were #.|very|amazing|e|
+Our holiday was # by the weather.|very|ruined|a|
+My grandfather's watch is #.|absolutely|old|g|ancient
+The journey home was #.|very|awful|e|bad
+The mouse we saw was #.|extremely|tiny|e|small
+Her answer was #.|very|perfect|a|
+I'm # after work today.|absolutely|tired|g|exhausted
+The castle we visited was #.|very|ancient|e|old
+The phone battery is #.|very|dead|a|
+It's # in this room. Please turn off the heating.|very|boiling|e|hot
+The water in the pool was #.|absolutely|cold|g|freezing
+The film's ending was #.|very|terrifying|e|frightening
+The dress she wore was #.|a bit|gorgeous|e|`.split("\n").map(l=>{const [f,bad,k,y,p]=l.split("|");
+const fill=x=>f.replace("#",x.trim());
+let list=MODS[y].map(m=>fill(m+" "+k));
+if(p){const other=y==="g"?"e":"g";list=list.concat(MODS[other].filter(m=>m).map(m=>fill(m+" "+p)))}
+const model=fill((y==="a"?"completely ":y==="e"?"absolutely ":"really ")+k);
+return {t:fill(bad+" "+k),k,accept:list,model,why:k[0].toUpperCase()+k.slice(1)+" "+WHY[y]+" Don't use \""+bad+"\" with it."}});
+const parts=[
+["A. Choose the correct modifier","Tap the correct word.","pick",A,6],
+["B. Which type of adjective?","Is it gradable, absolute or extreme?","pick",B,4],
+["C. Use an extreme adjective","Type one word to replace the words in capitals. The first letter is given.","word",C,5],
+["D. Correct the mistake","Each sentence has one mistake. Edit the sentence, then check it.","fix",D,5]];
+// Fisher-Yates (Durstenfeld) shuffle, on a copy
+function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// Draw each part at random, using each adjective only once per attempt
+function draw(){const used=new Set();
+// C and D first so their answers are not given away by A and B
+const sets=[];for(const i of [2,3,0,1]){const [, , ,pool,size]=parts[i];sets[i]=[];for(const q of shuffle(pool)){if(sets[i].length===size)break;const keys=[q.k,q.base].filter(Boolean);if(keys.some(k=>used.has(k)))continue;keys.forEach(k=>used.add(k));sets[i].push(q)}}
+return sets}
+function norm(s){return s.toLowerCase().replace(/[’']s\b/g," is").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+let done=0,score=0,n=0;
+const quiz=document.getElementById("quiz");
+function total(){
+document.getElementById("score").textContent=score+" / 20 correct";
+document.getElementById("msg").textContent=done<20?done+" of 20 answered":score>=17?"Excellent work.":score>=12?"Good. Look again at the ones you missed.":"Read the rules reminder, then try again."}
+function mark(box,ok,text){done++;if(ok)score++;const f=el("p","fb "+(ok?"right":"wrong"),(ok?"✓ Correct. ":"✗ Not quite. ")+text);f.setAttribute("role","status");box.append(f);total()}
+function build(){
+quiz.textContent="";done=score=n=0;
+const sets=draw();
+for(const [p,[title,help,type]] of parts.entries()){
+quiz.append(el("h2","",title),el("p","mute",help));
+for(const q of sets[p]){
+const box=el("div","q"),row=el("div","row"),id="q"+(++n);
+box.append(el("div","",n+". "+q.t.replace("___","_____")),row);
+if(type==="pick"){
+const why=q.why,opts=type==="pick"&&p===0?shuffle(q.opts):q.opts,a=opts.indexOf(q.ans);
+const bs=opts.map((o,i)=>{const b=el("button","",o);b.type="button";b.onclick=()=>{bs.forEach(x=>x.disabled=true);b.className=i===a?"right":"wrong";bs[a].className="right";mark(box,i===a,(i===a?"":"Answer: "+opts[a]+". ")+why)};row.append(b);return b});
+}else{
+const {t:start,accept,model,why}=q;
+const inp=el("input"),b=el("button","go","Check");inp.id=id;inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","off");inp.setAttribute("aria-label","Answer to question "+n);
+if(type==="fix")inp.value=start;
+const check=()=>{if(b.disabled)return;let v=norm(inp.value);if(!v||(type==="fix"&&v===norm(start))){inp.focus();return}
+if(type==="word")v=v.replace(/^an? /,"").replace(/ house$/,"");
+const ok=accept.map(norm).includes(v);inp.disabled=b.disabled=true;mark(box,ok,(ok?"":"Model answer: "+model+" ")+(ok?why:"– "+why))};
+b.onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()};row.append(inp,b)}
+quiz.append(box)}}
+total()}
+document.getElementById("reset").onclick=()=>{build();scrollTo(0,0)};
+build();
+</script>
+</body>
+</html>
