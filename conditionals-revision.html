@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Third and Mixed Conditionals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one narrow column, rules reminder, four parts, score at end */
+:root{--bg:#f3f6f8;--card:#fff;--fg:#17242f;--mute:#546674;--line:#cdd8e0;--accent:#1c5d99;--on:#fff;--ok:#17693f;--okbg:#e3f3ea;--no:#a83232;--nobg:#fbe9e9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101820;--card:#18232d;--fg:#e8eef3;--mute:#9fb0bd;--line:#32434f;--accent:#7bb6ee;--on:#0c1620;--ok:#7fd6a6;--okbg:#153326;--no:#ff9d9d;--nobg:#3a1f23;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101820;--card:#18232d;--fg:#e8eef3;--mute:#9fb0bd;--line:#32434f;--accent:#7bb6ee;--on:#0c1620;--ok:#7fd6a6;--okbg:#153326;--no:#ff9d9d;--nobg:#3a1f23;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+main{max-width:660px;margin:0 auto}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:1.15rem;margin:32px 0 4px}
+p{margin:0 0 10px}.mute{color:var(--mute)}
+details,.q,.end{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--accent);border-radius:6px;padding:7px 16px;cursor:pointer}
+button.go{background:var(--accent);color:var(--on)}
+button:disabled{cursor:default;border-color:var(--line)}
+input{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:7px 10px;flex:1 1 240px;min-width:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+button.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{margin:10px 0 0;padding:8px 10px;border-radius:6px}
+.fb.right{background:var(--okbg);color:var(--ok)}.fb.wrong{background:var(--nobg);color:var(--no)}
+.end{text-align:center;margin-top:28px}.score{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+.stack{flex-direction:column}.stack button{text-align:left}
+</style>
+</head>
+<body style="margin:0">
+<main>
+<h1>Third and mixed conditionals</h1>
+<p class="mute">B1–B2 revision. Each attempt draws 20 questions at random from a pool of 80. You get feedback after each answer.</p>
+<details><summary>Quick reminder of the rules</summary>
+<p>We use these to imagine something different from what really happened or what is really true.</p>
+<p><b>Past situation, past result:</b> If I had left earlier, I would have caught the train.</p>
+<p><b>Past situation, result now:</b> If I had studied medicine, I would be a doctor now.</p>
+<p><b>General situation now, past result:</b> If I were more organised, I wouldn't have missed the deadline.</p></details>
+<div id="quiz"></div>
+<div class="end"><p class="score" id="score" aria-live="polite"></p><p id="msg" class="mute"></p><button class="go" type="button" id="reset">New set of questions</button></div>
+</main>
+<script>
+const DATA={"A": "If she ___ earlier, she would have caught the train.|had left|would have left|has left|t\nIf I ___ your message yesterday, I would have replied.|had seen|would have seen|have seen|t\nIf they ___ a map, they wouldn't have got lost last night.|had taken|would have taken|have taken|t\nIf we ___ the tickets last week, we would have saved money.|had booked|would have booked|have booked|t\nIf he ___ harder, he would have passed last year's exam.|had studied|would have studied|has studied|t\nIf you ___ me about the party, I would have come.|had told|would have told|have told|t\nIf it ___ so heavily on Saturday, we would have had a picnic.|hadn't rained|wouldn't have rained|hasn't rained|t\nI would have made a cake if I ___ you were coming yesterday.|had known|would have known|have known|t\nThe vase wouldn't have broken if you ___ careful.|had been|would have been|have been|t\nIf I ___ my alarm this morning, I wouldn't have been late.|had set|would have set|have set|t\nIf he ___ medicine at university, he would be a doctor now.|had studied|would study|has studied|p\nIf I ___ breakfast this morning, I wouldn't be hungry now.|had eaten|would eat|have eaten|p\nIf she ___ that job last year, she would be living in Rome now.|had accepted|would accept|has accepted|p\nIf we ___ the map, we wouldn't be lost now.|had brought|would bring|have brought|p\nIf you ___ to bed earlier last night, you wouldn't be so tired now.|had gone|would go|have gone|p\nIf I ___ more organised, I wouldn't have missed yesterday's deadline.|were|would be|am|n\nIf he ___ French, he would have understood the waiter last night.|spoke|would speak|speaks|n\nIf she ___ afraid of flying, she would have joined us in Japan last year.|weren't|wouldn't be|isn't|n\nIf I ___ how to swim, I would have jumped into the lake with them yesterday.|knew|would know|know|n\nIf they ___ dogs, they would have offered to look after ours last week.|liked|would like|like|n", "B": "If we had left at six, we ___ the start of the film last night.|would have seen|would see|will see|t\nIf she had asked me yesterday, I ___ her.|would have helped|would help|will help|t\nIf you had worn a coat, you ___ cold on the walk yesterday.|wouldn't have got|wouldn't get|won't get|t\nIf they had played better, they ___ the match on Sunday.|would have won|would win|will win|t\nIf I had had your number, I ___ you last week.|would have called|would call|will call|t\nIf he had driven more slowly, he ___ the accident last month.|wouldn't have had|wouldn't have|won't have|t\nI ___ the bus this morning if I had run.|would have caught|would catch|will catch|t\nIf the shop had been open yesterday, we ___ some milk.|would have bought|would buy|will buy|t\nIf I had saved my work, I ___ it all last night.|wouldn't have lost|wouldn't lose|won't lose|t\nIf you had invited Sam, he ___ to your party last Friday.|would have come|would come|will come|t\nIf I had taken that job in 2020, I ___ in London now.|would be living|had lived|will be living|p\nIf she had practised as a child, she ___ the piano well now.|would play|had played|will play|p\nIf we had booked a table, we ___ in this queue now.|wouldn't be standing|hadn't stood|won't be standing|p\nIf he hadn't spent all his money last week, he ___ some now.|would have|had had|will have|p\nIf I hadn't broken my leg last month, I ___ football today.|would be playing|had played|will be playing|p\nIf I weren't so shy, I ___ to her at the party last night.|would have spoken|would speak|will speak|n\nIf he were a careful person, he ___ his keys yesterday.|wouldn't have lost|wouldn't lose|won't lose|n\nIf she liked seafood, she ___ the prawns last night.|would have tried|would try|will try|n\nIf I had a car, I ___ you to the airport yesterday.|would have driven|would drive|will drive|n\nIf we lived nearer, we ___ you in hospital last week.|would have visited|would visit|will visit|n", "C": "If I ___ the weather forecast yesterday, I would have taken an umbrella.|check|had checked|i\nIf she ___ the bus last night, she wouldn't have walked home.|not, miss|had not missed|i\nIf they ___ us earlier, we would have waited for them.|phone|had phoned|i\nIf you ___ the instructions, you wouldn't have made that mistake.|read|had read|i\nWe would have won the game if our best player ___ ill last week.|not, be|had not been|i\nIf he ___ his wallet at home, he would have paid for lunch yesterday.|not, leave|had not left|i\nIf I ___ my glasses this morning, I would be able to read this now.|not, forget|had not forgotten|i\nIf we ___ the heating on earlier, the house would be warm now.|turn|had turned|i\nIf you had driven yesterday, we ___ on time.|would, arrive|would have arrived|t\nIf he had seen the step, he ___ over it last night.|would, not, fall|would not have fallen|t\nIf I had had more time on Monday, I ___ the report.|would, finish|would have finished|t\nIf she had worn sun cream yesterday, she ___ burnt.|would, not, get|would not have got|t\nIf they had asked us last week, we ___ yes.|would, say|would have said|t\nIf I had learnt to cook as a child, I ___ a good cook now.|would, be|would be|p\nIf he had not stayed up so late, he ___ so tired now.|would, not, feel|would not feel|p\nIf we had bought that house years ago, we ___ near the sea now.|would, live|would live|p\nIf she had not moved abroad last year, she ___ here with us today.|would, be|would be|p\nIf I were taller, I ___ the top shelf when I tried yesterday.|would, reach|would have reached|n\nIf he weren't so lazy, he ___ his room last weekend.|would, tidy|would have tidied|n\nIf I liked horror films, I ___ to the cinema with you last night.|would, go|would have gone|n", "D": "I didn't set an alarm, so I was late.|If I had set an alarm, I wouldn't have been late.|If I hadn't set an alarm, I would have been late.|If I would have set an alarm, I wouldn't have been late.\nShe didn't study, so she failed the test.|If she had studied, she wouldn't have failed the test.|If she hadn't studied, she would have failed the test.|If she has studied, she wouldn't have failed the test.\nWe missed the train because we left late.|If we hadn't left late, we wouldn't have missed the train.|If we had left late, we would have missed the train.|If we wouldn't have left late, we wouldn't have missed the train.\nHe didn't wear a helmet, so he hurt his head.|If he had worn a helmet, he wouldn't have hurt his head.|If he hadn't worn a helmet, he would have hurt his head.|If he had worn a helmet, he won't have hurt his head.\nI didn't know it was your birthday, so I didn't buy a present.|If I had known it was your birthday, I would have bought a present.|If I hadn't known it was your birthday, I wouldn't have bought a present.|If I would have known it was your birthday, I had bought a present.\nThey got lost because they didn't take a map.|If they had taken a map, they wouldn't have got lost.|If they hadn't taken a map, they would have got lost.|If they have taken a map, they wouldn't have got lost.\nIt rained, so we cancelled the barbecue.|If it hadn't rained, we wouldn't have cancelled the barbecue.|If it had rained, we would have cancelled the barbecue.|If it wouldn't have rained, we hadn't cancelled the barbecue.\nYou didn't water the plant, so it died.|If you had watered the plant, it wouldn't have died.|If you hadn't watered the plant, it would have died.|If you watered the plant, it wouldn't had died.\nI didn't save any money, so I'm poor now.|If I had saved some money, I wouldn't be poor now.|If I hadn't saved any money, I would be poor now.|If I would save some money, I hadn't been poor now.\nHe didn't take his medicine, so he is ill now.|If he had taken his medicine, he wouldn't be ill now.|If he hadn't taken his medicine, he would be ill now.|If he has taken his medicine, he wouldn't be ill now.\nI stayed up late last night, so I'm tired today.|If I hadn't stayed up late, I wouldn't be tired today.|If I had stayed up late, I would be tired today.|If I wouldn't have stayed up late, I won't be tired today.\nShe moved to Spain years ago, so she speaks Spanish now.|If she hadn't moved to Spain, she wouldn't speak Spanish now.|If she had moved to Spain, she would speak Spanish now.|If she doesn't move to Spain, she hadn't spoken Spanish now.\nWe didn't buy petrol, so we are stuck here now.|If we had bought petrol, we wouldn't be stuck here now.|If we hadn't bought petrol, we would be stuck here now.|If we would buy petrol, we hadn't been stuck here now.\nI lost my phone yesterday, so I can't call him now.|If I hadn't lost my phone, I could call him now.|If I had lost my phone, I couldn't call him now.|If I haven't lost my phone, I can have called him now.\nI'm afraid of heights, so I didn't climb the tower yesterday.|If I weren't afraid of heights, I would have climbed the tower.|If I were afraid of heights, I wouldn't have climbed the tower.|If I wouldn't be afraid of heights, I had climbed the tower.\nHe is very forgetful, so he missed the meeting last week.|If he weren't so forgetful, he wouldn't have missed the meeting.|If he were very forgetful, he would have missed the meeting.|If he isn't so forgetful, he wouldn't had missed the meeting.\nShe doesn't speak German, so she didn't get the job last month.|If she spoke German, she would have got the job.|If she didn't speak German, she wouldn't have got the job.|If she would speak German, she had got the job.\nI don't have a car, so I didn't give them a lift last night.|If I had a car, I would have given them a lift.|If I didn't have a car, I wouldn't have given them a lift.|If I would have a car, I had given them a lift.\nWe live far away, so we didn't visit you last weekend.|If we didn't live so far away, we would have visited you.|If we lived far away, we wouldn't have visited you.|If we don't live so far away, we would had visited you.\nHe isn't a patient person, so he shouted at the waiter yesterday.|If he were a patient person, he wouldn't have shouted at the waiter.|If he weren't a patient person, he would have shouted at the waiter.|If he would be a patient person, he hadn't shouted at the waiter."};
+const WHY={
+t:"Past situation, past result: if + had + past participle, would have + past participle.",
+p:"Past situation, result now: if + had + past participle, would + verb.",
+n:"Situation true in general now, past result: if + past simple, would have + past participle.",
+i:"The if-part is about a past action: had + past participle."};
+const rows=s=>s.trim().split("\n").map(l=>l.split("|"));
+const pick=s=>rows(s).map(([t,r,w,x,y])=>({t,opts:[r,w,x],ans:r,why:WHY[y]}));
+const A=pick(DATA.A),B=pick(DATA.B);
+const C=rows(DATA.C).map(([t,cue,ans,y])=>{const accept=[ans];if(ans.includes(" got"))accept.push(ans.replace(" got"," gotten"));return {t:t+" ("+cue+")",accept,model:ans,why:WHY[y]}});
+const D=rows(DATA.D).map(([t,r,w,x],i)=>({t,opts:[r,w,x],ans:r,why:WHY[i<8?"t":i<14?"p":"n"]}));
+const parts=[
+["A. Complete the if-part","Tap the correct verb form.","pick",A,5],
+["B. Complete the result","Tap the correct verb form. Look for words that show the time.","pick",B,5],
+["C. Write the verb form","Use the words in brackets. In an if-part about the past, use had + past participle. In a result, use would + verb for now, or would have + past participle for the past.","word",C,5],
+["D. Match the situation","Read what really happened. Tap the sentence that has the correct meaning and grammar.","pick",D,5]];
+// Fisher-Yates (Durstenfeld) shuffle, on a copy
+function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function draw(){return parts.map(p=>shuffle(p[3]).slice(0,p[4]))}
+function norm(s){return s.toLowerCase().replace(/[’‘]/g,"'").replace(/won't/g,"will not").replace(/n't\b/g," not").replace(/'ve\b/g," have").replace(/'d\b/g," had").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+let done=0,score=0,n=0;
+const quiz=document.getElementById("quiz");
+function total(){
+document.getElementById("score").textContent=score+" / 20 correct";
+document.getElementById("msg").textContent=done<20?done+" of 20 answered":score>=17?"Excellent work.":score>=12?"Good. Look again at the ones you missed.":"Read the rules, then try a new set."}
+function mark(box,ok,text){done++;if(ok)score++;const f=el("p","fb "+(ok?"right":"wrong"),(ok?"✓ Correct. ":"✗ Not quite. ")+text);f.setAttribute("role","status");box.append(f);total()}
+function build(){
+quiz.textContent="";done=score=n=0;
+const sets=draw();
+for(const [p,[title,help,type]] of parts.entries()){
+quiz.append(el("h2","",title),el("p","mute",help));
+for(const q of sets[p]){
+const box=el("div","q"),row=el("div","row"+(p===3?" stack":"")),id="q"+(++n);
+box.append(el("div","",n+". "+q.t.replace("___","_____")),row);
+if(type==="pick"){
+const opts=shuffle(q.opts),a=opts.indexOf(q.ans);
+const bs=opts.map((o,i)=>{const b=el("button","",o);b.type="button";b.onclick=()=>{bs.forEach(x=>x.disabled=true);b.className=i===a?"right":"wrong";bs[a].className="right";mark(box,i===a,(i===a?"":"Answer: "+q.ans+(p===3?" ":". "))+q.why)};row.append(b);return b});
+}else{
+const inp=el("input"),b=el("button","go","Check");b.type="button";inp.id=id;inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","off");inp.setAttribute("aria-label","Answer to question "+n);
+const check=()=>{if(b.disabled)return;const v=norm(inp.value);if(!v){inp.focus();return}
+const ok=q.accept.map(norm).includes(v);inp.disabled=b.disabled=true;mark(box,ok,(ok?"":"Answer: "+q.model+". ")+q.why)};
+b.onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()};row.append(inp,b)}
+quiz.append(box)}}
+total()}
+document.getElementById("reset").onclick=()=>{build();scrollTo(0,0)};
+build();
+</script>
+</body>
+</html>
