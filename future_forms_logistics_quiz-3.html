@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2 English Grammar: Future Forms in Logistics & Supply Chain</title>
+  <style>
+    :root {
+      --primary: #0f3d5e;
+      --primary-light: #1a5c8a;
+      --accent: #e67e22;
+      --accent-hover: #d35400;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --tile-bg: #eef4f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 880px;
+      margin: 2rem auto;
+      padding: 0 1rem 4rem 1rem;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .toolbar-info {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .toolbar-info strong {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-light);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: #f0f6fa;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .question-card.answered-correct {
+      border-left: 6px solid var(--success);
+    }
+
+    .question-card.answered-incorrect {
+      border-left: 6px solid var(--error);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .q-number {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .q-type-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .q-prompt {
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin-bottom: 1.1rem;
+      color: #0f172a;
+    }
+
+    /* Multiple Choice & Correct/Incorrect Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .ci-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      max-width: 420px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffffff;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary-light);
+      background: #f8fafc;
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--primary);
+      width: 1.05rem;
+      height: 1.05rem;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background: #eef6fc;
+    }
+
+    .option-label.correct-opt {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .option-label.wrong-opt {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Drag and Drop Gap Fill */
+    .drop-zone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 175px;
+      min-height: 2.1rem;
+      padding: 0.15rem 0.75rem;
+      margin: 0 0.25rem;
+      border: 2px dashed var(--primary-light);
+      border-radius: 6px;
+      background-color: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .drop-zone.drag-over {
+      background-color: #dbeafe;
+      border-color: var(--accent);
+      transform: scale(1.02);
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      background-color: #e0f2fe;
+    }
+
+    .drop-zone.correct-zone {
+      border-color: var(--success);
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .drop-zone.wrong-zone {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .drag-tile {
+      padding: 0.45rem 0.9rem;
+      background: var(--tile-bg);
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--primary);
+      cursor: grab;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .drag-tile:hover {
+      background: #dbeafe;
+      border-color: var(--primary);
+    }
+
+    .drag-tile:active {
+      cursor: grabbing;
+    }
+
+    .drag-tile.used {
+      opacity: 0.42;
+    }
+
+    .dd-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Feedback Box */
+    .feedback {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.94rem;
+    }
+
+    .feedback.visible {
+      display: block;
+    }
+
+    .feedback.correct {
+      background-color: var(--success-bg);
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .feedback.incorrect {
+      background-color: var(--error-bg);
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
+
+    /* Bottom Action Bar & Results */
+    .actions-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .score-banner {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-top: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .score-banner.visible {
+      display: block;
+    }
+
+    .score-banner h2 {
+      margin: 0 0 0.5rem 0;
+      color: var(--primary);
+      font-size: 1.6rem;
+    }
+
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0.25rem 0;
+    }
+
+    .score-detail {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .ci-grid {
+        grid-template-columns: 1fr;
+      }
+      .drop-zone {
+        min-width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Future Forms in Logistics &amp; Supply Chain Management</h1>
+    <p>CEFR B2 Grammar Practice &bull; 24 randomized questions drawn from a 120-item bank via Fisher-Yates shuffle</p>
+    <div class="badge-row">
+      <span class="badge">Will &amp; Be Going To</span>
+      <span class="badge">Present Continuous &amp; Simple</span>
+      <span class="badge">Future Continuous</span>
+      <span class="badge">Future Perfect &amp; Perfect Continuous</span>
+      <span class="badge">Time Clauses &amp; B2 Modals</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-info">
+        Session: <strong>24 Questions</strong> (8 Multiple Choice, 8 Correct/Incorrect, 8 Drag &amp; Drop) &bull; Pool: <strong>120 Items</strong>
+      </div>
+      <button type="button" class="btn btn-outline" id="newSetTopBtn">New 24-Question Set</button>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="actions-footer">
+      <button type="button" class="btn btn-primary" id="checkBtn">Check All Answers</button>
+      <button type="button" class="btn btn-secondary" id="newSetBottomBtn">Draw New 24 Questions</button>
+    </div>
+
+    <div class="score-banner" id="scoreBanner">
+      <h2>Assessment Complete</h2>
+      <div class="score-number" id="scoreValue">0 / 24</div>
+      <div class="score-detail" id="scoreMessage"></div>
+      <button type="button" class="btn btn-primary" id="retryNewBtn">Practice Another 24 Questions</button>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 120-QUESTION POOL: B2 ENGLISH FUTURE FORMS IN LOGISTICS & SUPPLY CHAIN
+    // =========================================================================
+    const QUESTION_POOL = [{"type": "mcq", "prompt": "By the time the cargo ship reaches Rotterdam tomorrow morning, the dockworkers ___ all the unloading cranes.", "options": ["will have prepared", "will be preparing", "prepare", "are preparing"], "answer": 0, "explanation": "'By the time + present simple' sets a deadline in the future, requiring the Future Perfect ('will have prepared') for an action completed before that point."}, {"type": "mcq", "prompt": "Look at the live GPS tracker—the refrigerated truck is stuck in a 15-kilometer traffic jam, so it ___ the cold-storage hub on time.", "options": ["isn't going to reach", "won't have reached", "doesn't reach", "won't be reaching"], "answer": 0, "explanation": "'Be going to' is used for predictions based on clear present evidence (the live GPS data showing a massive traffic jam)."}, {"type": "mcq", "prompt": "According to the official rail freight timetable, the overnight intermodal train from Hamburg ___ at 23:40.", "options": ["departs", "will have departed", "is going to depart", "will be departing"], "answer": 0, "explanation": "The Present Simple ('departs') is standard for fixed public timetables and published transport schedules."}, {"type": "mcq", "prompt": "\"We've just received an urgent alert that the pallet wrapper on Line 3 is jammed.\" — \"Don't worry, I ___ maintenance right away.\"", "options": ["will call", "am calling", "am going to call", "will have called"], "answer": 0, "explanation": "'Will' is used for spontaneous decisions and immediate offers made at the moment of speaking."}, {"type": "mcq", "prompt": "Don't phone the warehouse manager between 2:00 PM and 3:00 PM tomorrow; she ___ the quarterly inventory audit with the external team.", "options": ["will be conducting", "will have conducted", "conducts", "will conduct"], "answer": 0, "explanation": "The Future Continuous ('will be conducting') describes an action that will be in progress at a specific window of time in the future."}, {"type": "mcq", "prompt": "Please notify customs clearance as soon as the container vessel ___ at Berth 14.", "options": ["docks", "will dock", "is going to dock", "will have docked"], "answer": 0, "explanation": "In future time clauses introduced by 'as soon as', we use a present tense ('docks'), never 'will'."}, {"type": "mcq", "prompt": "By the end of next month, our lead procurement specialist ___ with this company for exactly twenty years.", "options": ["will have been working", "will be working", "is going to work", "works"], "answer": 0, "explanation": "The Future Perfect Continuous ('will have been working') emphasizes the duration of an ongoing action up to a specific future milestone ('By the end of next month... for twenty years')."}, {"type": "mcq", "prompt": "We ___ the new regional distribution center in Antwerp next Tuesday; the flights, hotel rooms, and meeting agenda are all confirmed.", "options": ["are visiting", "will visit", "visit", "will have visited"], "answer": 0, "explanation": "The Present Continuous ('are visiting') is used for fixed future arrangements where time, place, and logistics have already been booked."}, {"type": "mcq", "prompt": "In my professional opinion, autonomous forklifts ___ standard equipment in large fulfillment centers within ten years.", "options": ["will become", "are becoming", "become", "will have been becoming"], "answer": 0, "explanation": "'Will' is used for general predictions based on personal opinion or belief ('In my professional opinion') rather than immediate physical evidence."}, {"type": "mcq", "prompt": "The board approved the capital expenditure yesterday, so next quarter we ___ an automated Warehouse Management System.", "options": ["are going to implement", "will implement", "implement", "will have implemented"], "answer": 0, "explanation": "'Be going to' expresses a prior intention or decision already made before the moment of speaking ('approved yesterday')."}, {"type": "mcq", "prompt": "The dispatch team cannot release the hazardous materials shipment until the safety officer ___ the manifest.", "options": ["signs", "will sign", "is going to sign", "will be signing"], "answer": 0, "explanation": "After the time conjunction 'until' referring to the future, English uses the Present Simple ('signs')."}, {"type": "mcq", "prompt": "By 17:00 today, the courier fleet ___ over 4,500 last-mile parcels across the metropolitan area.", "options": ["will have delivered", "will be delivering", "delivers", "is going to deliver"], "answer": 0, "explanation": "'By 17:00 today' indicates completion before a specific future time, which requires the Future Perfect Simple ('will have delivered')."}, {"type": "mcq", "prompt": "Watch out! That top pallet on the high-bay rack is tilting badly—it ___!", "options": ["is going to fall", "will fall", "falls", "will have fallen"], "answer": 0, "explanation": "Immediate, visible physical evidence ('tilting badly') calls for 'be going to' for an imminent event."}, {"type": "mcq", "prompt": "This time next week, our logistics directors ___ the annual global supply chain summit in Singapore.", "options": ["will be attending", "will have attended", "attend", "have attended"], "answer": 0, "explanation": "'This time next week' pinpoints a future moment when an action will be in progress, requiring the Future Continuous ('will be attending')."}, {"type": "mcq", "prompt": "I promise I ___ you the updated bill of lading as soon as the freight forwarder emails it to me.", "options": ["will send", "am sending", "send", "will have been sending"], "answer": 0, "explanation": "'Will' is used for making explicit promises ('I promise I will...')."}, {"type": "mcq", "prompt": "Once the raw materials ___ quality inspection, they will be transferred directly to the assembly line.", "options": ["pass", "will pass", "are going to pass", "will have been passing"], "answer": 0, "explanation": "In future time clauses starting with 'once', the Present Simple ('pass') is required instead of 'will'."}, {"type": "mcq", "prompt": "The flight carrying the urgent microchips is scheduled to land at 08:30, so it ___ at the airport cargo terminal very shortly.", "options": ["is due to arrive", "will have arrived", "arrives", "was arriving"], "answer": 0, "explanation": "'Be due to' is used at B2 level to talk about things that are expected or scheduled to happen at a specific time."}, {"type": "mcq", "prompt": "By next September, our European carriers ___ low-emission biofuel on the Rotterdam–Munich corridor for a full year.", "options": ["will have been using", "will use", "are using", "use"], "answer": 0, "explanation": "A continuous action measured by duration ('for a full year') up to a future point ('By next September') requires the Future Perfect Continuous."}, {"type": "mcq", "prompt": "We ___ the contract with our secondary packaging supplier tomorrow at 11:00 AM in Conference Room B.", "options": ["are signing", "will have signed", "sign", "will be signed"], "answer": 0, "explanation": "A scheduled business appointment with a specific time and location ('tomorrow at 11:00 AM in Conference Room B') uses the Present Continuous."}, {"type": "mcq", "prompt": "Hold the loading bay doors! The reversing semi-trailer is inches away and ___ against the rubber bumpers.", "options": ["is about to dock", "will have docked", "docks", "will be docking"], "answer": 0, "explanation": "'Be about to' describes an action that is going to happen in the very immediate future ('inches away')."}, {"type": "mcq", "prompt": "If port congestion continues at this rate, shipping costs ___ significantly over the coming months.", "options": ["will rise", "are rising", "rise", "have risen"], "answer": 0, "explanation": "In a First Conditional sentence ('If + present simple'), the main clause uses 'will + base verb' to express a likely future consequence."}, {"type": "mcq", "prompt": "Before the night shift ___, the outgoing supervisor must log all remaining backorders into the ERP system.", "options": ["starts", "will start", "is going to start", "will have started"], "answer": 0, "explanation": "After 'before' in a future time clause, the Present Simple ('starts') is required."}, {"type": "mcq", "prompt": "___ you ___ past the bonded warehouse on your way to the port? If so, could you drop off these export certificates?", "options": ["Will / be driving", "Will / have driven", "Do / drive", "Are / going to have driven"], "answer": 0, "explanation": "The Future Continuous ('Will you be driving...') is used to ask politely about someone's existing plans in order to make a request."}, {"type": "mcq", "prompt": "I'm afraid the supplier won't receive the payment today because the international bank transfer ___ by the 16:00 cutoff time.", "options": ["won't have cleared", "won't be clearing", "isn't clearing", "doesn't clear"], "answer": 0, "explanation": "'By the 16:00 cutoff time' sets a deadline; the negative Future Perfect ('won't have cleared') expresses that the action will not be completed before then."}, {"type": "mcq", "prompt": "Look at the supplier's latest financial report—their debt has tripled, so they ___ bankrupt before the end of the year.", "options": ["are going to go", "will have gone", "go", "are going"], "answer": 0, "explanation": "'Be going to' is used for predictions grounded in concrete present evidence ('their debt has tripled' in the report)."}, {"type": "mcq", "prompt": "What time ___ the cargo plane from Tokyo ___ tomorrow morning?", "options": ["does / land", "will / have landed", "is / going to have landed", "will / be landed"], "answer": 0, "explanation": "Questions about fixed flight and transport timetables use the Present Simple ('does ... land')."}, {"type": "mcq", "prompt": "\"We are short of twenty barcode scanners for tomorrow's stocktake.\" — \"I ___ the IT department and ask them to lend us spares.\"", "options": ["will message", "am messaging", "am going to message", "message"], "answer": 0, "explanation": "An instant decision taken in response to new information uses 'will' ('I will message')."}, {"type": "mcq", "prompt": "By the time you return from your business trip in Frankfurt, we ___ the entire cross-docking zone.", "options": ["will have reorganized", "will be reorganizing", "reorganize", "are reorganizing"], "answer": 0, "explanation": "An action completed before another future event ('By the time you return') requires the Future Perfect Simple ('will have reorganized')."}, {"type": "mcq", "prompt": "At 09:00 tomorrow, the safety inspectors ___ the chemical storage facility, so access to Zone D will be restricted.", "options": ["will be examining", "will have examined", "examine", "examined"], "answer": 0, "explanation": "An activity in progress at a stated future time ('At 09:00 tomorrow') uses the Future Continuous ('will be examining')."}, {"type": "mcq", "prompt": "We have already signed the lease, so next month we ___ our operations to a facility twice the size of this one.", "options": ["are going to relocate", "will relocate", "relocate", "will have relocated"], "answer": 0, "explanation": "A pre-existing plan with concrete preparation ('already signed the lease') uses 'be going to' ('are going to relocate')."}, {"type": "mcq", "prompt": "Please keep the cold-chain containers plugged into shore power until the refrigerated trailers ___.", "options": ["arrive", "will arrive", "are going to arrive", "will have arrived"], "answer": 0, "explanation": "Time clauses with 'until' take the Present Simple ('arrive') to refer to the future."}, {"type": "mcq", "prompt": "When the new automated sorting belt goes live next week, our warehouse ___ 12,000 parcels per hour.", "options": ["will be processing", "will have processed", "processes", "has processed"], "answer": 0, "explanation": "The Future Continuous ('will be processing') describes an expected ongoing state or routine activity once a future change takes place."}, {"type": "mcq", "prompt": "By next Friday, the stranded container ship ___ outside the Suez Canal for three consecutive weeks.", "options": ["will have been waiting", "will wait", "is waiting", "waits"], "answer": 0, "explanation": "Duration ('for three consecutive weeks') measured up to a future point ('By next Friday') requires the Future Perfect Continuous."}, {"type": "mcq", "prompt": "I doubt the air-freight forwarder ___ to reduce their fuel surcharge this quarter.", "options": ["will agree", "is agreeing", "agrees", "will have agreed"], "answer": 0, "explanation": "Verbs of opinion and uncertainty such as 'doubt', 'think', and 'expect' are followed by 'will' ('will agree')."}, {"type": "mcq", "prompt": "I ___ lunch with the regional customs broker at 12:30 tomorrow; it's been in my calendar for two weeks.", "options": ["am having", "will have", "will have had", "have"], "answer": 0, "explanation": "A confirmed social or business arrangement ('in my calendar for two weeks') uses the Present Continuous ('am having')."}, {"type": "mcq", "prompt": "Take extra thermal blankets in the cab in case the weather ___ overnight on the mountain pass.", "options": ["deteriorates", "will deteriorate", "is going to deteriorate", "will have deteriorated"], "answer": 0, "explanation": "After 'in case' when referring to a possible future situation, English uses the Present Simple ('deteriorates')."}, {"type": "mcq", "prompt": "With three major suppliers located in the flood zone, component shortages ___ over the next fortnight.", "options": ["are bound to occur", "will have occurred", "occur", "are occurring"], "answer": 0, "explanation": "'Be bound to' is a B2 structure expressing near-certainty based on logical deduction."}, {"type": "mcq", "prompt": "By 2030, our global supply chain ___ its carbon emissions by 50% compared to 2020 levels.", "options": ["will have cut", "will be cutting", "cuts", "is cutting"], "answer": 0, "explanation": "'By 2030' marks a future deadline by which the target achievement will be complete, requiring the Future Perfect ('will have cut')."}, {"type": "mcq", "prompt": "Don't worry about lifting those heavy crates by yourself—I ___ you load them onto the flatbed.", "options": ["will help", "am helping", "help", "will have helped"], "answer": 0, "explanation": "Spontaneous offers of assistance are expressed using 'will' ('I will help')."}, {"type": "mcq", "prompt": "After the customs broker ___ the import duties, the carrier will immediately dispatch the goods to our warehouse.", "options": ["settles", "will settle", "is going to settle", "will be settling"], "answer": 0, "explanation": "In future time clauses introduced by 'after', we use the Present Simple ('settles') or Present Perfect, never 'will'."}, {"type": "ci", "prompt": "As soon as the cargo vessel will arrive at the terminal, the stevedores will begin unloading the containers.", "answer": false, "explanation": "Incorrect: Do not use 'will' in a time clause after 'as soon as'. It should be: 'As soon as the cargo vessel arrives...'."}, {"type": "ci", "prompt": "By Friday afternoon, the logistics team will have finalized the Q4 freight tender.", "answer": true, "explanation": "Correct: The Future Perfect ('will have finalized') is properly used for an action completed before a future deadline ('By Friday afternoon')."}, {"type": "ci", "prompt": "Look at the dark storm clouds gathering over the port—it will rain heavily during the night shift.", "answer": false, "explanation": "Incorrect: When making a prediction based on immediate visible evidence ('Look at the dark storm clouds'), use 'is going to rain' rather than 'will rain'."}, {"type": "ci", "prompt": "According to the published ferry timetable, the roll-on/roll-off vessel leaves Dover at 05:45 tomorrow.", "answer": true, "explanation": "Correct: The Present Simple ('leaves') is the standard tense for scheduled transport timetables."}, {"type": "ci", "prompt": "This time tomorrow, we will be flying to Munich to audit our Tier-1 automotive supplier.", "answer": true, "explanation": "Correct: The Future Continuous ('will be flying') accurately describes an action in progress at a specific moment in the future ('This time tomorrow')."}, {"type": "ci", "prompt": "\"The label printer just ran out of thermal paper.\" — \"No problem, I get a new roll from the supply closet right now.\"", "answer": false, "explanation": "Incorrect: Spontaneous decisions made at the moment of speaking require 'will' ('I'll get a new roll'), not the Present Simple."}, {"type": "ci", "prompt": "We are meeting the port authority representatives tomorrow at 10:00 AM in their downtown office.", "answer": true, "explanation": "Correct: The Present Continuous ('are meeting') is appropriate for a fixed business arrangement with an agreed time and place."}, {"type": "ci", "prompt": "By next June, our fleet drivers will have been operating the new electric vans for two full years.", "answer": true, "explanation": "Correct: The Future Perfect Continuous ('will have been operating') properly expresses the duration of an ongoing activity up to a future point."}, {"type": "ci", "prompt": "The warehouse supervisor won't release the consignment until the carrier will provide a valid CMR note.", "answer": false, "explanation": "Incorrect: After 'until' in a future time clause, use the Present Simple ('provides'), not 'will provide'."}, {"type": "ci", "prompt": "I think global container shipping rates will stabilize once the peak holiday season ends.", "answer": true, "explanation": "Correct: 'Will stabilize' is used for a prediction based on opinion ('I think'), and the Present Simple ('ends') is used after 'once'."}, {"type": "ci", "prompt": "Watch out! That forklift driver isn't looking where he's going—he will crash into those pallets!", "answer": false, "explanation": "Incorrect: An imminent event based on clear present evidence ('isn't looking where he's going') requires 'he is going to crash'."}, {"type": "ci", "prompt": "We have already booked the freight space, so we are going to ship the machinery via air cargo next week.", "answer": true, "explanation": "Correct: 'Be going to' ('are going to ship') expresses a prior plan or intention that has already been decided and arranged."}, {"type": "ci", "prompt": "By the time the auditor arrives on Monday, we will be completing the entire stock reconciliation.", "answer": false, "explanation": "Incorrect: 'By the time...' indicates completion before a future event, so it requires the Future Perfect ('will have completed'), not the Future Continuous."}, {"type": "ci", "prompt": "Don't call the dispatch desk at 13:00; everyone will be having their mandatory safety briefing.", "answer": true, "explanation": "Correct: The Future Continuous ('will be having') describes an activity in progress at a specific future time ('at 13:00')."}, {"type": "ci", "prompt": "If the supplier will fail to meet the agreed lead time again, we will activate our backup vendor.", "answer": false, "explanation": "Incorrect: In a First Conditional 'if'-clause, use the Present Simple ('If the supplier fails...'), never 'will fail'."}, {"type": "ci", "prompt": "I promise I won't authorize any overtime shipments without getting your written approval first.", "answer": true, "explanation": "Correct: 'Will / won't' is used to make promises and commitments."}, {"type": "ci", "prompt": "What time is the cargo train from Rotterdam arriving according to the official schedule?", "answer": false, "explanation": "Incorrect: For official transport schedules and timetables, the Present Simple ('does the cargo train ... arrive') should be used rather than the Present Continuous."}, {"type": "ci", "prompt": "By 2028, our distribution network will have transitioned entirely to zero-emission last-mile vehicles.", "answer": true, "explanation": "Correct: 'By 2028' sets a future deadline for completion, making the Future Perfect ('will have transitioned') the right choice."}, {"type": "ci", "prompt": "Before the delivery van will depart the depot, the driver must verify the temperature log.", "answer": false, "explanation": "Incorrect: Time clauses beginning with 'before' take the Present Simple ('Before the delivery van departs...'), not 'will depart'."}, {"type": "ci", "prompt": "Will you be passing by the customs office later today? I need someone to drop off these originals.", "answer": true, "explanation": "Correct: The Future Continuous ('Will you be passing...') is a polite way to inquire about someone's plans when making a request."}, {"type": "ci", "prompt": "The CEO announced yesterday that the company will open a new fulfillment center in Poland next spring.", "answer": false, "explanation": "Incorrect: Because this plan was already decided and announced ('announced yesterday'), 'is going to open' (prior intention) is required rather than 'will open'."}, {"type": "ci", "prompt": "Please keep the loading dock clear because the express courier is due to arrive within ten minutes.", "answer": true, "explanation": "Correct: 'Be due to' is properly used for an expected, scheduled arrival."}, {"type": "ci", "prompt": "By the end of this shift, the night crew will have been sorting parcels for ten hours straight.", "answer": true, "explanation": "Correct: The Future Perfect Continuous ('will have been sorting') highlights the duration ('for ten hours straight') up to a future point ('By the end of this shift')."}, {"type": "ci", "prompt": "Once the customs clearance will be approved, the freight forwarder will arrange final delivery.", "answer": false, "explanation": "Incorrect: After 'once' in a future time clause, use the Present Simple ('Once the customs clearance is approved...'), not 'will be'."}, {"type": "ci", "prompt": "\"We don't have enough stretch wrap for the export pallets.\" — \"I'll order five more rolls immediately.\"", "answer": true, "explanation": "Correct: 'I'll order' expresses a spontaneous decision made at the moment of speaking."}, {"type": "ci", "prompt": "At 11:30 tomorrow morning, the operations director will have given a presentation to the board.", "answer": false, "explanation": "Incorrect: A specific point in time ('At 11:30 tomorrow morning') describes an action in progress ('will be giving'), whereas 'will have given' would require 'By 11:30'."}, {"type": "ci", "prompt": "We are flying to Shanghai next Wednesday to inspect the new packaging factory; our visas are already stamped.", "answer": true, "explanation": "Correct: The Present Continuous ('are flying') is used for confirmed travel arrangements with tickets and visas in place."}, {"type": "ci", "prompt": "In case the main highway will close due to snow, the drivers have been given an alternative route.", "answer": false, "explanation": "Incorrect: After 'in case' referring to a possible future event, use the Present Simple ('In case the main highway closes...'), not 'will close'."}, {"type": "ci", "prompt": "With port strikes spreading across the coast, major supply chain delays are bound to happen this month.", "answer": true, "explanation": "Correct: 'Are bound to happen' accurately expresses strong certainty based on current circumstances."}, {"type": "ci", "prompt": "By the time the replacement part reaches the factory, the assembly line will have stood idle for six hours.", "answer": true, "explanation": "Correct: The Future Perfect ('will have stood') correctly expresses the state completed/accumulated up to a future time clause ('By the time... reaches')."}, {"type": "ci", "prompt": "Look at the fuel gauge on that delivery truck—it's in the red zone, so it will run out of diesel soon!", "answer": false, "explanation": "Incorrect: Clear present physical evidence ('it's in the red zone') requires 'it is going to run out of diesel' rather than 'will'."}, {"type": "ci", "prompt": "The last feeder vessel to Felixstowe departs at 21:00 every Friday evening.", "answer": true, "explanation": "Correct: The Present Simple ('departs') is used for regular, timetabled transport services."}, {"type": "ci", "prompt": "When the new ERP software will launch next month, all purchase orders will be processed digitally.", "answer": false, "explanation": "Incorrect: Do not use 'will' in a future time clause after 'when'. Use the Present Simple: 'When the new ERP software launches...'."}, {"type": "ci", "prompt": "I'm sure our new third-party logistics provider will improve our on-time delivery rate.", "answer": true, "explanation": "Correct: 'Will improve' is properly used after 'I'm sure' to express a belief or prediction about the future."}, {"type": "ci", "prompt": "By next week, I will work in the global procurement department for five years.", "answer": false, "explanation": "Incorrect: Duration up to a future milestone ('By next week... for five years') requires the Future Perfect ('will have worked' or 'will have been working'), not 'will work'."}, {"type": "ci", "prompt": "Stand clear of the bay door—the automated guided vehicle is about to exit the cold room.", "answer": true, "explanation": "Correct: 'Is about to exit' describes an action on the verge of happening immediately."}, {"type": "ci", "prompt": "We can't load the container until the quality control team will finish inspecting the batch.", "answer": false, "explanation": "Incorrect: After 'until' in a future context, use the Present Simple ('finishes') or Present Perfect ('has finished'), never 'will finish'."}, {"type": "ci", "prompt": "Tomorrow at this time, the customs officers will be scanning every single pallet in Warehouse 4.", "answer": true, "explanation": "Correct: The Future Continuous ('will be scanning') describes an ongoing action at a specific time tomorrow."}, {"type": "ci", "prompt": "I've already bought the train tickets because I will attend the Logistics Expo in Utrecht tomorrow.", "answer": false, "explanation": "Incorrect: Because the tickets are already bought and the arrangement is fixed, 'am attending' or 'am going to attend' is required instead of 'will attend'."}, {"type": "ci", "prompt": "Unless the supplier confirms the shipment date by noon, we will cancel the purchase order.", "answer": true, "explanation": "Correct: 'Unless' takes the Present Simple ('confirms') in a First Conditional structure, paired with 'will cancel' in the main clause."}, {"type": "dd", "prompt": "By the time the vessel enters the canal, the crew ___ all customs declarations.", "tiles": ["will have submitted", "will be submitting", "submits", "is going to submit"], "answer": "will have submitted", "explanation": "'By the time + present simple' requires the Future Perfect ('will have submitted') for an action completed prior to that future event."}, {"type": "dd", "prompt": "According to the airline's cargo schedule, the freighter from Seoul ___ at 04:15 tomorrow.", "tiles": ["lands", "will have landed", "is landing", "will be landing"], "answer": "lands", "explanation": "Published flight and transport timetables use the Present Simple ('lands')."}, {"type": "dd", "prompt": "Look at that stack of boxes wobbling on the conveyor belt—it ___ off the edge!", "tiles": ["is going to fall", "will have fallen", "falls", "will be falling"], "answer": "is going to fall", "explanation": "Present physical evidence ('wobbling on the conveyor belt') calls for 'is going to fall'."}, {"type": "dd", "prompt": "Don't disturb the planners at 10:00 AM tomorrow; they ___ the weekly capacity forecast.", "tiles": ["will be reviewing", "will have reviewed", "review", "have reviewed"], "answer": "will be reviewing", "explanation": "An action in progress at a specific future clock time ('at 10:00 AM tomorrow') takes the Future Continuous ('will be reviewing')."}, {"type": "dd", "prompt": "\"The EDI connection to the warehouse just went down.\" — \"I ___ the IT support desk right now.\"", "tiles": ["will contact", "am contacting", "am going to contact", "contact"], "answer": "will contact", "explanation": "An immediate decision taken at the moment of speaking uses 'will' ('will contact')."}, {"type": "dd", "prompt": "The driver will not leave the distribution hub until the dispatcher ___ the route manifest.", "tiles": ["approves", "will approve", "is going to approve", "will have approved"], "answer": "approves", "explanation": "After 'until' in a future time clause, the Present Simple ('approves') must be used instead of 'will'."}, {"type": "dd", "prompt": "By next November, our logistics coordinator ___ this regional route for ten consecutive years.", "tiles": ["will have been managing", "will manage", "manages", "is managing"], "answer": "will have been managing", "explanation": "Duration ('for ten consecutive years') leading up to a future point ('By next November') requires the Future Perfect Continuous ('will have been managing')."}, {"type": "dd", "prompt": "We ___ the new automated sorting facility in Eindhoven on Thursday; our visitor badges are already printed.", "tiles": ["are touring", "will tour", "tour", "will have toured"], "answer": "are touring", "explanation": "A confirmed arrangement with concrete preparation ('visitor badges are already printed') uses the Present Continuous ('are touring')."}, {"type": "dd", "prompt": "In my view, blockchain tracking ___ full transparency across pharmaceutical supply chains within five years.", "tiles": ["will bring", "is bringing", "brings", "will have been bringing"], "answer": "will bring", "explanation": "Predictions based on personal opinion ('In my view') take 'will' ('will bring')."}, {"type": "dd", "prompt": "Management signed off on the budget last week, so next month we ___ twenty new electric delivery vans.", "tiles": ["are going to lease", "will lease", "lease", "will have leased"], "answer": "are going to lease", "explanation": "A prior intention decided before the moment of speaking ('signed off last week') uses 'be going to' ('are going to lease')."}, {"type": "dd", "prompt": "Please send me a text message as soon as the refrigerated truck ___ at the loading bay.", "tiles": ["arrives", "will arrive", "is going to arrive", "will have arrived"], "answer": "arrives", "explanation": "Future time clauses starting with 'as soon as' require the Present Simple ('arrives')."}, {"type": "dd", "prompt": "By 18:00 this evening, the warehouse staff ___ every single container from the morning ship.", "tiles": ["will have emptied", "will be emptying", "empties", "is going to empty"], "answer": "will have emptied", "explanation": "'By 18:00 this evening' indicates completion before a specific time, requiring the Future Perfect ('will have emptied')."}, {"type": "dd", "prompt": "This time on Friday, I ___ over the Atlantic on my way to the Miami freight conference.", "tiles": ["will be flying", "will have flown", "fly", "am going to have flown"], "answer": "will be flying", "explanation": "'This time on Friday' identifies a future moment when an activity will be in progress, requiring the Future Continuous ('will be flying')."}, {"type": "dd", "prompt": "I assure you that our customer service team ___ your claim within 24 hours.", "tiles": ["will resolve", "is resolving", "resolves", "will have been resolving"], "answer": "will resolve", "explanation": "'Will' is used for promises and formal assurances ('I assure you...')."}, {"type": "dd", "prompt": "Once the supplier ___ the defective batch, we will resume normal production on Line 2.", "tiles": ["replaces", "will replace", "is going to replace", "will have replaced"], "answer": "replaces", "explanation": "After 'once' in a future time clause, use the Present Simple ('replaces')."}, {"type": "dd", "prompt": "The express train carrying the spare turbine parts ___ at Central Station at 14:20.", "tiles": ["is due to arrive", "will have arrived", "was arriving", "is about to have arrived"], "answer": "is due to arrive", "explanation": "'Be due to' is used for scheduled or expected arrival times."}, {"type": "dd", "prompt": "By the end of the quarter, the procurement team ___ with vendors in Asia for over six months.", "tiles": ["will have been negotiating", "will negotiate", "negotiates", "is negotiating"], "answer": "will have been negotiating", "explanation": "The Future Perfect Continuous ('will have been negotiating') measures the duration of an ongoing process up to a future point."}, {"type": "dd", "prompt": "___ you ___ past the main post office on your route today? Could you drop off this registered customs envelope?", "tiles": ["Will / be going", "Will / have gone", "Do / go", "Are / going to have gone"], "answer": "Will / be going", "explanation": "The Future Continuous ('Will you be going...') is used for polite inquiries about someone's plans to see if they fit a request."}, {"type": "dd", "prompt": "Look at the live port radar—three feeder ships are queued ahead of us, so we ___ our unloading slot.", "tiles": ["are going to miss", "will have missed", "miss", "will be missing"], "answer": "are going to miss", "explanation": "Concrete evidence in the present ('three feeder ships are queued ahead of us') requires 'are going to miss'."}, {"type": "dd", "prompt": "Before the export container ___ sealed, a customs official must inspect the serial numbers.", "tiles": ["is", "will be", "is going to be", "will have been"], "answer": "is", "explanation": "In future time clauses introduced by 'before', English uses the Present Simple ('is'), not 'will be'."}, {"type": "dd", "prompt": "Stand back from the edge—the crane operator ___ that forty-foot container onto the chassis.", "tiles": ["is about to lower", "will have lowered", "lowers", "will have been lowering"], "answer": "is about to lower", "explanation": "'Be about to' expresses an action happening in the very immediate future ('Stand back from the edge')."}, {"type": "dd", "prompt": "If fuel prices ___ any higher next month, we will have to adjust our freight surcharge.", "tiles": ["climb", "will climb", "are going to climb", "will have climbed"], "answer": "climb", "explanation": "In a First Conditional 'if'-clause, use the Present Simple ('climb'), paired with 'will' in the main clause."}, {"type": "dd", "prompt": "By tomorrow morning, the overnight sorting hub ___ more than 80,000 express packages.", "tiles": ["will have processed", "will be processing", "processes", "is processing"], "answer": "will have processed", "explanation": "'By tomorrow morning' marks a future deadline for a completed total, requiring the Future Perfect ('will have processed')."}, {"type": "dd", "prompt": "I ___ with the head of supply chain risk at 15:00 tomorrow; she sent the calendar invite this morning.", "tiles": ["am meeting", "will meet", "meet", "will have met"], "answer": "am meeting", "explanation": "A confirmed appointment in a calendar uses the Present Continuous ('am meeting')."}, {"type": "dd", "prompt": "When the new automated warehouse opens next year, robots ___ 90% of all order picking.", "tiles": ["will be handling", "will have handled", "handled", "have handled"], "answer": "will be handling", "explanation": "The Future Continuous ('will be handling') describes an ongoing, expected operation once a future milestone occurs."}, {"type": "dd", "prompt": "We should keep extra safety stock in Rotterdam in case the Red Sea route ___ disrupted again.", "tiles": ["becomes", "will become", "is going to become", "will have become"], "answer": "becomes", "explanation": "After 'in case' referring to a future possibility, use the Present Simple ('becomes')."}, {"type": "dd", "prompt": "What time ___ the morning shuttle van for the logistics park ___?", "tiles": ["does / leave", "will / have left", "is / going to have left", "will / be left"], "answer": "does / leave", "explanation": "Questions about regular timetables and schedules use the Present Simple ('does ... leave')."}, {"type": "dd", "prompt": "\"We need someone to sign for the urgent air-freight delivery at 18:00.\" — \"I ___ late today and take care of it.\"", "tiles": ["will stay", "am staying", "stay", "will have stayed"], "answer": "will stay", "explanation": "Volunteering or offering at the moment of speaking requires 'will' ('I will stay')."}, {"type": "dd", "prompt": "Given that two major ports are closed for maintenance, shipping bottlenecks ___ next week.", "tiles": ["are bound to develop", "will have developed", "developed", "are developing"], "answer": "are bound to develop", "explanation": "'Be bound to' expresses certainty or inevitability based on known facts."}, {"type": "dd", "prompt": "By the time the safety audit begins, we ___ all fire exits and forklift lanes.", "tiles": ["will have cleared", "will be clearing", "clear", "are clearing"], "answer": "will have cleared", "explanation": "An action completed before a future point ('By the time the safety audit begins') uses the Future Perfect ('will have cleared')."}, {"type": "dd", "prompt": "At 14:00 tomorrow, our quality engineers ___ the first batch of prototypes at the supplier's plant.", "tiles": ["will be testing", "will have tested", "test", "have tested"], "answer": "will be testing", "explanation": "An activity in progress at a specific future time ('At 14:00 tomorrow') uses the Future Continuous ('will be testing')."}, {"type": "dd", "prompt": "By next Tuesday, the damaged cargo ship ___ in dry dock for a full month.", "tiles": ["will have been sitting", "will sit", "sits", "is sitting"], "answer": "will have been sitting", "explanation": "Duration ('for a full month') up to a future date ('By next Tuesday') requires the Future Perfect Continuous ('will have been sitting')."}, {"type": "dd", "prompt": "We have already finalized the architectural plans, so next spring we ___ a cold-storage wing to the depot.", "tiles": ["are going to add", "will add", "add", "will have added"], "answer": "are going to add", "explanation": "A pre-decided plan supported by completed preparation ('already finalized the architectural plans') uses 'be going to' ('are going to add')."}, {"type": "dd", "prompt": "I expect the customs clearance process ___ smoother once we implement the new digital portal.", "tiles": ["will become", "is becoming", "becomes", "will have become"], "answer": "will become", "explanation": "Predictions following 'I expect' use 'will' ('will become')."}, {"type": "dd", "prompt": "Do not break the security seal on the trailer until the receiving manager ___ present.", "tiles": ["is", "will be", "is going to be", "will have been"], "answer": "is", "explanation": "In future time clauses after 'until', use the Present Simple ('is'), never 'will be'."}, {"type": "dd", "prompt": "By 2035, most regional freight corridors ___ entirely on hydrogen or battery-electric trucks.", "tiles": ["will be running", "ran", "have run", "are running"], "answer": "will be running", "explanation": "The Future Continuous ('will be running') describes an ongoing future state expected to be in progress at a future date ('By 2035')."}, {"type": "dd", "prompt": "Look at those warning lights flashing on the refrigeration unit—the compressor ___ any second!", "tiles": ["is going to fail", "will have failed", "fails", "will be failing"], "answer": "is going to fail", "explanation": "Immediate physical evidence ('warning lights flashing on the refrigeration unit') calls for 'is going to fail'."}, {"type": "dd", "prompt": "We ___ the annual supplier performance awards in Rotterdam next Friday evening; all invitations went out last month.", "tiles": ["are hosting", "will host", "host", "will have hosted"], "answer": "are hosting", "explanation": "An organized event with invitations already sent is a fixed arrangement, requiring the Present Continuous ('are hosting')."}, {"type": "dd", "prompt": "By the end of the week, the customs broker ___ over two hundred import declarations for our client.", "tiles": ["will have filed", "will be filing", "files", "is filing"], "answer": "will have filed", "explanation": "'By the end of the week' sets a completion deadline, requiring the Future Perfect ('will have filed')."}, {"type": "dd", "prompt": "After the vessel ___ bunkering in Singapore, it will continue directly to Busan.", "tiles": ["completes", "will complete", "is going to complete", "will have been completing"], "answer": "completes", "explanation": "Future time clauses starting with 'after' require the Present Simple ('completes') rather than 'will'."}];
+
+    // =========================================================================
+    // FISHER-YATES SHUFFLE ALGORITHM
+    // =========================================================================
+    function fisherYatesShuffle(array) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    let activeQuestions = [];
+    let userAnswers = {};
+    let isGraded = false;
+
+    function selectSessionQuestions() {
+      // Partition pool by question format so every 24-question session contains
+      // a balanced mix (8 MCQ, 8 Correct/Incorrect, 8 Drag & Drop), each selected
+      // using a full Fisher-Yates shuffle over the pool, and then Fisher-Yates
+      // shuffled again so formats appear in random order.
+      const mcqPool = QUESTION_POOL.filter(q => q.type === 'mcq');
+      const ciPool  = QUESTION_POOL.filter(q => q.type === 'ci');
+      const ddPool  = QUESTION_POOL.filter(q => q.type === 'dd');
+
+      const selectedMcq = fisherYatesShuffle(mcqPool).slice(0, 8);
+      const selectedCi  = fisherYatesShuffle(ciPool).slice(0, 8);
+      const selectedDd  = fisherYatesShuffle(ddPool).slice(0, 8);
+
+      const combined = [...selectedMcq, ...selectedCi, ...selectedDd].map(q => {
+        const cloned = JSON.parse(JSON.stringify(q));
+        if (cloned.type === 'mcq') {
+          const correctText = cloned.options[cloned.answer];
+          cloned.options = fisherYatesShuffle(cloned.options);
+          cloned.answer = cloned.options.indexOf(correctText);
+        } else if (cloned.type === 'dd') {
+          cloned.tiles = fisherYatesShuffle(cloned.tiles);
+        }
+        return cloned;
+      });
+
+      return fisherYatesShuffle(combined);
+    }
+
+    function renderQuiz() {
+      activeQuestions = selectSessionQuestions();
+      userAnswers = {};
+      isGraded = false;
+
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      document.getElementById('scoreBanner').classList.remove('visible');
+
+      activeQuestions.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `card-${index}`;
+
+        const typeNames = {
+          mcq: 'Multiple Choice',
+          ci: 'Correct or Incorrect',
+          dd: 'Drag & Drop Gap Fill'
+        };
+
+        let bodyHtml = '';
+
+        if (q.type === 'mcq') {
+          const optsHtml = q.options.map((opt, optIdx) => `
+            <label class="option-label" id="opt-${index}-${optIdx}">
+              <input type="radio" name="q-${index}" value="${optIdx}" onchange="handleMcqSelect(${index}, ${optIdx})" />
+              <span>${opt}</span>
+            </label>
+          `).join('');
+
+          bodyHtml = `
+            <div class="q-prompt">${q.prompt}</div>
+            <div class="options-grid">${optsHtml}</div>
+          `;
+        } else if (q.type === 'ci') {
+          bodyHtml = `
+            <div class="q-prompt">“${q.prompt}”</div>
+            <div class="ci-grid">
+              <label class="option-label" id="ci-${index}-true">
+                <input type="radio" name="q-${index}" value="true" onchange="handleCiSelect(${index}, true)" />
+                <span>Correct</span>
+              </label>
+              <label class="option-label" id="ci-${index}-false">
+                <input type="radio" name="q-${index}" value="false" onchange="handleCiSelect(${index}, false)" />
+                <span>Incorrect</span>
+              </label>
+            </div>
+          `;
+        } else if (q.type === 'dd') {
+          const parts = q.prompt.split('___');
+          const sentenceHtml = `${parts[0]}<span class="drop-zone" id="drop-${index}" data-index="${index}" tabindex="0" title="Drop a form here or click to clear">Drop form here</span>${parts[1]}`;
+          const tilesHtml = q.tiles.map((tile, tIdx) => `
+            <div class="drag-tile" draggable="true" id="tile-${index}-${tIdx}" data-index="${index}" data-tile="${encodeURIComponent(tile)}">${tile}</div>
+          `).join('');
+
+          bodyHtml = `
+            <div class="q-prompt">${sentenceHtml}</div>
+            <div class="tile-bank" id="bank-${index}">${tilesHtml}</div>
+            <div class="dd-hint">Drag a future form into the gap above (or click a tile to place it; click the gap to clear).</div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Question ${index + 1} of 24</span>
+            <span class="q-type-tag">${typeNames[q.type]}</span>
+          </div>
+          ${bodyHtml}
+          <div class="feedback" id="feedback-${index}"></div>
+        `;
+
+        container.appendChild(card);
+
+        if (q.type === 'dd') {
+          attachDragAndDropEvents(index);
+        }
+      });
+    }
+
+    function handleMcqSelect(qIndex, optIdx) {
+      if (isGraded) return;
+      userAnswers[qIndex] = optIdx;
+      const q = activeQuestions[qIndex];
+      q.options.forEach((_, idx) => {
+        const lbl = document.getElementById(`opt-${qIndex}-${idx}`);
+        if (lbl) lbl.classList.toggle('selected', idx === optIdx);
+      });
+    }
+
+    function handleCiSelect(qIndex, val) {
+      if (isGraded) return;
+      userAnswers[qIndex] = val;
+      document.getElementById(`ci-${qIndex}-true`).classList.toggle('selected', val === true);
+      document.getElementById(`ci-${qIndex}-false`).classList.toggle('selected', val === false);
+    }
+
+    function setDropZoneValue(qIndex, value) {
+      if (isGraded) return;
+      const dropZone = document.getElementById(`drop-${qIndex}`);
+      const bank = document.getElementById(`bank-${qIndex}`);
+      const tiles = bank.querySelectorAll('.drag-tile');
+
+      if (!value) {
+        delete userAnswers[qIndex];
+        dropZone.textContent = 'Drop form here';
+        dropZone.classList.remove('filled');
+        tiles.forEach(t => t.classList.remove('used'));
+        return;
+      }
+
+      userAnswers[qIndex] = value;
+      dropZone.textContent = value;
+      dropZone.classList.add('filled');
+
+      tiles.forEach(t => {
+        const tileVal = decodeURIComponent(t.dataset.tile);
+        t.classList.toggle('used', tileVal === value);
+      });
+    }
+
+    function attachDragAndDropEvents(qIndex) {
+      const dropZone = document.getElementById(`drop-${qIndex}`);
+      const bank = document.getElementById(`bank-${qIndex}`);
+      const tiles = bank.querySelectorAll('.drag-tile');
+
+      tiles.forEach(tile => {
+        tile.addEventListener('dragstart', (e) => {
+          if (isGraded) {
+            e.preventDefault();
+            return;
+          }
+          e.dataTransfer.setData('text/plain', JSON.stringify({
+            qIndex: qIndex,
+            value: decodeURIComponent(tile.dataset.tile)
+          }));
+        });
+
+        // Also support click-to-fill for touch devices and accessibility
+        tile.addEventListener('click', () => {
+          if (isGraded) return;
+          setDropZoneValue(qIndex, decodeURIComponent(tile.dataset.tile));
+        });
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        if (isGraded) return;
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+      });
+
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('drag-over');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        if (isGraded) return;
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        try {
+          const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+          if (payload.qIndex === qIndex) {
+            setDropZoneValue(qIndex, payload.value);
+          }
+        } catch (err) {}
+      });
+
+      dropZone.addEventListener('click', () => {
+        if (isGraded) return;
+        setDropZoneValue(qIndex, null);
+      });
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      isGraded = true;
+
+      activeQuestions.forEach((q, idx) => {
+        const card = document.getElementById(`card-${idx}`);
+        const feedback = document.getElementById(`feedback-${idx}`);
+        const userVal = userAnswers[idx];
+        let isCorrect = false;
+        let correctAnswerDisplay = '';
+
+        // Disable inputs
+        card.querySelectorAll('input').forEach(inp => inp.disabled = true);
+
+        if (q.type === 'mcq') {
+          isCorrect = (userVal === q.answer);
+          correctAnswerDisplay = q.options[q.answer];
+
+          q.options.forEach((_, optIdx) => {
+            const lbl = document.getElementById(`opt-${idx}-${optIdx}`);
+            lbl.classList.remove('selected');
+            if (optIdx === q.answer) {
+              lbl.classList.add('correct-opt');
+            } else if (optIdx === userVal && !isCorrect) {
+              lbl.classList.add('wrong-opt');
+            }
+          });
+        } else if (q.type === 'ci') {
+          isCorrect = (userVal === q.answer);
+          correctAnswerDisplay = q.answer ? 'Correct' : 'Incorrect';
+
+          const trueLbl = document.getElementById(`ci-${idx}-true`);
+          const falseLbl = document.getElementById(`ci-${idx}-false`);
+          trueLbl.classList.remove('selected');
+          falseLbl.classList.remove('selected');
+
+          if (q.answer === true) {
+            trueLbl.classList.add('correct-opt');
+            if (userVal === false) falseLbl.classList.add('wrong-opt');
+          } else {
+            falseLbl.classList.add('correct-opt');
+            if (userVal === true) trueLbl.classList.add('wrong-opt');
+          }
+        } else if (q.type === 'dd') {
+          isCorrect = (userVal === q.answer);
+          correctAnswerDisplay = q.answer;
+          const dropZone = document.getElementById(`drop-${idx}`);
+
+          if (isCorrect) {
+            dropZone.classList.add('correct-zone');
+          } else {
+            dropZone.classList.add('wrong-zone');
+            if (!userVal) {
+              dropZone.textContent = 'No answer';
+            }
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          card.classList.add('answered-correct');
+          feedback.className = 'feedback visible correct';
+          feedback.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+        } else {
+          card.classList.add('answered-incorrect');
+          feedback.className = 'feedback visible incorrect';
+          const statusPrefix = userVal === undefined ? 'Unanswered.' : 'Incorrect.';
+          feedback.innerHTML = `<strong>${statusPrefix}</strong> Correct answer: <strong>${correctAnswerDisplay}</strong>. ${q.explanation}`;
+        }
+      });
+
+      const pct = Math.round((score / 24) * 100);
+      let remark = '';
+      if (pct >= 90) {
+        remark = 'Outstanding command of B2 future forms across supply chain contexts.';
+      } else if (pct >= 75) {
+        remark = 'Strong performance! Review the highlighted explanations to refine subtle distinctions.';
+      } else if (pct >= 55) {
+        remark = 'Solid B2 foundation. Pay close attention to time clauses and completed vs. ongoing future actions.';
+      } else {
+        remark = 'Good practice run. Review the grammar rules in each explanation and try another 24-question set.';
+      }
+
+      document.getElementById('scoreValue').textContent = `${score} / 24 (${pct}%)`;
+      document.getElementById('scoreMessage').textContent = remark;
+      const banner = document.getElementById('scoreBanner');
+      banner.classList.add('visible');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', gradeQuiz);
+    document.getElementById('newSetTopBtn').addEventListener('click', () => {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('newSetBottomBtn').addEventListener('click', () => {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('retryNewBtn').addEventListener('click', () => {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initial render
+    renderQuiz();
+  </script>
+</body>
+</html>
