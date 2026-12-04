@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Quiz: Comparative & Superlative Adjectives</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Comparative & Superlative Adjectives</h1>
+                    <p class="text-xs text-slate-500 font-medium">British Council Grammar Reference & Advanced Extensions</p>
+                </div>
+            </div>
+            
+            <!-- Live Score Badge (Visible during quiz) -->
+            <div id="header-stats" class="hidden flex items-center gap-3 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Score</span>
+                <span id="live-score" class="text-sm font-bold text-brand-600">0 / 20</span>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div id="progress-container" class="hidden w-full bg-slate-100 h-1.5">
+            <div id="progress-bar" class="bg-brand-600 h-1.5 transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col justify-center">
+        
+        <!-- 1. START SCREEN -->
+        <section id="start-screen" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center max-w-2xl mx-auto">
+            <div class="w-16 h-16 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl border border-brand-100">
+                <i class="fa-solid fa-spell-check"></i>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Master English Comparisons</h2>
+            <p class="text-slate-600 mb-8 leading-relaxed text-sm sm:text-base">
+                Test your command of English comparative and superlative adjectives across <strong>20 interactive questions</strong>. Covers core spelling rules, irregular forms, intensifiers, and advanced structures.
+            </p>
+
+            <!-- Topic Pills Preview -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-8">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                    <i class="fa-solid fa-layer-group text-brand-600 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-sm text-slate-900">Basic Rules & Spelling</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">1-syllable, CVC doubling, -y to -i, 2+ syllables & dual-form adjectives</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                    <i class="fa-solid fa-shuffle text-amber-500 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-sm text-slate-900">Irregular Adjectives</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Good, bad, far (farther/further), little, and many/much</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                    <i class="fa-solid fa-sliders text-emerald-600 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-sm text-slate-900">Modifiers & Intensifiers</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Much, far, a bit, slightly, by far, and easily</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                    <i class="fa-solid fa-code-compare text-purple-600 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-sm text-slate-900">Advanced Structures</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">'As ... as' equality, 'the + comparative, the + comparative'</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options & Start Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="startQuiz(false)" class="w-full sm:w-auto px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Start Standard Quiz</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+                <button onclick="startQuiz(true)" class="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-slate-50 text-slate-700 font-semibold rounded-xl border border-slate-300 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-shuffle text-slate-500 text-sm"></i>
+                    <span>Shuffle Questions</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. QUIZ SCREEN -->
+        <section id="quiz-screen" class="hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                
+                <!-- Question Header Meta -->
+                <div class="bg-slate-50/80 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span id="question-number" class="text-sm font-bold text-slate-900 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                            Question 1 of 20
+                        </span>
+                        <span id="question-type-badge" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-700">
+                            Multiple Choice
+                        </span>
+                    </div>
+                    <span id="category-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200">
+                        Basic Rules
+                    </span>
+                </div>
+
+                <!-- Question Body -->
+                <div class="p-6 sm:p-8">
+                    <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-2">
+                        <!-- Dynamic Question Prompt -->
+                    </h2>
+                    <p id="question-subtext" class="text-sm text-slate-500 mb-6 hidden">
+                        <!-- Optional instruction hint -->
+                    </p>
+
+                    <!-- Dynamic Answer Input Area -->
+                    <div id="answer-container" class="space-y-3">
+                        <!-- Rendered dynamically based on question type -->
+                    </div>
+
+                    <!-- Submit Button (For Text Input & Dropdown types) -->
+                    <div id="submit-action-container" class="mt-6 hidden">
+                        <button id="submit-answer-btn" onclick="submitCurrentInput()" class="w-full sm:w-auto px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-sm transition-all cursor-pointer">
+                            Check Answer
+                        </button>
+                    </div>
+
+                    <!-- Immediate Feedback Box -->
+                    <div id="feedback-box" class="hidden mt-6 rounded-xl p-5 border transition-all">
+                        <div class="flex items-start gap-3.5">
+                            <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-white font-bold">
+                                <!-- Icon injected via JS -->
+                            </div>
+                            <div class="flex-grow">
+                                <h3 id="feedback-title" class="font-bold text-base mb-1">
+                                    <!-- Correct / Incorrect -->
+                                </h3>
+                                <p id="feedback-correct-answer" class="text-sm font-semibold mb-2 hidden">
+                                    <!-- Shows expected answer if user got it wrong -->
+                                </p>
+                                <p id="feedback-explanation" class="text-sm leading-relaxed">
+                                    <!-- Detailed grammar rule explanation -->
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Controls -->
+                <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 font-medium hidden sm:inline">
+                        Press <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-600">Enter</kbd> to submit or continue
+                    </span>
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden ml-auto px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <span id="next-btn-text">Next Question</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. RESULTS SCREEN -->
+        <section id="results-screen" class="hidden space-y-6">
+            <!-- Score Summary Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center">
+                <div id="result-trophy" class="w-20 h-20 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-5 text-3xl border-4 border-brand-100">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Quiz Completed!</h2>
+                <p id="result-message" class="text-slate-600 max-w-lg mx-auto mb-8 text-sm sm:text-base">
+                    Great job working through the British Council comparative and superlative grammar rules.
+                </p>
+
+                <!-- Big Score Metrics -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mb-8">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Total Score</div>
+                        <div id="final-score" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0/20</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Accuracy</div>
+                        <div id="final-percentage" class="text-2xl sm:text-3xl font-extrabold text-brand-600">0%</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Mastery</div>
+                        <div id="final-grade" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">A+</div>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="max-w-2xl mx-auto text-left mb-8">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Performance by Grammar Category</h3>
+                    <div id="category-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Category progress cards injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button id="toggle-review-btn" onclick="toggleReviewSection()" class="px-6 py-3 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold rounded-xl border border-amber-200 transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span id="toggle-review-text">Review Missed Questions</span>
+                    </button>
+                    <button onclick="startQuiz(false)" class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Retake Quiz</span>
+                    </button>
+                    <button onclick="startQuiz(true)" class="px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 font-semibold rounded-xl border border-slate-300 transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span>Retake (Shuffled)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Review Missed Questions Section -->
+            <div id="review-section" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Missed Questions Review</h3>
+                        <p class="text-sm text-slate-500">Study the grammar explanations for the items you missed.</p>
+                    </div>
+                    <span id="missed-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
+                        0 Missed
+                    </span>
+                </div>
+                <div id="missed-questions-list" class="space-y-6">
+                    <!-- Missed question cards injected via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-6 mt-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
+            <p>Inspired by the British Council LearnEnglish Grammar Reference on Comparative and Superlative Adjectives.</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * Comprehensive 20-Question Dataset
+         * Categories:
+         * 1. "Basic Rules" (1-syllable, CVC doubling, -y to -i, 2+ syllables, dual-form 2-syllable)
+         * 2. "Irregulars" (good, bad, far, little, many/much)
+         * 3. "Modifiers & Structures" (much/far/a bit/by far, 'as ... as')
+         * 4. "Advanced Extensions" ('the + comparative, the + comparative', nuanced exceptions)
+         */
+        const quizQuestions = [
+            // --- CATEGORY 1: BASIC RULES (Questions 1 - 6) ---
+            {
+                id: 1,
+                category: "Basic Rules",
+                type: "mcq",
+                typeLabel: "Multiple Choice",
+                question: "Which sentence correctly uses the comparative form of a one-syllable adjective ending in consonant-vowel-consonant (CVC)?",
+                options: [
+                    "July is usually hoter than May in Madrid.",
+                    "July is usually hotter than May in Madrid.",
+                    "July is usually more hot than May in Madrid.",
+                    "July is usually hottest than May in Madrid."
+                ],
+                correctAnswer: "July is usually hotter than May in Madrid.",
+                explanation: "<strong>CVC Doubling Rule:</strong> For one-syllable adjectives ending in a single vowel followed by a single consonant (like <em>hot, big, fat, thin</em>), we double the final consonant before adding <strong>-er</strong> or <strong>-est</strong> (<em>hot &rarr; hotter &rarr; hottest</em>)."
+            },
+            {
+                id: 2,
+                category: "Basic Rules",
+                type: "fill",
+                typeLabel: "Fill in the Blank",
+                question: "Complete the sentence with the superlative form of the adjective in brackets: <br><span class='text-brand-600 font-semibold mt-2 inline-block'>\"That was the __________ (happy) day of my entire life!\"</span>",
+                subtext: "Type the single missing word below.",
+                placeholder: "e.g., happiest",
+                correctAnswers: ["happiest"],
+                explanation: "<strong>Adjectives Ending in -y:</strong> For two-syllable adjectives ending in a consonant + <strong>-y</strong> (like <em>happy, busy, easy</em>), change the <strong>-y</strong> to <strong>-i</strong> and add <strong>-er</strong> or <strong>-est</strong> (<em>happy &rarr; happier &rarr; happiest</em>)."
+            },
+            {
+                id: 3,
+                category: "Basic Rules",
+                type: "tf",
+                typeLabel: "True / False",
+                question: "True or False: Two-syllable adjectives such as <em>clever, quiet, simple,</em> and <em>narrow</em> can ONLY form their comparative and superlative using <em>more</em> and <em>most</em>.",
+                correctAnswer: "False",
+                explanation: "<strong>Dual-Form Two-Syllable Adjectives:</strong> False! According to British Council grammar rules, certain common two-syllable adjectives (including <em>clever, quiet, simple, narrow, gentle,</em> and <em>friendly</em>) can take <strong>either</strong> <em>-er/-est</em> (<em>cleverer, quieter, simpler</em>) <strong>or</strong> <em>more/most</em> (<em>more clever, more quiet, more simple</em>)."
+            },
+            {
+                id: 4,
+                category: "Basic Rules",
+                type: "dropdown",
+                typeLabel: "Sentence Completion",
+                question: "Choose the correct form to complete the sentence:",
+                sentenceBefore: "This modern art exhibition is",
+                sentenceAfter: "than the one we visited last winter.",
+                dropdownOptions: [
+                    "interestinger",
+                    "more interesting",
+                    "most interesting",
+                    "more interestinger"
+                ],
+                correctAnswer: "more interesting",
+                explanation: "<strong>Adjectives with Two or More Syllables:</strong> For most adjectives with two syllables (not ending in -y) and all adjectives with three or more syllables (<em>in-ter-est-ing</em> = 4 syllables), use <strong>more</strong> for the comparative and <strong>most</strong> for the superlative."
+            },
+            {
+                id: 5,
+                category: "Basic Rules",
+                type: "mcq",
+                typeLabel: "Error Correction",
+                question: "Identify the grammatically <strong>INCORRECT</strong> sentence below:",
+                options: [
+                    "This lane is narrower than the main road.",
+                    "This lane is more narrow than the main road.",
+                    "This lane is more narrower than the main road.",
+                    "This is the narrowest lane in the village."
+                ],
+                correctAnswer: "This lane is more narrower than the main road.",
+                explanation: "<strong>Avoid Double Comparatives:</strong> While <em>narrow</em> allows either <em>narrower</em> or <em>more narrow</em>, you must never combine both <em>more</em> and <em>-er</em> together (<em>more narrower</em> is always incorrect)."
+            },
+            {
+                id: 6,
+                category: "Basic Rules",
+                type: "fill",
+                typeLabel: "Fill in the Blank",
+                question: "Type the comparative form of the adjective <strong>'wet'</strong>: <br><span class='text-brand-600 font-semibold mt-2 inline-block'>\"November is consistently __________ than August in London.\"</span>",
+                subtext: "Remember the spelling rule for short CVC adjectives.",
+                placeholder: "Type your answer...",
+                correctAnswers: ["wetter"],
+                explanation: "<strong>CVC Doubling Rule:</strong> <em>Wet</em> is a one-syllable consonant-vowel-consonant (w-e-t) adjective, so the final <strong>t</strong> doubles before adding <strong>-er</strong> (<em>wetter</em>). Note: Adjectives ending in <em>-w, -x,</em> or <em>-y</em> (like <em>new &rarr; newer</em>) do NOT double."
+            },
+
+            // --- CATEGORY 2: IRREGULARS (Questions 7 - 11) ---
+            {
+                id: 7,
+                category: "Irregulars",
+                type: "mcq",
+                typeLabel: "Multiple Choice",
+                question: "Which set shows the correct irregular comparative and superlative forms of <strong>bad</strong>?",
+                options: [
+                    "badder / baddest",
+                    "worse / worst",
+                    "worser / worst",
+                    "worse / baddest"
+                ],
+                correctAnswer: "worse / worst",
+                explanation: "<strong>Irregular Adjectives:</strong> <em>Bad</em> is completely irregular: <strong>bad &rarr; worse &rarr; worst</strong>. Similarly, <em>good</em> becomes <strong>better &rarr; best</strong>."
+            },
+            {
+                id: 8,
+                category: "Irregulars",
+                type: "dropdown",
+                typeLabel: "Nuanced Usage",
+                question: "Select the best option when referring to <strong>additional</strong> information (not physical distance):",
+                sentenceBefore: "Please contact our support desk if you require any",
+                sentenceAfter: "details about the schedule.",
+                dropdownOptions: [
+                    "farther",
+                    "further",
+                    "farthest",
+                    "more far"
+                ],
+                correctAnswer: "further",
+                explanation: "<strong>Farther vs. Further:</strong> Both <em>farther</em> and <em>further</em> can describe physical distance, but only <strong>further</strong> is used in a figurative sense to mean 'additional' or 'more' (e.g., <em>further details, further questions</em>)."
+            },
+            {
+                id: 9,
+                category: "Irregulars",
+                type: "fill",
+                typeLabel: "Fill in the Blank",
+                question: "Complete the sentence with the irregular superlative of <strong>little</strong> (meaning the smallest amount): <br><span class='text-brand-600 font-semibold mt-2 inline-block'>\"Out of all the candidates, he showed the __________ interest in the role.\"</span>",
+                subtext: "Type the single missing word.",
+                placeholder: "Type your answer...",
+                correctAnswers: ["least"],
+                explanation: "<strong>Irregular Determiner/Adjective 'Little':</strong> When referring to uncountable amounts, <em>little</em> has the irregular comparative <strong>less</strong> and superlative <strong>least</strong> (<em>little &rarr; less &rarr; least</em>)."
+            },
+            {
+                id: 10,
+                category: "Irregulars",
+                type: "tf",
+                typeLabel: "True / False",
+                question: "True or False: The adjectives <em>many</em> and <em>much</em> share the exact same comparative (<em>more</em>) and superlative (<em>most</em>) forms.",
+                correctAnswer: "True",
+                explanation: "<strong>Many & Much:</strong> True! Even though <em>many</em> is used with countable nouns and <em>much</em> with uncountable nouns, both share the irregular comparative <strong>more</strong> and superlative <strong>most</strong>."
+            },
+            {
+                id: 11,
+                category: "Irregulars",
+                type: "mcq",
+                typeLabel: "Multiple Choice",
+                question: "Choose the sentence that uses an irregular superlative correctly:",
+                options: [
+                    "She is the goodest pianist in the conservatory.",
+                    "Neptune is the most far planet from the Sun.",
+                    "That was the worst storm we have seen in decades.",
+                    "He has the most little patience of anyone I know."
+                ],
+                correctAnswer: "That was the worst storm we have seen in decades.",
+                explanation: "<strong>Irregular Superlatives:</strong> <em>Worst</em> is the superlative of <em>bad</em>. The other options contain non-standard forms (should be <em>best</em>, <em>farthest/furthest</em>, and <em>least</em>)."
+            },
+
+            // --- CATEGORY 3: MODIFIERS & STRUCTURES (Questions 12 - 16) ---
+            {
+                id: 12,
+                category: "Modifiers & Structures",
+                type: "mcq",
+                typeLabel: "Multiple Choice",
+                question: "Which modifier CANNOT be used to make a comparative adjective stronger?",
+                options: [
+                    "much",
+                    "far",
+                    "a lot",
+                    "very"
+                ],
+                correctAnswer: "very",
+                explanation: "<strong>Modifying Comparatives:</strong> We never use <em>very</em> with comparative adjectives (e.g., <em>very taller</em> is incorrect). Instead, use intensifiers like <strong>much, far, a lot,</strong> or <strong>considerably</strong> (e.g., <em>much taller, far more expensive</em>)."
+            },
+            {
+                id: 13,
+                category: "Modifiers & Structures",
+                type: "dropdown",
+                typeLabel: "Superlative Modifiers",
+                question: "Select the correct intensifier to emphasize a superlative adjective:",
+                sentenceBefore: "Mount Everest is",
+                sentenceAfter: "the highest mountain above sea level.",
+                dropdownOptions: [
+                    "much",
+                    "by far",
+                    "a bit",
+                    "slightly"
+                ],
+                correctAnswer: "by far",
+                explanation: "<strong>Modifying Superlatives:</strong> To emphasize a superlative, we use phrases like <strong>by far</strong>, <strong>easily</strong>, or <strong>nearly</strong> (e.g., <em>by far the highest</em>). Words like <em>a bit</em> or <em>slightly</em> only modify comparatives."
+            },
+            {
+                id: 14,
+                category: "Modifiers & Structures",
+                type: "fill",
+                typeLabel: "Fill in the Blank",
+                question: "Complete the comparison of equality using the base adjective <strong>'fast'</strong>: <br><span class='text-brand-600 font-semibold mt-2 inline-block'>\"Electric trains can be just as __________ as domestic flights.\"</span>",
+                subtext: "Use the positive (base) form of the adjective.",
+                placeholder: "Type your answer...",
+                correctAnswers: ["fast"],
+                explanation: "<strong>'As + Adjective + As' Structure:</strong> When comparing two equal things using <strong>as ... as</strong> (or <em>not as ... as</em>), always use the base (uninflected) adjective—never the comparative form (<em>as fast as</em>, NOT <em>as faster as</em>)."
+            },
+            {
+                id: 15,
+                category: "Modifiers & Structures",
+                type: "mcq",
+                typeLabel: "Small Differences",
+                question: "Which sentence expresses a <strong>small</strong> difference between two things?",
+                options: [
+                    "Today's exam was far easier than yesterday's.",
+                    "Today's exam was slightly easier than yesterday's.",
+                    "Today's exam was much easier than yesterday's.",
+                    "Today's exam was a lot easier than yesterday's."
+                ],
+                correctAnswer: "Today's exam was slightly easier than yesterday's.",
+                explanation: "<strong>Mitigators for Small Differences:</strong> To show a small difference with comparatives, use <strong>a bit, a little,</strong> or <strong>slightly</strong> (<em>slightly easier</em>). <em>Far, much,</em> and <em>a lot</em> indicate big differences."
+            },
+            {
+                id: 16,
+                category: "Modifiers & Structures",
+                type: "tf",
+                typeLabel: "True / False",
+                question: "True or False: In informal spoken English, it is acceptable to say <em>\"She is taller than me\"</em> as well as <em>\"She is taller than I am.\"</em>",
+                correctAnswer: "True",
+                explanation: "<strong>Pronouns After 'Than':</strong> True! According to the British Council grammar reference, after <em>than</em> we usually use an object pronoun (<em>me, him, her, us, them</em>) in everyday English, or a subject pronoun + auxiliary verb (<em>I am, he is</em>) in more formal contexts."
+            },
+
+            // --- CATEGORY 4: ADVANCED EXTENSIONS (Questions 17 - 20) ---
+            {
+                id: 17,
+                category: "Advanced Extensions",
+                type: "dropdown",
+                typeLabel: "Correlative Comparatives",
+                question: "Complete the 'the + comparative, the + comparative' parallel structure:",
+                sentenceBefore: "The harder you practice your pronunciation,",
+                sentenceAfter: "you will sound to native speakers.",
+                dropdownOptions: [
+                    "the natural",
+                    "the most natural",
+                    "the more natural",
+                    "more naturally"
+                ],
+                correctAnswer: "the more natural",
+                explanation: "<strong>'The + Comparative, The + Comparative':</strong> This structure shows that two things change together proportionally. Both clauses require <strong>the + comparative adjective/adverb</strong> (<em>The harder..., the more natural...</em>)."
+            },
+            {
+                id: 18,
+                category: "Advanced Extensions",
+                type: "mcq",
+                typeLabel: "Article Rules",
+                question: "When do we omit <strong>'the'</strong> before a superlative adjective?",
+                options: [
+                    "When the adjective has three or more syllables.",
+                    "When a possessive determiner (my, his, their, Jane's) comes before it.",
+                    "When the superlative comes at the end of a sentence.",
+                    "When comparing more than ten items."
+                ],
+                correctAnswer: "When a possessive determiner (my, his, their, Jane's) comes before it.",
+                explanation: "<strong>Possessives Replace 'The':</strong> We normally use <em>the</em> before superlatives (<em>the best friend</em>), EXCEPT when a possessive determiner precedes the superlative (e.g., <em>my best friend</em>, <em>London's oldest pub</em>—never <em>the my best friend</em>)."
+            },
+            {
+                id: 19,
+                category: "Advanced Extensions",
+                type: "fill",
+                typeLabel: "Fill in the Blank",
+                question: "Complete this 'the + comparative' idiom: <br><span class='text-brand-600 font-semibold mt-2 inline-block'>\"Everyone is welcome to the party—the more, the __________ (merry)!\"</span>",
+                subtext: "Apply the -y to -i comparative rule.",
+                placeholder: "Type your answer...",
+                correctAnswers: ["merrier"],
+                explanation: "<strong>Idiomatic 'The + Comparative':</strong> <em>\"The more, the merrier\"</em> is a classic English idiom using <em>merry &rarr; merrier</em> (-y changes to -i before -er)."
+            },
+            {
+                id: 20,
+                category: "Advanced Extensions",
+                type: "mcq",
+                typeLabel: "Gradual Change",
+                question: "Which sentence correctly describes a continuous or gradual increase using repeated comparatives?",
+                options: [
+                    "Because of climate change, summers are getting hot and hotter.",
+                    "Because of climate change, summers are getting hotter and hotter.",
+                    "Because of climate change, summers are getting more and hotter.",
+                    "Because of climate change, summers are getting hottest and hottest."
+                ],
+                correctAnswer: "Because of climate change, summers are getting hotter and hotter.",
+                explanation: "<strong>Repeated Comparatives for Gradual Change:</strong> To show that something is increasing or decreasing continuously over time, repeat the comparative form with <em>and</em>: <strong>hotter and hotter</strong> (or <em>more and more expensive</em> for longer adjectives)."
+            }
+        ];
+
+        // --- STATE VARIABLES ---
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let userAnswers = []; // Stores { questionObj, userAnswer, isCorrect }
+        let isAnswered = false;
+
+        // --- DOM ELEMENTS ---
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const headerStats = document.getElementById('header-stats');
+        const liveScoreEl = document.getElementById('live-score');
+        const progressContainer = document.getElementById('progress-container');
+        const progressBar = document.getElementById('progress-bar');
+
+        const questionNumberEl = document.getElementById('question-number');
+        const questionTypeBadge = document.getElementById('question-type-badge');
+        const categoryBadge = document.getElementById('category-badge');
+        const questionTextEl = document.getElementById('question-text');
+        const questionSubtextEl = document.getElementById('question-subtext');
+        const answerContainer = document.getElementById('answer-container');
+        const submitActionContainer = document.getElementById('submit-action-container');
+        const submitAnswerBtn = document.getElementById('submit-answer-btn');
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackCorrectAnswer = document.getElementById('feedback-correct-answer');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+        const nextBtn = document.getElementById('next-btn');
+        const nextBtnText = document.getElementById('next-btn-text');
+
+        /**
+         * Utility: Fisher-Yates Array Shuffle
+         */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /**
+         * Initializes and starts the quiz
+         * @param {boolean} shouldShuffle - Whether to randomize question order
+         */
+        function startQuiz(shouldShuffle = false) {
+            activeQuestions = shouldShuffle ? shuffleArray(quizQuestions) : [...quizQuestions];
+            currentIndex = 0;
+            score = 0;
+            userAnswers = [];
+            isAnswered = false;
+
+            // Update UI visibility
+            startScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            document.getElementById('review-section').classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            headerStats.classList.remove('hidden');
+            progressContainer.classList.remove('hidden');
+
+            updateScoreDisplay();
+            renderQuestion();
+        }
+
+        /**
+         * Updates header score pill and progress bar
+         */
+        function updateScoreDisplay() {
+            liveScoreEl.textContent = `${score} / ${activeQuestions.length}`;
+            const progressPercent = (currentIndex / activeQuestions.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+        }
+
+        /**
+         * Renders the current question based on its type (mcq, tf, fill, dropdown)
+         */
+        function renderQuestion() {
+            isAnswered = false;
+            const q = activeQuestions[currentIndex];
+
+            // Reset feedback & navigation states
+            feedbackBox.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            submitActionContainer.classList.add('hidden');
+            answerContainer.innerHTML = '';
+
+            // Update Metadata Badges
+            questionNumberEl.textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+            questionTypeBadge.textContent = q.typeLabel;
+            categoryBadge.textContent = q.category;
+
+            // Color-code category pill
+            const categoryColors = {
+                "Basic Rules": "bg-brand-50 text-brand-700 border-brand-200",
+                "Irregulars": "bg-amber-50 text-amber-800 border-amber-200",
+                "Modifiers & Structures": "bg-emerald-50 text-emerald-800 border-emerald-200",
+                "Advanced Extensions": "bg-purple-50 text-purple-800 border-purple-200"
+            };
+            categoryBadge.className = `text-xs font-semibold px-3 py-1 rounded-full border ${categoryColors[q.category] || categoryColors["Basic Rules"]}`;
+
+            // Question Text & Optional Subtext
+            questionTextEl.innerHTML = q.question;
+            if (q.subtext) {
+                questionSubtextEl.textContent = q.subtext;
+                questionSubtextEl.classList.remove('hidden');
+            } else {
+                questionSubtextEl.classList.add('hidden');
+            }
+
+            // Render specific input UI
+            if (q.type === 'mcq') {
+                renderMCQ(q);
+            } else if (q.type === 'tf') {
+                renderTF(q);
+            } else if (q.type === 'fill') {
+                renderFillBlank(q);
+            } else if (q.type === 'dropdown') {
+                renderDropdown(q);
+            }
+        }
+
+        /**
+         * Renders Multiple Choice Options
+         */
+        function renderMCQ(q) {
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.value = optionText;
+                btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 transition-all flex items-center gap-3.5 group cursor-pointer';
+                btn.innerHTML = `
+                    <span class="option-letter w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-brand-100 text-slate-600 group-hover:text-brand-700 font-bold text-sm flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-medium text-slate-800 text-sm sm:text-base">${optionText}</span>
+                `;
+                btn.onclick = () => handleOptionSelect(optionText, btn);
+                answerContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * Renders True / False Buttons
+         */
+        function renderTF(q) {
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+
+            ['True', 'False'].forEach(val => {
+                const isTrue = val === 'True';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.value = val;
+                btn.className = 'option-btn p-5 rounded-xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 transition-all flex items-center justify-center gap-3 font-bold text-base text-slate-800 cursor-pointer';
+                btn.innerHTML = `
+                    <i class="fa-solid ${isTrue ? 'fa-circle-check text-emerald-500' : 'fa-circle-xmark text-rose-500'} text-xl"></i>
+                    <span>${val}</span>
+                `;
+                btn.onclick = () => handleOptionSelect(val, btn);
+                grid.appendChild(btn);
+            });
+
+            answerContainer.appendChild(grid);
+        }
+
+        /**
+         * Renders Fill-in-the-Blank Text Input
+         */
+        function renderFillBlank(q) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'max-w-md';
+            wrapper.innerHTML = `
+                <div class="relative">
+                    <input type="text" id="fill-input" autocomplete="off" spellcheck="false"
+                        placeholder="${q.placeholder || 'Type your answer...'}"
+                        class="w-full px-4 py-3.5 text-base font-medium rounded-xl border-2 border-slate-300 focus:border-brand-600 focus:outline-none transition-colors bg-white text-slate-900"
+                    />
+                </div>
+            `;
+            answerContainer.appendChild(wrapper);
+            submitActionContainer.classList.remove('hidden');
+
+            // Auto-focus input
+            setTimeout(() => {
+                const input = document.getElementById('fill-input');
+                if (input) input.focus();
+            }, 50);
+        }
+
+        /**
+         * Renders Inline Dropdown Sentence Completion
+         */
+        function renderDropdown(q) {
+            const box = document.createElement('div');
+            box.className = 'p-5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-lg font-medium text-slate-800 leading-loose';
+
+            const optionsHtml = q.dropdownOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+
+            box.innerHTML = `
+                <span>${q.sentenceBefore}</span>
+                <select id="dropdown-select" class="mx-1.5 px-3.5 py-1.5 rounded-lg border-2 border-brand-400 bg-white text-brand-700 font-bold focus:outline-none focus:border-brand-600 cursor-pointer shadow-2xs">
+                    <option value="" disabled selected>-- select --</option>
+                    ${optionsHtml}
+                </select>
+                <span>${q.sentenceAfter}</span>
+            `;
+            answerContainer.appendChild(box);
+            submitActionContainer.classList.remove('hidden');
+        }
+
+        /**
+         * Handles immediate click selection for MCQ and True/False
+         */
+        function handleOptionSelect(selectedValue, clickedBtn) {
+            if (isAnswered) return;
+            const q = activeQuestions[currentIndex];
+            const isCorrect = selectedValue === q.correctAnswer;
+
+            // Style all option buttons
+            const allBtns = answerContainer.querySelectorAll('.option-btn');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-brand-500', 'hover:bg-brand-50/40', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                const btnVal = btn.dataset.value;
+                if (btnVal === q.correctAnswer) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/80');
+                    const letterBadge = btn.querySelector('.option-letter');
+                    if (letterBadge) {
+                        letterBadge.className = 'option-letter w-8 h-8 rounded-lg bg-emerald-500 text-white font-bold text-sm flex items-center justify-center shrink-0';
+                    }
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-rose-500', 'bg-rose-50/80');
+                    const letterBadge = btn.querySelector('.option-letter');
+                    if (letterBadge) {
+                        letterBadge.className = 'option-letter w-8 h-8 rounded-lg bg-rose-500 text-white font-bold text-sm flex items-center justify-center shrink-0';
+                    }
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            finalizeQuestionEvaluation(isCorrect, selectedValue, q.correctAnswer);
+        }
+
+        /**
+         * Handles submission for Fill-in-the-Blank and Dropdown questions
+         */
+        function submitCurrentInput() {
+            if (isAnswered) return;
+            const q = activeQuestions[currentIndex];
+
+            if (q.type === 'fill') {
+                const inputEl = document.getElementById('fill-input');
+                const rawVal = inputEl.value.trim();
+
+                if (!rawVal) {
+                    // Subtle shake/border highlight if empty
+                    inputEl.classList.add('border-rose-400', 'bg-rose-50/30');
+                    inputEl.focus();
+                    return;
+                }
+
+                inputEl.disabled = true;
+                const normalizedUser = rawVal.toLowerCase().replace(/\s+/g, ' ');
+                const isCorrect = q.correctAnswers.some(ans => ans.toLowerCase() === normalizedUser);
+
+                if (isCorrect) {
+                    inputEl.classList.remove('border-slate-300', 'border-rose-400');
+                    inputEl.classList.add('border-emerald-500', 'bg-emerald-50/60', 'text-emerald-900', 'font-bold');
+                } else {
+                    inputEl.classList.remove('border-slate-300');
+                    inputEl.classList.add('border-rose-500', 'bg-rose-50/60', 'text-rose-900', 'line-through');
+                }
+
+                submitActionContainer.classList.add('hidden');
+                finalizeQuestionEvaluation(isCorrect, rawVal, q.correctAnswers[0]);
+
+            } else if (q.type === 'dropdown') {
+                const selectEl = document.getElementById('dropdown-select');
+                const selectedVal = selectEl.value;
+
+                if (!selectedVal) {
+                    selectEl.classList.add('border-rose-500');
+                    selectEl.focus();
+                    return;
+                }
+
+                selectEl.disabled = true;
+                const isCorrect = selectedVal === q.correctAnswer;
+
+                if (isCorrect) {
+                    selectEl.className = 'mx-1.5 px-3.5 py-1.5 rounded-lg border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-bold';
+                } else {
+                    selectEl.className = 'mx-1.5 px-3.5 py-1.5 rounded-lg border-2 border-rose-500 bg-rose-50 text-rose-800 font-bold';
+                }
+
+                submitActionContainer.classList.add('hidden');
+                finalizeQuestionEvaluation(isCorrect, selectedVal, q.correctAnswer);
+            }
+        }
+
+        /**
+         * Records score, shows grammar explanation card, and displays Next button
+         */
+        function finalizeQuestionEvaluation(isCorrect, userAnswerText, expectedAnswerText) {
+            isAnswered = true;
+            const q = activeQuestions[currentIndex];
+
+            if (isCorrect) {
+                score++;
+            }
+
+            userAnswers.push({
+                questionObj: q,
+                userAnswer: userAnswerText,
+                expectedAnswer: expectedAnswerText,
+                isCorrect: isCorrect
+            });
+
+            // Update score & progress bar
+            liveScoreEl.textContent = `${score} / ${activeQuestions.length}`;
+            const completedPercent = ((currentIndex + 1) / activeQuestions.length) * 100;
+            progressBar.style.width = `${completedPercent}%`;
+
+            // Configure Feedback Banner
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-50/90', 'border-emerald-200');
+                feedbackIcon.className = 'w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                feedbackTitle.className = 'font-bold text-base mb-1 text-emerald-900';
+                feedbackTitle.textContent = 'Correct! Well done.';
+                feedbackCorrectAnswer.classList.add('hidden');
+                feedbackExplanation.className = 'text-sm leading-relaxed text-emerald-800';
+            } else {
+                feedbackBox.classList.add('bg-rose-50/90', 'border-rose-200');
+                feedbackIcon.className = 'w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                feedbackTitle.className = 'font-bold text-base mb-1 text-rose-900';
+                feedbackTitle.textContent = 'Not quite right.';
+                feedbackCorrectAnswer.className = 'text-sm font-semibold mb-2 text-rose-900 bg-white/70 px-3 py-1.5 rounded-lg border border-rose-200 inline-block';
+                feedbackCorrectAnswer.innerHTML = `Correct answer: <span class="text-emerald-700 font-bold">${expectedAnswerText}</span>`;
+                feedbackCorrectAnswer.classList.remove('hidden');
+                feedbackExplanation.className = 'text-sm leading-relaxed text-rose-900';
+            }
+
+            feedbackExplanation.innerHTML = q.explanation;
+
+            // Show Next / Finish Button
+            nextBtn.classList.remove('hidden');
+            if (currentIndex === activeQuestions.length - 1) {
+                nextBtnText.textContent = 'View Final Results';
+            } else {
+                nextBtnText.textContent = 'Next Question';
+            }
+        }
+
+        /**
+         * Advances to next question or triggers Final Results
+         */
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /**
+         * Renders the Final Results & Category Breakdown
+         */
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            headerStats.classList.add('hidden');
+            progressContainer.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const percentage = Math.round((score / total) * 100);
+
+            document.getElementById('final-score').textContent = `${score}/${total}`;
+            document.getElementById('final-percentage').textContent = `${percentage}%`;
+
+            // Determine Grade & Feedback Message
+            let grade = 'C';
+            let message = 'Good effort! Review the missed grammar rules below to sharpen your accuracy.';
+            let trophyClasses = 'bg-amber-50 text-amber-500 border-amber-100';
+
+            if (percentage >= 90) {
+                grade = 'A+';
+                message = 'Outstanding mastery! You have a commanding grasp of English comparative and superlative structures.';
+                trophyClasses = 'bg-emerald-50 text-emerald-600 border-emerald-100';
+            } else if (percentage >= 80) {
+                grade = 'A';
+                message = 'Great job! You know almost all the rules, including tricky irregulars and intensifiers.';
+                trophyClasses = 'bg-brand-50 text-brand-600 border-brand-100';
+            } else if (percentage >= 70) {
+                grade = 'B';
+                message = 'Solid performance! Check the missed items to master subtle spelling and modifier rules.';
+            }
+
+            document.getElementById('final-grade').textContent = grade;
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('result-trophy').className = `w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 text-3xl border-4 ${trophyClasses}`;
+
+            // Calculate Category Breakdown
+            const categories = ["Basic Rules", "Irregulars", "Modifiers & Structures", "Advanced Extensions"];
+            const breakdownContainer = document.getElementById('category-breakdown');
+            breakdownContainer.innerHTML = '';
+
+            categories.forEach(cat => {
+                const catItems = userAnswers.filter(item => item.questionObj.category === cat);
+                const catCorrect = catItems.filter(item => item.isCorrect).length;
+                const catTotal = catItems.length;
+                const catPct = catTotal > 0 ? Math.round((catCorrect / catTotal) * 100) : 0;
+
+                let barColor = 'bg-brand-600';
+                if (catPct === 100) barColor = 'bg-emerald-500';
+                else if (catPct < 60) barColor = 'bg-amber-500';
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-sm font-bold text-slate-800 mb-2">
+                        <span>${cat}</span>
+                        <span class="text-slate-600">${catCorrect}/${catTotal} (${catPct}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2">
+                        <div class="${barColor} h-2 rounded-full transition-all duration-500" style="width: ${catPct}%"></div>
+                    </div>
+                `;
+                breakdownContainer.appendChild(card);
+            });
+
+            // Prepare Missed Questions Review
+            const missedItems = userAnswers.filter(item => !item.isCorrect);
+            const toggleReviewBtn = document.getElementById('toggle-review-btn');
+            const missedList = document.getElementById('missed-questions-list');
+            const missedBadge = document.getElementById('missed-count-badge');
+
+            if (missedItems.length === 0) {
+                toggleReviewBtn.classList.add('hidden');
+            } else {
+                toggleReviewBtn.classList.remove('hidden');
+                document.getElementById('toggle-review-text').textContent = `Review Missed Questions (${missedItems.length})`;
+                missedBadge.textContent = `${missedItems.length} Missed`;
+                missedList.innerHTML = '';
+
+                missedItems.forEach((item, index) => {
+                    const q = item.questionObj;
+                    // Construct clean prompt for dropdown questions
+                    let displayPrompt = q.question;
+                    if (q.type === 'dropdown') {
+                        displayPrompt += `<br><span class="text-slate-700 font-normal italic mt-1 inline-block">"${q.sentenceBefore} [ _____ ] ${q.sentenceAfter}"</span>`;
+                    }
+
+                    const reviewCard = document.createElement('div');
+                    reviewCard.className = 'p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3';
+                    reviewCard.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-white border border-slate-200 text-slate-600">
+                                ${q.category} &bull; ${q.typeLabel}
+                            </span>
+                        </div>
+                        <div class="font-bold text-slate-900 text-sm sm:text-base">${displayPrompt}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                            <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900">
+                                <span class="text-xs font-bold uppercase block text-rose-600 mb-0.5">Your Answer</span>
+                                <span class="font-medium line-through">${item.userAnswer}</span>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
+                                <span class="text-xs font-bold uppercase block text-emerald-600 mb-0.5">Correct Answer</span>
+                                <span class="font-bold">${item.expectedAnswer}</span>
+                            </div>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-700 bg-white p-3.5 rounded-lg border border-slate-200/80 leading-relaxed">
+                            <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${q.explanation}
+                        </div>
+                    `;
+                    missedList.appendChild(reviewCard);
+                });
+            }
+        }
+
+        /**
+         * Toggles visibility of the Missed Questions review panel
+         */
+        function toggleReviewSection() {
+            const reviewSec = document.getElementById('review-section');
+            reviewSec.classList.toggle('hidden');
+            if (!reviewSec.classList.contains('hidden')) {
+                reviewSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        /**
+         * Keyboard Accessibility: Enter key submits text/dropdown or advances to next question
+         */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !quizScreen.classList.contains('hidden')) {
+                e.preventDefault();
+                if (!isAnswered) {
+                    const q = activeQuestions[currentIndex];
+                    if (q.type === 'fill' || q.type === 'dropdown') {
+                        submitCurrentInput();
+                    }
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
