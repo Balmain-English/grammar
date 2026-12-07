@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B1 English: Past Simple in Home Improvement &amp; DIY</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #1e293b;
+      --navy-light: #334155;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --amber-dark: #b45309;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --indigo: #3730a3;
+      --indigo-light: #e0e7ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --radius: 10px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 1.75rem 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .pill-level {
+      background: var(--amber);
+      color: #1e293b;
+    }
+
+    .pill-topic {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      margin: 0.25rem 0 0;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    .score-summary-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .total-score-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
+    }
+
+    .total-score-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    /* Navigation Tabs */
+    .tab-nav-wrapper {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-nav {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0 1rem;
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+      background: var(--surface-alt);
+    }
+
+    .tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--amber);
+      font-weight: 700;
+    }
+
+    .tab-score-tag {
+      font-size: 0.75rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .tab-btn.active .tab-score-tag {
+      background: var(--amber-light);
+      color: var(--amber-dark);
+    }
+
+    .tab-score-tag.completed {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1020px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-desc {
+      margin: 0.3rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Filter Buttons for Verbs */
+    .filter-group {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.42rem 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Verb Table */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    .verb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    .verb-table th {
+      text-align: left;
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 0.75rem 0.85rem;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .verb-table td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .verb-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .verb-base {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .verb-past {
+      font-weight: 800;
+      color: var(--amber-dark);
+      font-size: 1rem;
+    }
+
+    .type-badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .type-regular {
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+
+    .type-irregular {
+      background: var(--indigo-light);
+      color: var(--indigo);
+    }
+
+    .rule-note {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .example-sentence {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Gap Fill Questions */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .q-item {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .q-item.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .q-item.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .q-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.98rem;
+    }
+
+    .q-num {
+      font-weight: 800;
+      color: var(--navy);
+      min-width: 1.75rem;
+    }
+
+    .gap-input {
+      width: 145px;
+      padding: 0.32rem 0.6rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--navy);
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 6px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .gap-input:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+    }
+
+    .q-item.correct .gap-input {
+      border-color: var(--success);
+      color: var(--success);
+      background: #ffffff;
+    }
+
+    .q-item.incorrect .gap-input {
+      border-color: var(--error);
+      color: var(--error);
+      background: #ffffff;
+    }
+
+    .base-hint {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .feedback-line {
+      margin-top: 0.5rem;
+      margin-left: 2.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-line.visible {
+      display: block;
+    }
+
+    .feedback-line.ok {
+      color: var(--success);
+    }
+
+    .feedback-line.bad {
+      color: var(--error);
+    }
+
+    /* True / False Questions */
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tf-statement {
+      flex: 1 1 520px;
+      font-size: 0.98rem;
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .tf-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      padding: 0.42rem 1rem;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tf-btn:hover {
+      border-color: var(--navy);
+    }
+
+    .tf-btn.selected {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Drag & Drop Section */
+    .word-bank-wrapper {
+      background: #f1f5f9;
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .word-bank-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-light);
+      margin: 0 0 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      min-height: 44px;
+    }
+
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.42rem 0.9rem;
+      background: #ffffff;
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--navy);
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .word-chip:hover {
+      background: var(--amber-light);
+      border-color: var(--amber-dark);
+      transform: translateY(-1px);
+    }
+
+    .word-chip:active {
+      cursor: grabbing;
+    }
+
+    .word-chip.selected-chip {
+      background: var(--amber);
+      color: #ffffff;
+      border-color: var(--amber-dark);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.35);
+    }
+
+    .word-chip.used {
+      opacity: 0.35;
+      pointer-events: none;
+      border-style: dashed;
+    }
+
+    .cloze-passage {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      font-size: 1.03rem;
+      line-height: 2.25;
+      color: var(--text);
+    }
+
+    .cloze-passage h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .drop-zone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 122px;
+      height: 34px;
+      padding: 0 0.65rem;
+      margin: 0 0.2rem;
+      vertical-align: middle;
+      background: #ffffff;
+      border: 2px dashed #64748b;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .drop-zone.drag-over {
+      background: var(--amber-light);
+      border-color: var(--amber);
+      border-style: solid;
+      transform: scale(1.03);
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      border-color: var(--navy);
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    .drop-zone.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      border-style: solid;
+    }
+
+    .drop-zone.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      border-style: solid;
+    }
+
+    .drop-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #64748b;
+      margin-right: 0.35rem;
+    }
+
+    .cloze-correction-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .cloze-correction-box.visible {
+      display: block;
+    }
+
+    .cloze-correction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.5rem 1rem;
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    /* Action Bar & Buttons */
+    .action-bar {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #1e293b;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #f59e0b;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-next {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-next:hover {
+      background: var(--navy-light);
+    }
+
+    .section-result-banner {
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .section-result-banner.visible {
+      display: inline-block;
+    }
+
+    .section-result-banner.high {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .section-result-banner.mid {
+      background: var(--amber-light);
+      color: var(--amber-dark);
+      border: 1px solid #fcd34d;
+    }
+
+    .section-result-banner.low {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    @media (max-width: 640px) {
+      .app-title {
+        font-size: 1.35rem;
+      }
+      .tf-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .tf-buttons {
+        margin-left: 2.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <div class="badge-row">
+          <span class="pill pill-level">CEFR Level B1</span>
+          <span class="pill pill-topic">Home Improvement &amp; DIY Industry</span>
+          <span class="pill pill-topic">Past Simple: Regular &amp; Irregular</span>
+        </div>
+        <h1 class="app-title">Past Simple Practice: Home Improvement &amp; DIY</h1>
+        <p class="app-subtitle">Study 20 essential industry verbs, then complete 40 interactive questions across three sections.</p>
+      </div>
+      <div class="score-summary-box">
+        <div>
+          <div class="total-score-label">Total Score</div>
+          <div class="total-score-value" id="globalScore">0 / 40</div>
+        </div>
+        <button type="button" class="btn btn-outline-light" id="resetAllBtn" title="Clear all answers to reuse this exercise">Reset All</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav-wrapper" aria-label="Exercise sections">
+    <div class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-verbs">
+        1. Essential Verbs <span class="tab-score-tag">20 Verbs</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-gap">
+        2. Gap Fill <span class="tab-score-tag" id="badge-gap">0 / 16</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tf">
+        3. True or False <span class="tab-score-tag" id="badge-tf">0 / 12</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-cloze">
+        4. Complete the Text <span class="tab-score-tag" id="badge-cloze">0 / 12</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+
+    <!-- TAB 1: 20 ESSENTIAL VERBS -->
+    <section id="tab-verbs" class="tab-panel active" role="tabpanel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">20 Essential Home Improvement &amp; DIY Verbs</h2>
+            <p class="section-desc">Review these 10 regular and 10 irregular verbs in the Past Simple. All 40 questions in Sections 2–4 test these exact verbs.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter verbs by type">
+            <button type="button" class="filter-btn active" data-filter="all">All (20)</button>
+            <button type="button" class="filter-btn" data-filter="regular">Regular (10)</button>
+            <button type="button" class="filter-btn" data-filter="irregular">Irregular (10)</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="verb-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Base Form</th>
+                <th>Past Simple</th>
+                <th>Type &amp; Spelling Rule</th>
+                <th>Meaning in DIY / Construction</th>
+                <th>Workplace Example</th>
+              </tr>
+            </thead>
+            <tbody id="verbTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="action-bar">
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Ready to test your knowledge? Move to Section 2.</span>
+          <button type="button" class="btn btn-next" data-goto="tab-gap">Start Section 2: Gap Fill &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 16 GAP FILL QUESTIONS -->
+    <section id="tab-gap" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Section 2: Type the Past Simple Form (16 Questions)</h2>
+            <p class="section-desc">Read each sentence from a DIY store or renovation project. Type the correct <strong>Past Simple</strong> form of the verb in brackets.</p>
+          </div>
+          <div class="section-result-banner" id="banner-gap"></div>
+        </div>
+
+        <div class="question-list" id="gapQuestionsContainer"></div>
+
+        <div class="action-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="checkGapBtn">Check Section 2 Answers</button>
+            <button type="button" class="btn btn-secondary" id="resetGapBtn">Reset Section 2</button>
+          </div>
+          <button type="button" class="btn btn-next" data-goto="tab-tf">Next: Section 3 (True/False) &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 12 TRUE / FALSE QUESTIONS -->
+    <section id="tab-tf" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Section 3: True or False — Past Simple Check (12 Questions)</h2>
+            <p class="section-desc">Decide whether the <strong>bold Past Simple verb</strong> in each workplace sentence is grammatically <strong>True (correct)</strong> or <strong>False (incorrect)</strong>.</p>
+          </div>
+          <div class="section-result-banner" id="banner-tf"></div>
+        </div>
+
+        <div class="question-list" id="tfQuestionsContainer"></div>
+
+        <div class="action-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="checkTfBtn">Check Section 3 Answers</button>
+            <button type="button" class="btn btn-secondary" id="resetTfBtn">Reset Section 3</button>
+          </div>
+          <button type="button" class="btn btn-next" data-goto="tab-cloze">Next: Section 4 (Complete the Text) &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 12 COMPLETE THE TEXT (DRAG & DROP FROM 16 OPTIONS) -->
+    <section id="tab-cloze" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Section 4: Complete the Text (12 Questions)</h2>
+            <p class="section-desc">Drag and drop (or click a verb, then click a numbered gap) to complete the report. There are <strong>16 verbs</strong> in the word bank — <strong>4 are distractors</strong> that you will not need.</p>
+          </div>
+          <div class="section-result-banner" id="banner-cloze"></div>
+        </div>
+
+        <div class="word-bank-wrapper">
+          <div class="word-bank-title">
+            <span>Verb Bank (16 Past Simple Forms — 4 Distractors Included)</span>
+            <span style="font-weight: 500; text-transform: none; font-size: 0.82rem; color: var(--text-muted);">Tip: Click a filled gap anytime to return the word to the bank.</span>
+          </div>
+          <div class="word-bank" id="wordBank"></div>
+        </div>
+
+        <div class="cloze-passage" id="clozePassage">
+          <h3>A Busy Week at Oakwood Home &amp; DIY</h3>
+          <p>
+            Last week was one of the busiest weeks of the year at our home improvement centre and installation service. On Monday morning, a regular builder came in because he accidentally
+            <span class="drop-zone" data-gap="0" tabindex="0" aria-label="Gap 1"><span class="drop-num">1</span>______</span>
+            his heavy-duty masonry bit on a concrete wall, so we
+            <span class="drop-zone" data-gap="1" tabindex="0" aria-label="Gap 2"><span class="drop-num">2</span>______</span>
+            him a new tungsten-tipped set from our trade counter.
+          </p>
+          <p>
+            On Tuesday, our renovation team visited a customer's Victorian house to update their old bathroom. First, we removed the damaged floorboards and
+            <span class="drop-zone" data-gap="2" tabindex="0" aria-label="Gap 3"><span class="drop-num">3</span>______</span>
+            a rusty pipe leaking under the bath. Our plumber quickly
+            <span class="drop-zone" data-gap="3" tabindex="0" aria-label="Gap 4"><span class="drop-num">4</span>______</span>
+            the joint and
+            <span class="drop-zone" data-gap="4" tabindex="0" aria-label="Gap 5"><span class="drop-num">5</span>______</span>
+            all the valves before checking the water pressure.
+          </p>
+          <p>
+            By Wednesday, the room was ready for finishing work. Our tiler carefully
+            <span class="drop-zone" data-gap="5" tabindex="0" aria-label="Gap 6"><span class="drop-num">6</span>______</span>
+            the splashback behind the basin with white metro tiles, while the decorator
+            <span class="drop-zone" data-gap="6" tabindex="0" aria-label="Gap 7"><span class="drop-num">7</span>______</span>
+            the rough wooden windowsill and
+            <span class="drop-zone" data-gap="7" tabindex="0" aria-label="Gap 8"><span class="drop-num">8</span>______</span>
+            the ceiling in moisture-resistant satin white.
+          </p>
+          <p>
+            On Thursday afternoon, the electrician
+            <span class="drop-zone" data-gap="8" tabindex="0" aria-label="Gap 9"><span class="drop-num">9</span>______</span>
+            neat holes into the plasterboard and
+            <span class="drop-zone" data-gap="9" tabindex="0" aria-label="Gap 10"><span class="drop-num">10</span>______</span>
+            a new extractor fan above the shower. Finally, on Friday, our joiner
+            <span class="drop-zone" data-gap="10" tabindex="0" aria-label="Gap 11"><span class="drop-num">11</span>______</span>
+            a large illuminated mirror on the main wall and
+            <span class="drop-zone" data-gap="11" tabindex="0" aria-label="Gap 12"><span class="drop-num">12</span>______</span>
+            a brand-new oak door with brushed steel handles. The customer was thrilled with the result!
+          </p>
+        </div>
+
+        <div class="cloze-correction-box" id="clozeCorrectionBox"></div>
+
+        <div class="action-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="checkClozeBtn">Check Section 4 Answers</button>
+            <button type="button" class="btn btn-secondary" id="resetClozeBtn">Reset Section 4</button>
+          </div>
+          <button type="button" class="btn btn-next" data-goto="tab-verbs">&larr; Review 20 Verbs</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. DATA: 20 ESSENTIAL DIY / HOME IMPROVEMENT VERBS
+    // ==========================================
+    const essentialVerbs = [
+      { base: "measure", past: "measured", type: "regular", rule: "Ends in -e → add -d", meaning: "Find the exact size, length, or width of a space or material", example: "We measured the alcove before cutting the timber shelves." },
+      { base: "install", past: "installed", type: "regular", rule: "Standard → add -ed", meaning: "Put equipment, fixtures, or appliances into place ready for use", example: "The team installed a new kitchen sink and mixer tap." },
+      { base: "drill", past: "drilled", type: "regular", rule: "Standard → add -ed", meaning: "Make a hole in wood, brick, or metal using a power drill", example: "She drilled four pilot holes into the masonry wall." },
+      { base: "sand", past: "sanded", type: "regular", rule: "Standard → add -ed", meaning: "Smooth a rough wooden or plastered surface with sandpaper", example: "He sanded the oak tabletop before applying varnish." },
+      { base: "paint", past: "painted", type: "regular", rule: "Standard → add -ed", meaning: "Apply paint to a wall, ceiling, door, or piece of furniture", example: "They painted the hallway with washable matt emulsion." },
+      { base: "repair", past: "repaired", type: "regular", rule: "Standard → add -ed", meaning: "Fix something that is broken, leaking, or damaged", example: "Our technician repaired the broken garden gate latch." },
+      { base: "tighten", past: "tightened", type: "regular", rule: "Standard → add -ed", meaning: "Turn a screw, bolt, or pipe nut firmly so it stays secure", example: "The plumber tightened the compression joint with a spanner." },
+      { base: "tile", past: "tiled", type: "regular", rule: "Ends in -e → add -d", meaning: "Cover a wall or floor with ceramic, porcelain, or stone tiles", example: "We tiled the bathroom floor with non-slip porcelain." },
+      { base: "fit", past: "fitted", type: "regular", rule: "1 syllable CVC → double t + -ed", meaning: "Put a lock, door, carpet, or unit into its exact position", example: "The joiner fitted a new mortice lock to the back door." },
+      { base: "apply", past: "applied", type: "regular", rule: "Consonant + -y → -ied", meaning: "Spread a layer of glue, sealant, primer, or filler onto a surface", example: "He applied waterproof silicone sealant around the bath." },
+      { base: "cut", past: "cut", type: "irregular", rule: "No change (cut → cut)", meaning: "Divide or shorten wood, pipes, or tiles with a saw or cutter", example: "I cut the skirting board at a 45-degree mitre angle." },
+      { base: "build", past: "built", type: "irregular", rule: "-d changes to -t", meaning: "Construct a wall, deck, shed, or shelving frame", example: "They built a sturdy timber workbench for the garage." },
+      { base: "buy", past: "bought", type: "irregular", rule: "Irregular (-ought)", meaning: "Purchase tools, fixings, or building supplies", example: "A customer bought three tins of exterior wood stain." },
+      { base: "sell", past: "sold", type: "irregular", rule: "Vowel change + -d", meaning: "Provide tools or materials to customers in exchange for money", example: "We sold out of cordless combi drills during the weekend sale." },
+      { base: "choose", past: "chose", type: "irregular", rule: "Vowel change (oo → o)", meaning: "Select the right colour, tool, or material for a job", example: "The client chose brushed nickel handles for the cabinets." },
+      { base: "bring", past: "brought", type: "irregular", rule: "Irregular (-ought)", meaning: "Carry tools, samples, or deliveries to a store or job site", example: "The supplier brought twenty bags of plaster this morning." },
+      { base: "hang", past: "hung", type: "irregular", rule: "Vowel change (a → u)", meaning: "Attach wallpaper, doors, mirrors, or wall cabinets", example: "The decorator hung feature wallpaper in the dining room." },
+      { base: "lay", past: "laid", type: "irregular", rule: "-y changes to -id", meaning: "Put down flooring, laminate, carpet, or paving slabs", example: "We laid acoustic underlay beneath the laminate planks." },
+      { base: "break", past: "broke", type: "irregular", rule: "Vowel change (ea → o)", meaning: "Damage a tool, tile, pane of glass, or pipe into pieces", example: "He accidentally broke a drill bit while drilling into steel." },
+      { base: "find", past: "found", type: "irregular", rule: "Vowel change (i → ou)", meaning: "Discover a fault, a leak, or the right spare part in stock", example: "She found the exact replacement washer in aisle four." }
+    ];
+
+    // ==========================================
+    // 2. DATA: 16 GAP-FILL QUESTIONS
+    // ==========================================
+    const gapQuestions = [
+      { before: "Yesterday morning, the kitchen fitter", base: "measure", answer: "measured", after: "the space under the window before ordering the new cabinets.", note: "Regular: ends in -e, add -d." },
+      { before: "Our electrical team", base: "install", answer: "installed", after: "twelve new LED spotlights in the showroom last week.", note: "Regular: add -ed." },
+      { before: "The customer accidentally", base: "break", answer: "broke", after: "two ceramic floor tiles while unloading his van.", note: "Irregular: break → broke." },
+      { before: "On Tuesday, we", base: "sell", answer: "sold", after: "over fifty tins of waterproof exterior masonry paint.", note: "Irregular: sell → sold." },
+      { before: "Before varnishing the oak staircase, the carpenter carefully", base: "sand", answer: "sanded", after: "all the steps until they were smooth.", note: "Regular: add -ed." },
+      { before: "The homeowner", base: "choose", answer: "chose", after: "a matte charcoal finish for the living room radiator.", note: "Irregular: choose → chose." },
+      { before: "After checking the pressure valve, the plumber", base: "tighten", answer: "tightened", after: "the brass nut with a wrench.", note: "Regular: add -ed." },
+      { before: "The delivery driver", base: "bring", answer: "brought", after: "three pallets of plasterboard to the building site at 7:30 a.m.", note: "Irregular: bring → brought." },
+      { before: "Yesterday afternoon, our technician", base: "repair", answer: "repaired", after: "a faulty cordless drill for a regular trade customer.", note: "Regular: add -ed." },
+      { before: "We", base: "cut", answer: "cut", after: "the copper pipes to the exact length using a rotary pipe cutter.", note: "Irregular: cut stays cut in the Past Simple." },
+      { before: "The decorator", base: "hang", answer: "hung", after: "patterned wallpaper along the main hallway wall.", note: "Irregular: hang → hung." },
+      { before: "Last summer, my colleague and I", base: "build", answer: "built", after: "a timber garden shed in three days.", note: "Irregular: build → built." },
+      { before: "The tiler", base: "apply", answer: "applied", after: "a layer of waterproof adhesive to the bathroom wall before fixing the tiles.", note: "Regular: consonant + -y changes to -ied." },
+      { before: "Once the subfloor was completely level, the team", base: "lay", answer: "laid", after: "the engineered oak flooring.", note: "Irregular: lay → laid." },
+      { before: "A local contractor", base: "buy", answer: "bought", after: "five boxes of heavy-duty wall plugs and screws this morning.", note: "Irregular: buy → bought." },
+      { before: "Finally, the locksmith", base: "fit", answer: "fitted", after: "a new mortice deadbolt to the front door.", note: "Regular: double the final consonant (fit → fitted)." }
+    ];
+
+    // ==========================================
+    // 3. DATA: 12 TRUE / FALSE QUESTIONS
+    // ==========================================
+    const tfQuestions = [
+      { statement: "Yesterday, the apprentice <strong>drilled</strong> six neat holes into the brick wall for the shelf brackets.", answer: true, explanation: "Correct! 'Drill' is a regular verb, so its Past Simple form is 'drilled'." },
+      { statement: "Last week, we <strong>finded</strong> a slow water leak behind the kitchen sink.", answer: false, explanation: "Incorrect. 'Find' is an irregular verb — the Past Simple form is 'found', not 'finded'." },
+      { statement: "The decorator <strong>painted</strong> the entire ceiling with two coats of white emulsion on Friday.", answer: true, explanation: "Correct! 'Paint' is a regular verb, and 'painted' is the right Past Simple form." },
+      { statement: "Our bathroom specialist <strong>tiled</strong> the shower walls from floor to ceiling in just two days.", answer: true, explanation: "Correct! 'Tile' is a regular verb ending in -e, so we add -d ('tiled')." },
+      { statement: "The carpenter <strong>cutted</strong> the wooden worktop three millimetres too short.", answer: false, explanation: "Incorrect. 'Cut' is an irregular verb that does not change in the Past Simple ('cut', never 'cutted')." },
+      { statement: "Before opening the store, the staff <strong>brought</strong> all the garden furniture displays outside.", answer: true, explanation: "Correct! 'Bring' is an irregular verb, and 'brought' is the right Past Simple form." },
+      { statement: "The contractor <strong>buyed</strong> ten bags of fast-setting cement at the trade desk this morning.", answer: false, explanation: "Incorrect. 'Buy' is an irregular verb — its Past Simple form is 'bought', not 'buyed'." },
+      { statement: "We <strong>measured</strong> the hallway twice to make sure we ordered enough laminate flooring.", answer: true, explanation: "Correct! 'Measure' is a regular verb ending in -e, so its Past Simple form is 'measured'." },
+      { statement: "The fitter <strong>layed</strong> the new vinyl flooring in the utility room yesterday afternoon.", answer: false, explanation: "Incorrect. 'Lay' is an irregular verb — the correct Past Simple spelling is 'laid', not 'layed'." },
+      { statement: "After sanding the doorframe, the joiner <strong>applyed</strong> a coat of wood primer.", answer: false, explanation: "Incorrect. For verbs ending in a consonant + -y, change -y to -i before -ed: 'applied'." },
+      { statement: "The homeowner <strong>chose</strong> brushed brass handles for all the new bedroom wardrobes.", answer: true, explanation: "Correct! 'Choose' is an irregular verb, and 'chose' is the right Past Simple form." },
+      { statement: "Two apprentices <strong>builded</strong> a display stand for power tools near the shop entrance.", answer: false, explanation: "Incorrect. 'Build' is an irregular verb — its Past Simple form is 'built', not 'builded'." }
+    ];
+
+    // ==========================================
+    // 4. DATA: 12 COMPLETE THE TEXT + 4 DISTRACTORS
+    // ==========================================
+    const clozeAnswers = [
+      "broke",      // 1
+      "sold",       // 2
+      "found",      // 3
+      "repaired",   // 4
+      "tightened",  // 5
+      "tiled",      // 6
+      "sanded",     // 7
+      "painted",    // 8
+      "drilled",    // 9
+      "installed",  // 10
+      "hung",       // 11
+      "fitted"      // 12
+    ];
+
+    const clozeDistractors = ["built", "bought", "measured", "laid"];
+
+    // State tracking
+    const scores = {
+      gap: 0,
+      tf: 0,
+      cloze: 0
+    };
+
+    let tfUserAnswers = new Array(tfQuestions.length).fill(null);
+    let clozeUserAnswers = new Array(clozeAnswers.length).fill(null);
+    let selectedChipWord = null;
+
+    // ==========================================
+    // TAB NAVIGATION
+    // ==========================================
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isTarget = btn.dataset.tab === tabId;
+        btn.classList.toggle("active", isTarget);
+        btn.setAttribute("aria-selected", isTarget ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.goto));
+    });
+
+    // ==========================================
+    // SCORE UPDATER
+    // ==========================================
+    function updateScoreDisplay() {
+      const total = scores.gap + scores.tf + scores.cloze;
+      document.getElementById("globalScore").textContent = `${total} / 40`;
+      document.getElementById("badge-gap").textContent = `${scores.gap} / 16`;
+      document.getElementById("badge-tf").textContent = `${scores.tf} / 12`;
+      document.getElementById("badge-cloze").textContent = `${scores.cloze} / 12`;
+    }
+
+    function setBanner(id, score, max) {
+      const banner = document.getElementById(id);
+      const pct = Math.round((score / max) * 100);
+      banner.className = "section-result-banner visible";
+      if (pct >= 80) {
+        banner.classList.add("high");
+        banner.textContent = `Score: ${score} / ${max} (${pct}%) — Great job!`;
+      } else if (pct >= 50) {
+        banner.classList.add("mid");
+        banner.textContent = `Score: ${score} / ${max} (${pct}%) — Good effort, review the corrections below.`;
+      } else {
+        banner.classList.add("low");
+        banner.textContent = `Score: ${score} / ${max} (${pct}%) — Check the corrections below and try again.`;
+      }
+    }
+
+    // ==========================================
+    // RENDER SECTION 1: 20 ESSENTIAL VERBS
+    // ==========================================
+    function renderVerbTable(filter = "all") {
+      const tbody = document.getElementById("verbTableBody");
+      tbody.innerHTML = "";
+      essentialVerbs.forEach((v, idx) => {
+        if (filter !== "all" && v.type !== filter) return;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${idx + 1}</strong></td>
+          <td><span class="verb-base">${v.base}</span></td>
+          <td><span class="verb-past">${v.past}</span></td>
+          <td>
+            <span class="type-badge ${v.type === "regular" ? "type-regular" : "type-irregular"}">
+              ${v.type === "regular" ? "Regular" : "Irregular"}
+            </span>
+            <span class="rule-note">${v.rule}</span>
+          </td>
+          <td>${v.meaning}</td>
+          <td class="example-sentence">"${v.example}"</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderVerbTable(btn.dataset.filter);
+      });
+    });
+
+    // ==========================================
+    // RENDER & GRADE SECTION 2: 16 GAP FILL
+    // ==========================================
+    function renderGapQuestions() {
+      const container = document.getElementById("gapQuestionsContainer");
+      container.innerHTML = "";
+      gapQuestions.forEach((q, idx) => {
+        const item = document.createElement("div");
+        item.className = "q-item";
+        item.id = `gap-item-${idx}`;
+        item.innerHTML = `
+          <div class="q-row">
+            <span class="q-num">${idx + 1}.</span>
+            <span>
+              ${q.before}
+              <input type="text" class="gap-input" id="gap-input-${idx}" autocomplete="off" spellcheck="false" aria-label="Question ${idx + 1} verb ${q.base}" />
+              <span class="base-hint">(${q.base})</span>
+              ${q.after}
+            </span>
+          </div>
+          <div class="feedback-line" id="gap-fb-${idx}"></div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    document.getElementById("checkGapBtn").addEventListener("click", () => {
+      let correctCount = 0;
+      gapQuestions.forEach((q, idx) => {
+        const item = document.getElementById(`gap-item-${idx}`);
+        const input = document.getElementById(`gap-input-${idx}`);
+        const fb = document.getElementById(`gap-fb-${idx}`);
+        const userVal = input.value.trim().toLowerCase();
+
+        item.classList.remove("correct", "incorrect");
+        fb.classList.remove("ok", "bad");
+        fb.classList.add("visible");
+
+        if (userVal === q.answer) {
+          correctCount++;
+          item.classList.add("correct");
+          fb.classList.add("ok");
+          fb.innerHTML = `&#10003; Correct! <strong>${q.answer}</strong> (${q.note})`;
+        } else {
+          item.classList.add("incorrect");
+          fb.classList.add("bad");
+          const shownUser = userVal ? `"${input.value.trim()}"` : "blank";
+          fb.innerHTML = `&#10007; You wrote ${shownUser}. Correct answer: <strong>${q.answer}</strong> — ${q.note}`;
+        }
+      });
+
+      scores.gap = correctCount;
+      document.getElementById("badge-gap").classList.add("completed");
+      updateScoreDisplay();
+      setBanner("banner-gap", correctCount, gapQuestions.length);
+    });
+
+    function resetGapSection() {
+      scores.gap = 0;
+      document.getElementById("badge-gap").classList.remove("completed");
+      document.getElementById("banner-gap").className = "section-result-banner";
+      gapQuestions.forEach((_, idx) => {
+        const item = document.getElementById(`gap-item-${idx}`);
+        const input = document.getElementById(`gap-input-${idx}`);
+        const fb = document.getElementById(`gap-fb-${idx}`);
+        item.classList.remove("correct", "incorrect");
+        input.value = "";
+        fb.className = "feedback-line";
+        fb.innerHTML = "";
+      });
+      updateScoreDisplay();
+    }
+
+    document.getElementById("resetGapBtn").addEventListener("click", resetGapSection);
+
+    // ==========================================
+    // RENDER & GRADE SECTION 3: 12 TRUE / FALSE
+    // ==========================================
+    function renderTfQuestions() {
+      const container = document.getElementById("tfQuestionsContainer");
+      container.innerHTML = "";
+      tfQuestions.forEach((q, idx) => {
+        const item = document.createElement("div");
+        item.className = "q-item";
+        item.id = `tf-item-${idx}`;
+        item.innerHTML = `
+          <div class="tf-row">
+            <div class="tf-statement">
+              <span class="q-num">${idx + 1}.</span>
+              <span>${q.statement}</span>
+            </div>
+            <div class="tf-buttons" role="group" aria-label="Question ${idx + 1} True or False">
+              <button type="button" class="tf-btn" data-tf-idx="${idx}" data-val="true">True</button>
+              <button type="button" class="tf-btn" data-tf-idx="${idx}" data-val="false">False</button>
+            </div>
+          </div>
+          <div class="feedback-line" id="tf-fb-${idx}"></div>
+        `;
+        container.appendChild(item);
+      });
+
+      container.querySelectorAll(".tf-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.tfIdx);
+          const val = btn.dataset.val === "true";
+          tfUserAnswers[idx] = val;
+
+          const siblingBtns = btn.parentElement.querySelectorAll(".tf-btn");
+          siblingBtns.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+      });
+    }
+
+    document.getElementById("checkTfBtn").addEventListener("click", () => {
+      let correctCount = 0;
+      tfQuestions.forEach((q, idx) => {
+        const item = document.getElementById(`tf-item-${idx}`);
+        const fb = document.getElementById(`tf-fb-${idx}`);
+        const userChoice = tfUserAnswers[idx];
+
+        item.classList.remove("correct", "incorrect");
+        fb.classList.remove("ok", "bad");
+        fb.classList.add("visible");
+
+        if (userChoice === q.answer) {
+          correctCount++;
+          item.classList.add("correct");
+          fb.classList.add("ok");
+          fb.innerHTML = `&#10003; ${q.explanation}`;
+        } else {
+          item.classList.add("incorrect");
+          fb.classList.add("bad");
+          const correctLabel = q.answer ? "True" : "False";
+          const prefix = userChoice === null ? "No answer selected." : `You selected ${userChoice ? "True" : "False"}.`;
+          fb.innerHTML = `&#10007; ${prefix} Answer: <strong>${correctLabel}</strong>. ${q.explanation}`;
+        }
+      });
+
+      scores.tf = correctCount;
+      document.getElementById("badge-tf").classList.add("completed");
+      updateScoreDisplay();
+      setBanner("banner-tf", correctCount, tfQuestions.length);
+    });
+
+    function resetTfSection() {
+      scores.tf = 0;
+      tfUserAnswers = new Array(tfQuestions.length).fill(null);
+      document.getElementById("badge-tf").classList.remove("completed");
+      document.getElementById("banner-tf").className = "section-result-banner";
+      tfQuestions.forEach((_, idx) => {
+        const item = document.getElementById(`tf-item-${idx}`);
+        const fb = document.getElementById(`tf-fb-${idx}`);
+        item.classList.remove("correct", "incorrect");
+        item.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("selected"));
+        fb.className = "feedback-line";
+        fb.innerHTML = "";
+      });
+      updateScoreDisplay();
+    }
+
+    document.getElementById("resetTfBtn").addEventListener("click", resetTfSection);
+
+    // ==========================================
+    // RENDER & GRADE SECTION 4: DRAG & DROP CLOZE
+    // ==========================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderWordBank() {
+      const bank = document.getElementById("wordBank");
+      bank.innerHTML = "";
+      const allWords = shuffleArray([...clozeAnswers, ...clozeDistractors]);
+      allWords.forEach(word => {
+        const chip = document.createElement("div");
+        chip.className = "word-chip";
+        chip.textContent = word;
+        chip.draggable = true;
+        chip.dataset.word = word;
+
+        // Drag start
+        chip.addEventListener("dragstart", e => {
+          e.dataTransfer.setData("text/plain", word);
+          e.dataTransfer.setData("source-gap", "");
+          selectChip(word);
+        });
+
+        // Click to select (accessible alternative to drag)
+        chip.addEventListener("click", () => {
+          if (chip.classList.contains("used")) return;
+          if (selectedChipWord === word) {
+            clearChipSelection();
+          } else {
+            selectChip(word);
+          }
+        });
+
+        bank.appendChild(chip);
+      });
+      syncWordBankState();
+    }
+
+    function selectChip(word) {
+      selectedChipWord = word;
+      document.querySelectorAll(".word-chip").forEach(c => {
+        c.classList.toggle("selected-chip", c.dataset.word === word);
+      });
+    }
+
+    function clearChipSelection() {
+      selectedChipWord = null;
+      document.querySelectorAll(".word-chip").forEach(c => c.classList.remove("selected-chip"));
+    }
+
+    function syncWordBankState() {
+      const usedSet = new Set(clozeUserAnswers.filter(Boolean));
+      document.querySelectorAll(".word-chip").forEach(chip => {
+        const isUsed = usedSet.has(chip.dataset.word);
+        chip.classList.toggle("used", isUsed);
+        if (isUsed && selectedChipWord === chip.dataset.word) {
+          clearChipSelection();
+        }
+      });
+    }
+
+    function placeWordInGap(gapIdx, word, sourceGapIdx = null) {
+      // If dragged from another gap, clear or swap
+      if (sourceGapIdx !== null && sourceGapIdx !== gapIdx) {
+        const displacedWord = clozeUserAnswers[gapIdx];
+        clozeUserAnswers[sourceGapIdx] = displacedWord || null;
+        updateGapVisual(sourceGapIdx);
+      }
+
+      // Ensure word isn't duplicated elsewhere
+      clozeUserAnswers.forEach((w, idx) => {
+        if (w === word && idx !== gapIdx) {
+          clozeUserAnswers[idx] = null;
+          updateGapVisual(idx);
+        }
+      });
+
+      clozeUserAnswers[gapIdx] = word;
+      updateGapVisual(gapIdx);
+      clearChipSelection();
+      syncWordBankState();
+    }
+
+    function clearGap(gapIdx) {
+      clozeUserAnswers[gapIdx] = null;
+      updateGapVisual(gapIdx);
+      syncWordBankState();
+    }
+
+    function updateGapVisual(gapIdx) {
+      const zone = document.querySelector(`.drop-zone[data-gap="${gapIdx}"]`);
+      const word = clozeUserAnswers[gapIdx];
+      zone.classList.remove("filled", "correct", "incorrect");
+      if (word) {
+        zone.classList.add("filled");
+        zone.draggable = true;
+        zone.innerHTML = `<span class="drop-num">${gapIdx + 1}</span>${word}`;
+      } else {
+        zone.draggable = false;
+        zone.innerHTML = `<span class="drop-num">${gapIdx + 1}</span>______`;
+      }
+    }
+
+    function initDropZones() {
+      document.querySelectorAll(".drop-zone").forEach(zone => {
+        const gapIdx = Number(zone.dataset.gap);
+
+        zone.addEventListener("dragover", e => {
+          e.preventDefault();
+          zone.classList.add("drag-over");
+        });
+
+        zone.addEventListener("dragleave", () => {
+          zone.classList.remove("drag-over");
+        });
+
+        zone.addEventListener("drop", e => {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          const word = e.dataTransfer.getData("text/plain");
+          const sourceGapRaw = e.dataTransfer.getData("source-gap");
+          const sourceGap = sourceGapRaw !== "" ? Number(sourceGapRaw) : null;
+          if (word) {
+            placeWordInGap(gapIdx, word, sourceGap);
+          }
+        });
+
+        // Allow dragging a filled gap to another gap
+        zone.addEventListener("dragstart", e => {
+          const word = clozeUserAnswers[gapIdx];
+          if (!word) {
+            e.preventDefault();
+            return;
+          }
+          e.dataTransfer.setData("text/plain", word);
+          e.dataTransfer.setData("source-gap", String(gapIdx));
+        });
+
+        // Click to place selected chip OR remove existing word
+        zone.addEventListener("click", () => {
+          if (selectedChipWord) {
+            placeWordInGap(gapIdx, selectedChipWord);
+          } else if (clozeUserAnswers[gapIdx]) {
+            clearGap(gapIdx);
+          }
+        });
+      });
+
+      // Allow dropping a filled gap back onto the word bank to remove it
+      const bank = document.getElementById("wordBank");
+      bank.addEventListener("dragover", e => e.preventDefault());
+      bank.addEventListener("drop", e => {
+        e.preventDefault();
+        const sourceGapRaw = e.dataTransfer.getData("source-gap");
+        if (sourceGapRaw !== "") {
+          clearGap(Number(sourceGapRaw));
+        }
+      });
+    }
+
+    document.getElementById("checkClozeBtn").addEventListener("click", () => {
+      let correctCount = 0;
+      const correctionBox = document.getElementById("clozeCorrectionBox");
+      let gridHtml = `<strong>Section 4 Correction Key:</strong><div class="cloze-correction-grid">`;
+
+      clozeAnswers.forEach((expected, idx) => {
+        const zone = document.querySelector(`.drop-zone[data-gap="${idx}"]`);
+        const userWord = clozeUserAnswers[idx];
+        zone.classList.remove("correct", "incorrect");
+
+        if (userWord === expected) {
+          correctCount++;
+          zone.classList.add("correct");
+          gridHtml += `<div style="color: var(--success);">&#10003; <strong>${idx + 1}. ${expected}</strong></div>`;
+        } else {
+          zone.classList.add("incorrect");
+          const userLabel = userWord ? userWord : "empty";
+          gridHtml += `<div style="color: var(--error);">&#10007; <strong>${idx + 1}. ${expected}</strong> (yours: ${userLabel})</div>`;
+        }
+      });
+
+      gridHtml += `</div><p style="margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--text-muted);"><strong>Unused distractors:</strong> ${clozeDistractors.join(", ")}.</p>`;
+      correctionBox.innerHTML = gridHtml;
+      correctionBox.classList.add("visible");
+
+      scores.cloze = correctCount;
+      document.getElementById("badge-cloze").classList.add("completed");
+      updateScoreDisplay();
+      setBanner("banner-cloze", correctCount, clozeAnswers.length);
+    });
+
+    function resetClozeSection() {
+      scores.cloze = 0;
+      clozeUserAnswers = new Array(clozeAnswers.length).fill(null);
+      clearChipSelection();
+      document.getElementById("badge-cloze").classList.remove("completed");
+      document.getElementById("banner-cloze").className = "section-result-banner";
+      const correctionBox = document.getElementById("clozeCorrectionBox");
+      correctionBox.className = "cloze-correction-box";
+      correctionBox.innerHTML = "";
+      for (let i = 0; i < clozeAnswers.length; i++) {
+        updateGapVisual(i);
+      }
+      renderWordBank();
+      updateScoreDisplay();
+    }
+
+    document.getElementById("resetClozeBtn").addEventListener("click", resetClozeSection);
+
+    // ==========================================
+    // GLOBAL RESET
+    // ==========================================
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      resetGapSection();
+      resetTfSection();
+      resetClozeSection();
+    });
+
+    // ==========================================
+    // INITIALIZE APP
+    // ==========================================
+    renderVerbTable("all");
+    renderGapQuestions();
+    renderTfQuestions();
+    initDropZones();
+    renderWordBank();
+    updateScoreDisplay();
+  </script>
+</body>
+</html>
