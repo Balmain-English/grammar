@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modals & Hedging for Cosmetics Export (B2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: { navy: { 900: '#0F172A', 800: '#1E293B', 700: '#334155' } }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #F8FAFC; color: #0F172A; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .badge-prob { background-color: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .badge-crit { background-color: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .badge-caut { background-color: #F0FDFA; color: #0F766E; border: 1px solid #99F6E4; }
+    .memo-highlight { cursor: pointer; padding: 1px 4px; border-radius: 4px; font-weight: 600; transition: all 0.15s ease; }
+    .highlights-active .hl-prob { background-color: #DBEAFE; color: #1E40AF; border-bottom: 2px solid #3B82F6; }
+    .highlights-active .hl-crit { background-color: #FEF3C7; color: #92400E; border-bottom: 2px solid #D97706; }
+    .highlights-active .hl-caut { background-color: #CCFBF1; color: #115E59; border-bottom: 2px solid #0D9488; }
+    .highlights-active .memo-highlight:hover { filter: brightness(0.95); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+    .highlights-off .memo-highlight { background-color: transparent; color: inherit; font-weight: inherit; border-bottom: 1px dashed #CBD5E1; padding: 0; }
+    .memo-highlight.active-selected { outline: 2px solid #0F172A; outline-offset: 1px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-navy-900">
+
+  <!-- HEADER -->
+  <header class="bg-navy-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-300 bg-blue-950/80 border border-blue-800/70 px-2 py-0.5 rounded">
+              Business English • B2 • Cosmetics Export
+            </span>
+            <span class="text-xs font-medium text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-700">
+              About 45–55 minutes
+            </span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white mt-1">
+            Modals &amp; Hedging for the Cosmetics Export Department
+          </h1>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-800/80 border border-slate-700/80 rounded-lg px-3.5 py-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400 font-medium hidden sm:inline">Timer:</span>
+            <span id="timer-display" class="font-mono text-sm font-semibold text-white tracking-wider">00:00</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-500 text-white transition">Start</button>
+            <button onclick="resetTimer()" class="px-2.5 py-1 text-xs font-medium rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav aria-label="Module Sections" class="bg-slate-800/60 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-1 py-1.5">
+          <button onclick="goToStep(1)" id="tab-btn-1" class="step-tab flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left transition border border-transparent">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider opacity-80">Step 1 • 12 mins</div>
+              <div class="text-xs sm:text-sm font-semibold truncate">Study Guide</div>
+            </div>
+            <span id="tab-status-1" class="w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0"></span>
+          </button>
+          <button onclick="goToStep(2)" id="tab-btn-2" class="step-tab flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left transition border border-transparent">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider opacity-80">Step 2 • 12 mins</div>
+              <div class="text-xs sm:text-sm font-semibold truncate">Matching &amp; Sorting</div>
+            </div>
+            <span id="tab-status-2" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+          </button>
+          <button onclick="goToStep(3)" id="tab-btn-3" class="step-tab flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left transition border border-transparent">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider opacity-80">Step 3 • 12 mins</div>
+              <div class="text-xs sm:text-sm font-semibold truncate">Memo &amp; Gap-Fill</div>
+            </div>
+            <span id="tab-status-3" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+          </button>
+          <button onclick="goToStep(4)" id="tab-btn-4" class="step-tab flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left transition border border-transparent">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider opacity-80">Step 4 • 15 mins</div>
+              <div class="text-xs sm:text-sm font-semibold truncate">Questions &amp; Rewriting</div>
+            </div>
+            <span id="tab-status-4" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- STEP 1 -->
+    <section id="step-1" class="step-section space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+              <span>Section 1 of 4</span><span>•</span><span>Study Guide</span>
+            </div>
+            <h2 class="text-2xl font-bold text-navy-900 tracking-tight">Writing Carefully in Export Work</h2>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+              In export, a direct statement can cause problems with customers, customs, carriers or colleagues. To avoid this, we use <strong class="text-navy-900">modal verbs</strong> (<em>may, might, could, would, should, ought to</em>) and <strong class="text-navy-900">hedging adverbs</strong> (<em>presumably, ostensibly, roughly, tentatively, admittedly</em>). They help us do three things:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+              <div class="p-3.5 rounded-lg bg-blue-50/70 border border-blue-200/80">
+                <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">1. Probability</div>
+                <p class="text-xs text-slate-700 leading-relaxed">Say how likely something is (a delay, a customs problem, damaged products) when we are not yet sure.</p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">2. Veiled Criticism</div>
+                <p class="text-xs text-slate-700 leading-relaxed">Point out a mistake or a weak decision without blaming a person or a team.</p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-teal-50/70 border border-teal-200/80">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">3. Polite Caution</div>
+                <p class="text-xs text-slate-700 leading-relaxed">Give advice or a warning to managers in a respectful way, so it sounds like a suggestion, not an order.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:w-96 shrink-0 bg-navy-900 text-white rounded-xl p-5 border border-slate-800 shadow-sm">
+            <div class="text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">Useful Technique: Double Hedging</div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+              Writers often combine a <strong class="text-white">modal verb</strong> with a <strong class="text-white">hedging adverb</strong> to be even more careful:
+            </p>
+            <ul class="space-y-2 text-xs">
+              <li class="bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2"><span class="font-semibold text-blue-300">could conceivably</span> — a serious but possible problem</li>
+              <li class="bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2"><span class="font-semibold text-amber-300">would ostensibly</span> — it looks fine, but I have doubts</li>
+              <li class="bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2"><span class="font-semibold text-teal-300">would perhaps</span> — a gentle warning not to act too fast</li>
+              <li class="bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2"><span class="font-semibold text-amber-300">should probably</span> — a softer way to give a rule</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-navy-900">19 Key Expressions from the Export Memo</h3>
+            <p class="text-xs text-slate-500">Filter by category to see how each expression works.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterStudyCards('all')" data-filter="all" class="study-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white transition">All (19)</button>
+            <button onclick="filterStudyCards('probability')" data-filter="probability" class="study-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">1. Probability (7)</button>
+            <button onclick="filterStudyCards('criticism')" data-filter="criticism" class="study-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">2. Veiled Criticism (4)</button>
+            <button onclick="filterStudyCards('caution')" data-filter="caution" class="study-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">3. Polite Caution (8)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="study-cards-container" class="space-y-6"></div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+        <div class="text-xs text-slate-500">Tip: read all 19 expressions before the exercises.</div>
+        <button onclick="goToStep(2)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition">Next: Matching Exercise →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step-2" class="step-section hidden space-y-8">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-2">
+              <span>Section 2 of 4</span><span>•</span><span>Matching &amp; Sorting</span>
+            </div>
+            <h2 class="text-2xl font-bold text-navy-900 tracking-tight">Match Expressions to Their Function</h2>
+            <p class="text-sm text-slate-600 mt-1">Complete Part 2A (10 matches) and Part 2B (9 sorting items).</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-right shrink-0">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Section 2 Score</div>
+            <div id="step2-total-score" class="text-xl font-bold text-navy-900 mt-0.5">— / 19</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-navy-900">Part 2A: Click to Match (10 Pairs)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Click an <span class="text-blue-700 font-semibold">expression</span> on the left, then click its <span class="text-navy-900 font-semibold">function</span> on the right. Click a pair again to unlink it.
+            </p>
+          </div>
+          <span id="part2a-status-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 shrink-0">0 / 10 Paired</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">1. Phrases from the memo</div>
+            <div id="match-left-list" class="space-y-2.5"></div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">2. Functions</div>
+            <div id="match-right-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="checkPart2A()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">Check Answers</button>
+            <button onclick="togglePart2AExplanations()" id="btn-2a-explain" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs sm:text-sm font-semibold transition">Show Answer Key</button>
+            <button onclick="resetPart2A()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition">Reset</button>
+          </div>
+          <div id="part2a-feedback" class="text-sm font-semibold text-slate-700"></div>
+        </div>
+
+        <div id="part2a-key-drawer" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy-900">Answer Key</div>
+          <div id="part2a-key-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-lg font-bold text-navy-900">Part 2B: Sort the Phrases (9 Items)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Choose the main purpose of each phrase: <strong>Probability</strong>, <strong>Veiled Criticism</strong> or <strong>Polite Caution</strong>.</p>
+        </div>
+        <div id="classify-matrix-container" class="space-y-3"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="checkPart2B()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">Check Answers</button>
+            <button onclick="resetPart2B()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition">Reset</button>
+          </div>
+          <div id="part2b-feedback" class="text-sm font-semibold text-slate-700"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+        <button onclick="goToStep(1)" class="px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition">← Previous</button>
+        <button onclick="goToStep(3)" class="px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition">Next: Memo &amp; Gap-Fill →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step-3" class="step-section hidden space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-2">
+              <span>Section 3 of 4</span><span>•</span><span>Reading &amp; Practice</span>
+            </div>
+            <h2 class="text-2xl font-bold text-navy-900 tracking-tight">Export Risk Memo</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Use the <strong>Study Reader</strong> (click a highlighted phrase to see how it works) or <strong>Gap-Fill Mode</strong> (12 blanks).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200 shrink-0">
+            <button id="mode-reader-btn" onclick="setMemoMode('reader')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition">Study Reader</button>
+            <button id="mode-cloze-btn" onclick="setMemoMode('cloze')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy-900 transition">Gap-Fill Mode (12)</button>
+          </div>
+        </div>
+
+        <div id="reader-toolbar" class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-semibold text-slate-600 mr-1">Colors:</span>
+            <span class="badge-prob px-2.5 py-0.5 rounded font-semibold">Probability</span>
+            <span class="badge-crit px-2.5 py-0.5 rounded font-semibold">Veiled Criticism</span>
+            <span class="badge-caut px-2.5 py-0.5 rounded font-semibold">Polite Caution</span>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="toggle-highlights-checkbox" checked onchange="toggleMemoHighlights()" class="w-4 h-4 rounded border-slate-300" />
+            <span class="text-xs font-semibold text-slate-700">Show highlights</span>
+          </label>
+        </div>
+
+        <div id="cloze-toolbar" class="hidden mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-600">Choose the most polite and appropriate expression for each of the <strong>12 blanks</strong>.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="checkClozeAnswers()" class="px-4 py-1.5 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-xs font-semibold transition shadow-sm">Check Answers</button>
+            <button onclick="resetClozeAnswers()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium transition">Reset</button>
+            <span id="cloze-score-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">Score: — / 12</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <article class="lg:col-span-8 bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-10">
+          <div class="border-b-2 border-navy-900 pb-5 mb-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-slate-500">Confidential • Internal</span>
+              <span class="text-xs font-mono text-slate-400">REF: EXP-Q1-2027</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-serif font-semibold text-navy-900 tracking-tight mb-4">MEMORANDUM</h3>
+            <dl class="grid grid-cols-1 sm:grid-cols-[90px_1fr] gap-y-1.5 text-xs sm:text-sm">
+              <dt class="font-bold text-slate-500 uppercase tracking-wider">To:</dt>
+              <dd class="font-semibold text-navy-900">Export Department Management</dd>
+              <dt class="font-bold text-slate-500 uppercase tracking-wider">From:</dt>
+              <dd class="text-slate-800">Export Compliance &amp; Quality Team</dd>
+              <dt class="font-bold text-slate-500 uppercase tracking-wider">Date:</dt>
+              <dd class="text-slate-800">December 9, 2026</dd>
+              <dt class="font-bold text-slate-500 uppercase tracking-wider">Subject:</dt>
+              <dd class="font-semibold text-navy-900">Preliminary Assessment of January Export Shipments: Transport, Customs Documents and Shelf Life</dd>
+            </dl>
+          </div>
+          <div id="memo-reader-body" class="highlights-active space-y-6 text-slate-800 leading-relaxed text-[15px]"></div>
+          <div id="memo-cloze-body" class="hidden space-y-6 text-slate-800 leading-loose text-[15px]"></div>
+        </article>
+
+        <aside class="lg:col-span-4 lg:sticky lg:top-32 space-y-4">
+          <div id="inspector-card" class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-900">Phrase Inspector</span>
+              <span id="inspector-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Select a phrase</span>
+            </div>
+            <div id="inspector-content" class="space-y-4">
+              <div class="text-center py-8 px-3 bg-slate-50 rounded-lg border border-dashed border-slate-300">
+                <p class="text-sm font-semibold text-slate-700 mb-1">Click any highlighted phrase in the memo</p>
+                <p class="text-xs text-slate-500 leading-relaxed">You will see what it does and how a blunt version would sound.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="cloze-rationale-card" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-100 pb-2">Explanations</div>
+            <div id="cloze-rationale-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1 text-xs"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+        <button onclick="goToStep(2)" class="px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition">← Previous</button>
+        <button onclick="goToStep(4)" class="px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition">Next: Questions &amp; Rewriting →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section id="step-4" class="step-section hidden space-y-8">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-2">
+              <span>Section 4 of 4</span><span>•</span><span>Questions &amp; Rewriting</span>
+            </div>
+            <h2 class="text-2xl font-bold text-navy-900 tracking-tight">Understanding the Memo and Writing Your Own</h2>
+            <p class="text-sm text-slate-600 mt-1">Answer 8 questions (Part 4A), then rewrite 4 sentences in a more careful style (Part 4B).</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-right shrink-0">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Part 4A Score</div>
+            <div id="step4-mcq-score" class="text-xl font-bold text-navy-900 mt-0.5">— / 8</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-lg font-bold text-navy-900">Part 4A: Comprehension &amp; Tone (8 Questions)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Choose the best answer, then click <strong>Check Answers</strong>.</p>
+        </div>
+        <div id="mcq-container" class="space-y-6"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="checkPart4A()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">Check Answers</button>
+            <button onclick="resetPart4A()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition">Reset</button>
+          </div>
+          <div id="part4a-feedback" class="text-sm font-semibold text-slate-700"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-lg font-bold text-navy-900">Part 4B: Rewriting Tasks (4 Tasks)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Write your own version, then click <strong>Show Model Answer</strong> to compare.</p>
+        </div>
+        <div id="rewriting-tasks-container" class="space-y-6"></div>
+      </div>
+
+      <div class="bg-navy-900 text-white rounded-xl border border-slate-800 shadow-md p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight">Your Scores</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Scores update as you finish each exercise. Go back to any step to improve them.</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">2A Matching</div>
+              <div id="summary-2a" class="text-lg font-bold text-white mt-1">— / 10</div>
+            </div>
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">2B Sorting</div>
+              <div id="summary-2b" class="text-lg font-bold text-white mt-1">— / 9</div>
+            </div>
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">3 Gap-Fill</div>
+              <div id="summary-3" class="text-lg font-bold text-white mt-1">— / 12</div>
+            </div>
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">4A Questions</div>
+              <div id="summary-4a" class="text-lg font-bold text-white mt-1">— / 8</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+        <button onclick="goToStep(3)" class="px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition">← Previous</button>
+        <button onclick="goToStep(1)" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-sm transition">Back to Study Guide</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Business English (B2) • Modals &amp; Hedging for Cosmetics Export</span>
+      <span>Self-paced • Progress is not saved after you close the page</span>
+    </div>
+  </footer>
+
+  <script>
+    // ---------------------------------------------------------------
+    // 1. STUDY GUIDE DATA (19 items)
+    // ---------------------------------------------------------------
+    const studyItems = [
+      { id: 1, category: 'probability', expression: 'may',
+        excerpts: ['"...the January export program <strong>may</strong> present more risk of delay..."', '"...urgent air shipments <strong>may</strong> become necessary..."'],
+        functionText: 'A real possibility, based on what we know now. It is not certain.' },
+      { id: 2, category: 'probability', expression: 'might',
+        excerpts: ['"...port congestion... <strong>might</strong> cause arrivals to be several days late..."', '"...perfumes and aerosol sprays <strong>might</strong> have been classified incorrectly..."'],
+        functionText: 'A weaker possibility than "may". Use it when checks are still in progress.' },
+      { id: 3, category: 'probability', expression: 'could / could conceivably',
+        excerpts: ['"...a two-day wait... <strong>could</strong> damage temperature-sensitive products..."', '"...the company <strong>could conceivably</strong> face blocked shipments..."'],
+        functionText: 'Describes a possible bad result. "Conceivably" shows the result is serious but not very likely.' },
+      { id: 4, category: 'probability', expression: 'would not necessarily',
+        excerpts: ['"...a short delay <strong>would not necessarily</strong> affect our delivery deadlines..."'],
+        functionText: 'Says a problem does not automatically lead to a worse one. It avoids sounding alarmist.' },
+      { id: 5, category: 'probability', expression: 'would / will + inevitably',
+        excerpts: ['"...doing so <strong>would inevitably</strong> reduce the shelf life that importers receive..."', '"...these precautions <strong>will inevitably</strong> mean some extra planning..."'],
+        functionText: 'Shows a result that cannot be avoided. Used for honest trade-offs.' },
+      { id: 6, category: 'probability', expression: 'roughly / approximately',
+        excerpts: ['"...<strong>roughly</strong> fourteen percent of perfumes..."', '"...<strong>approximately</strong> twelve pallets..."', '"...<strong>roughly</strong> ten percent of extra space..."'],
+        functionText: 'Makes a number less exact. Useful when figures come from a first check or an estimate.' },
+      { id: 7, category: 'probability', expression: 'tentatively / broadly',
+        excerpts: ['"...has <strong>tentatively</strong> estimated..."', '"...delivery performance remained <strong>broadly</strong> on target..."'],
+        functionText: '"Tentatively" = this is a first estimate. "Broadly" = mostly true, with a few exceptions.' },
+
+      { id: 8, category: 'criticism', expression: 'presumably',
+        excerpts: ['"...the export coordinators <strong>presumably</strong> assumed that the forwarder would check all ingredient lists..."'],
+        functionText: 'Points out an unchecked assumption without saying that someone was careless.' },
+      { id: 9, category: 'criticism', expression: 'One might argue ... would have',
+        excerpts: ['"<strong>One might argue</strong> that earlier discussion between the regulatory team... <strong>would have</strong> prevented this confusion..."'],
+        functionText: '"One" avoids naming a person. "Would have" talks about a past mistake. Together they criticize without blaming.' },
+      { id: 10, category: 'criticism', expression: 'would ostensibly',
+        excerpts: ['"While such a late arrival <strong>would ostensibly</strong> be only a scheduling problem..."'],
+        functionText: '"Ostensibly" means "it looks like this, but it may not be true". It shows polite doubt.' },
+      { id: 11, category: 'criticism', expression: 'should probably',
+        excerpts: ['"...future shipment approvals <strong>should probably</strong> require a signature from both the quality manager and the export manager."'],
+        functionText: 'A softer rule. It suggests that earlier approvals were not careful enough, without saying so.' },
+
+      { id: 12, category: 'caution', expression: 'may wish to',
+        excerpts: ['"...the Export Management Team <strong>may wish to</strong> adopt a step-by-step approach..."'],
+        functionText: 'A formal way to recommend something to senior managers. It sounds like their choice.' },
+      { id: 13, category: 'caution', expression: 'might consider',
+        excerpts: ['"...the export team <strong>might consider</strong> asking importers for more flexible delivery dates..."'],
+        functionText: 'A very soft suggestion. Useful when the decision belongs to another department.' },
+      { id: 14, category: 'caution', expression: 'ought to',
+        excerpts: ['"...our export warehouse <strong>ought to</strong> keep a larger stock..."', '"...legal counsel <strong>ought to</strong> review our transport agreements..."'],
+        functionText: 'Strong advice, but less forceful than "must" or "have to".' },
+      { id: 15, category: 'caution', expression: 'should (advice)',
+        excerpts: ['"...management <strong>should</strong> prioritize a manual check..."', '"...export coordinators <strong>should</strong> book roughly ten percent of extra space..."'],
+        functionText: 'A clear recommendation that is polite and professional.' },
+      { id: 16, category: 'caution', expression: 'Should (replacing "If")',
+        excerpts: ['"<strong>Should</strong> customs officers see these errors as a systematic problem..."'],
+        functionText: 'Formal structure: "Should + subject + verb" = "If + subject + verb". Used for serious warnings.' },
+      { id: 17, category: 'caution', expression: 'would perhaps',
+        excerpts: ['"It <strong>would perhaps</strong> be premature to end the contract at this stage..."'],
+        functionText: 'Gently advises against a strong action, such as ending a contract.' },
+      { id: 18, category: 'caution', expression: 'might (warning)',
+        excerpts: ['"...doing so <strong>might</strong> upset the key contacts we depend on..."'],
+        functionText: 'Warns about a possible problem with people or relationships.' },
+      { id: 19, category: 'caution', expression: 'Admittedly',
+        excerpts: ['"<strong>Admittedly</strong>, a short delay would not necessarily affect..."'],
+        functionText: 'Accepts a positive point first. The warning that follows then sounds more balanced.' }
+    ];
+
+    // ---------------------------------------------------------------
+    // 2. STEP 2 DATA
+    // ---------------------------------------------------------------
+    const part2APairs = [
+      { id: 1, expression: '“the export coordinators presumably assumed...”',
+        functionText: 'Points out an unchecked assumption without accusing anyone of being careless.' },
+      { id: 2, expression: '“the Export Management Team may wish to adopt...”',
+        functionText: 'Presents a strong recommendation as an optional choice for senior managers.' },
+      { id: 3, expression: '“would ostensibly be only a scheduling problem...”',
+        functionText: 'Shows polite doubt: it looks harmless on paper, but the real effect is serious.' },
+      { id: 4, expression: '“could conceivably face blocked shipments...”',
+        functionText: 'Describes a possible worst case without saying it will happen.' },
+      { id: 5, expression: '“One might argue that earlier discussion... would have prevented...”',
+        functionText: 'Criticizes a past mistake without naming anyone.' },
+      { id: 6, expression: '“the export team might consider asking importers...”',
+        functionText: 'Makes a sensitive suggestion very softly, respecting the other team’s authority.' },
+      { id: 7, expression: '“Should customs officers see these errors as...”',
+        functionText: 'A formal way of saying “if”, used to introduce a serious warning.' },
+      { id: 8, expression: '“It would perhaps be premature to end the contract...”',
+        functionText: 'Gently advises against a strong action.' },
+      { id: 9, expression: '“The planning team has tentatively estimated...”',
+        functionText: 'Shows that a figure is a first estimate and may change.' },
+      { id: 10, expression: '“future approvals should probably require a signature...”',
+        functionText: 'Softens a new rule while suggesting that past checks were not good enough.' }
+    ];
+    const part2ARightOrder = [4, 7, 1, 9, 2, 10, 3, 6, 8, 5];
+
+    const part2BItems = [
+      { id: 'b1', phrase: '“...book roughly ten percent of extra space on ships and flights...”', answer: 'probability',
+        rationale: '“Roughly” makes the number approximate.' },
+      { id: 'b2', phrase: '“Admittedly, a short delay would not necessarily affect our delivery deadlines...”', answer: 'caution',
+        rationale: '“Admittedly” accepts a reassuring point first, so the warning that follows sounds balanced.' },
+      { id: 'b3', phrase: '“...legal counsel ought to review our transport agreements...”', answer: 'caution',
+        rationale: '“Ought to” gives strong advice without sounding like an order.' },
+      { id: 'b4', phrase: '“...perfumes and aerosol sprays might have been classified incorrectly...”', answer: 'probability',
+        rationale: '“Might have been” shows a possibility based on a first check only.' },
+      { id: 'b5', phrase: '“...a short delay would not necessarily affect our delivery deadlines...”', answer: 'probability',
+        rationale: 'It says that the worst result is not automatic, so it describes probability.' },
+      { id: 'b6', phrase: '“...future shipment approvals should probably require a signature...”', answer: 'criticism',
+        rationale: '“Should probably” suggests that past approvals were not careful enough, without blaming anyone.' },
+      { id: 'b7', phrase: '“It would perhaps be premature to end the contract at this stage...”', answer: 'caution',
+        rationale: '“Would perhaps” gently warns against acting too fast.' },
+      { id: 'b8', phrase: '“...delivery performance remained broadly on target...”', answer: 'probability',
+        rationale: '“Broadly” means mostly true, with a few exceptions.' },
+      { id: 'b9', phrase: '“...the export coordinators presumably assumed that the forwarder would check...”', answer: 'criticism',
+        rationale: '“Presumably” points out an unchecked assumption without direct blame.' }
+    ];
+
+    // ---------------------------------------------------------------
+    // 3. STEP 3 DATA
+    // ---------------------------------------------------------------
+    const memoAnnotations = {
+      'may-1': { phrase: 'may present', cat: 'probability', catLabel: 'Probability',
+        effect: 'Shows a real risk of delay without saying it is certain.',
+        blunt: '“...will definitely cause serious delays.” — Too strong. We do not have enough evidence yet.' },
+      'might-1': { phrase: 'might cause', cat: 'probability', catLabel: 'Probability',
+        effect: 'A weaker possibility. Port congestion is a risk, but not a fact.',
+        blunt: '“...will make our containers arrive late.” — Sounds certain, and it may be wrong.' },
+      'admittedly-1': { phrase: 'Admittedly, ... would not necessarily', cat: 'caution', catLabel: 'Polite Caution',
+        effect: 'Accepts a reassuring point first. Then the warning about heat damage sounds fair, not dramatic.',
+        blunt: '“Even if deadlines are fine, the heat will damage our creams.” — Sounds negative and ignores what is going well.' },
+      'could-1': { phrase: 'could damage', cat: 'probability', catLabel: 'Probability',
+        effect: 'Shows a possible chain of events: port delay, then heat or cold, then damaged products.',
+        blunt: '“...will damage all our serums.” — Treats a possible risk as a sure result.' },
+      'ought-1': { phrase: 'ought to keep ... would inevitably', cat: 'caution', catLabel: 'Polite Caution',
+        effect: '“Ought to” recommends extra stock. “Would inevitably” honestly admits the downside: less shelf life for importers.',
+        blunt: '“The warehouse must keep more stock, even if importers get shorter shelf life.” — Sounds like an order and ignores the problem.' },
+      'presumably-1': { phrase: 'presumably assumed', cat: 'criticism', catLabel: 'Veiled Criticism',
+        effect: 'Shows that nobody checked whether the forwarder would verify the documents. It does not accuse the coordinators.',
+        blunt: '“The export coordinators were careless and did not check the documents.” — An accusation that makes people defensive.' },
+      'roughly-1': { phrase: 'roughly fourteen percent ... might have been', cat: 'probability', catLabel: 'Probability',
+        effect: 'The figure comes from a first check only, so “roughly” and “might have been” protect the writer.',
+        blunt: '“Exactly 14% of our perfumes were classified wrongly.” — Too exact and too certain at this stage.' },
+      'should-inv': { phrase: 'Should customs officers ... could conceivably', cat: 'caution', catLabel: 'Polite Caution',
+        effect: '“Should” at the start is a formal way of saying “if”. “Could conceivably” introduces the worst case calmly.',
+        blunt: '“If customs finds this, they will block our shipments.” — Informal and alarming.' },
+      'one-might': { phrase: 'One might argue ... would have prevented', cat: 'criticism', catLabel: 'Veiled Criticism',
+        effect: '“One” avoids naming anyone. “Would have prevented” talks about the past. It criticizes poor teamwork between departments without blaming a person.',
+        blunt: '“The regulatory team and the sales administration did not talk to each other, and this caused the problem.” — Names the departments directly.' },
+      'should-1': { phrase: 'management should prioritize', cat: 'caution', catLabel: 'Polite Caution',
+        effect: 'A clear action (check all transport documents by hand) in a professional, polite way.',
+        blunt: '“Management has to stop everything and check every document.” — Too forceful.' },
+      'broadly-1': { phrase: 'broadly on target ... may become', cat: 'probability', catLabel: 'Probability',
+        effect: '“Broadly” admits that last quarter was mostly good. “May become” warns that things could change.',
+        blunt: '“Deliveries were fine, but now we will need expensive air freight.” — Too simple and too certain.' },
+      'tentatively-1': { phrase: 'tentatively estimated ... approximately', cat: 'probability', catLabel: 'Probability',
+        effect: 'The twelve pallets are a first estimate, not a final count.',
+        blunt: '“Twelve pallets of gift sets will arrive too late.” — Sounds like a fact, but it is only an estimate.' },
+      'ostensibly-1': { phrase: 'would ostensibly be ... could nonetheless', cat: 'criticism', catLabel: 'Veiled Criticism',
+        effect: '“Ostensibly” politely doubts the idea that a late arrival is “just a scheduling problem”. “Could nonetheless” shows the real risk.',
+        blunt: '“Calling this a scheduling problem is naive. The gift sets will be refused.” — Rude to colleagues.' },
+      'might-consider': { phrase: 'might consider asking', cat: 'caution', catLabel: 'Polite Caution',
+        effect: 'Two soft words (“might” + “consider”). The export team respects that importer relationships belong to the sales team.',
+        blunt: '“Ask the importers for new delivery dates immediately.” — Sounds like an order.' },
+      'would-perhaps': { phrase: 'It would perhaps be premature ... might upset', cat: 'caution', catLabel: 'Polite Caution',
+        effect: 'Softly warns against ending the contract now, because the forwarder’s team is needed in the busy weeks.',
+        blunt: '“Ending the contract now would be a stupid mistake.” — Undiplomatic.' },
+      'ought-2': { phrase: 'ought to review ... should probably require', cat: 'criticism', catLabel: 'Veiled Criticism',
+        effect: '“Ought to” gives advice to the legal team. “Should probably” suggests that past approvals were not careful enough.',
+        blunt: '“Legal must check the contract, and we must stop approving shipments without checks.” — Criticizes the past directly.' },
+      'may-wish': { phrase: 'may wish to adopt', cat: 'caution', catLabel: 'Polite Caution',
+        effect: 'A classic formula for senior managers. It presents the advice as their decision.',
+        blunt: '“The team must stop shipping to all markets and start again with a smaller plan.” — Too direct for senior managers.' },
+      'should-2': { phrase: 'should book ... roughly ten percent ... will inevitably', cat: 'caution', catLabel: 'Polite Caution',
+        effect: 'A clear suggestion with an approximate figure, plus an honest note that there will be extra work.',
+        blunt: '“Coordinators have to book exactly 10% more space, which means more work.” — No polish and too exact.' }
+    };
+
+    const clozeItems = [
+      { id: 1, correct: 'may present', options: ['may present', 'will definitely present', 'never presents'],
+        rationale: '“May present” shows a real risk without saying it is certain.' },
+      { id: 2, correct: 'Admittedly', options: ['Admittedly', 'Recklessly', 'Consequently'],
+        rationale: '“Admittedly” accepts a reassuring point before the warning.' },
+      { id: 3, correct: 'ought to keep', options: ['ought to keep', 'must keep immediately', 'has to keep, no discussion'],
+        rationale: '“Ought to” is strong advice, but not an order.' },
+      { id: 4, correct: 'presumably assumed', options: ['presumably assumed', 'stupidly believed', 'definitely knew'],
+        rationale: '“Presumably assumed” points out an unchecked assumption without blaming anyone.' },
+      { id: 5, correct: 'could conceivably', options: ['could conceivably', 'will definitely', 'is certain to'],
+        rationale: '“Could conceivably” describes a serious possible result without claiming certainty.' },
+      { id: 6, correct: 'One might argue', options: ['One might argue', 'It is a fact', 'We all know'],
+        rationale: '“One might argue” criticizes a past problem without naming anyone.' },
+      { id: 7, correct: 'tentatively estimated', options: ['tentatively estimated', 'definitely counted', 'exactly calculated'],
+        rationale: '“Tentatively estimated” shows that the figure is a first estimate.' },
+      { id: 8, correct: 'would ostensibly be', options: ['would ostensibly be', 'will certainly be', 'is proven to be'],
+        rationale: '“Would ostensibly be” shows polite doubt about the “scheduling problem” label.' },
+      { id: 9, correct: 'might consider', options: ['might consider', 'is ordered to start', 'must avoid'],
+        rationale: '“Might consider” is a very soft suggestion that respects the other team.' },
+      { id: 10, correct: 'would perhaps', options: ['would perhaps', 'will certainly', 'is surely'],
+        rationale: '“Would perhaps” gently warns against acting too fast.' },
+      { id: 11, correct: 'should probably', options: ['should probably', 'must never', 'might accidentally'],
+        rationale: '“Should probably” softens the new rule and hints at past weak checks.' },
+      { id: 12, correct: 'may wish to adopt', options: ['may wish to adopt', 'must adopt at once', 'will have to accept'],
+        rationale: '“May wish to adopt” is the standard polite formula for advising senior managers.' }
+    ];
+
+    // ---------------------------------------------------------------
+    // 4. STEP 4 DATA
+    // ---------------------------------------------------------------
+    const step4MCQs = [
+      { id: 'q1', category: 'Comprehension',
+        question: 'The memo says the export warehouse ought to keep a larger stock. What is the disadvantage?',
+        options: [
+          'The warehouse has no space for gift sets.',
+          'Keeping products longer would inevitably reduce the shelf life that importers receive.',
+          'Customs do not allow companies to keep stock before shipping.',
+          'Perfumes cannot be stored in a warehouse.'
+        ], correctIndex: 1,
+        rationale: 'Paragraph 1 says the larger stock “would inevitably reduce the shelf life that importers receive on arrival.”' },
+      { id: 'q2', category: 'Tone — Veiled Criticism',
+        question: 'What is the effect of “the export coordinators presumably assumed that the forwarder would check all ingredient lists”?',
+        options: [
+          'It praises the coordinators for trusting the forwarder.',
+          'It proves that the forwarder made false declarations.',
+          'It points out an unchecked assumption without directly accusing anyone.',
+          'It puts all legal responsibility on the customs brokers.'
+        ], correctIndex: 2,
+        rationale: '“Presumably” suggests the assumption was never checked, but it does not say the coordinators were careless.' },
+      { id: 'q3', category: 'Grammar — Formal “Should”',
+        question: 'Why does the writer say “Should customs officers see these errors as...” instead of “If customs officers see these errors as...”?',
+        options: [
+          'It is more formal and presents a serious risk in a calm, polite way.',
+          'It means customs officers have already blocked the shipments.',
+          'It expresses a moral duty for customs officers.',
+          'It makes the sentence shorter for a shipping document.'
+        ], correctIndex: 0,
+        rationale: '“Should + subject + verb” replaces “If” in formal English and gives a serious warning a calm tone.' },
+      { id: 'q4', category: 'Shelf Life & Deadlines',
+        question: 'Why could the late arrival of twelve pallets of gift sets still be a problem, even if it is “ostensibly” only a scheduling issue?',
+        options: [
+          'Late shipments pay double customs duty.',
+          'Importers could reject the delivery, and the products could be too close to their expiry date to sell.',
+          'Forwarders destroy all late seasonal products.',
+          'The company would have to recall all products from last quarter.'
+        ], correctIndex: 1,
+        rationale: 'Paragraph 3 says a late arrival “could nonetheless” lead to rejected deliveries and products too close to their expiry date.' },
+      { id: 'q5', category: 'Pragmatic Meaning',
+        question: 'What does “ostensibly” show in “would ostensibly be only a scheduling problem”?',
+        options: [
+          'Full agreement with the planning team.',
+          'Certainty that the delay will be less than 24 hours.',
+          'Polite doubt: it looks harmless on paper, but the real effects may be serious.',
+          'Regret that the team cannot book air cargo.'
+        ], correctIndex: 2,
+        rationale: '“Ostensibly” means “apparently, but perhaps not in reality”. It questions the label politely.' },
+      { id: 'q6', category: 'Forwarder Relationship',
+        question: 'Why does the memo advise against ending the contract with the forwarder now?',
+        options: [
+          'The contract does not cover damage caused by heat.',
+          'Doing so might upset key contacts we depend on in the busiest weeks.',
+          'Inspectors confirmed that all temperature records are complete.',
+          'Legal counsel is not available until next year.'
+        ], correctIndex: 1,
+        rationale: 'Paragraph 4 says ending the contract now “might upset the key contacts we depend on during the busiest weeks.”' },
+      { id: 'q7', category: 'Polite Caution',
+        question: 'Compare “the Management Team may wish to adopt a step-by-step approach” with “the Management Team must adopt a step-by-step approach”. Why is the first version used?',
+        options: [
+          'The writers are not sure that a step-by-step approach will work.',
+          'The writers advise senior managers instead of giving orders. “May wish to” respects their authority but still gives a clear recommendation.',
+          '“May wish to” means that doing nothing is equally good.',
+          '“Must” is grammatically wrong with “Management Team”.'
+        ], correctIndex: 1,
+        rationale: 'In a company hierarchy, advisers use polite forms like “may wish to” with senior managers.' },
+      { id: 'q8', category: 'Synthesis',
+        question: 'How does starting with products that do not need temperature control help?',
+        options: [
+          'It removes the need to book extra space on ships and flights.',
+          'The team can correct document and labeling errors on low-risk shipments while sensitive shipments continue as normal.',
+          'It makes customs skip dangerous goods declarations until next quarter.',
+          'It allows the warehouse to stop keeping any stock.'
+        ], correctIndex: 1,
+        rationale: 'Paragraph 5 says this approach lets the team correct errors on low-risk shipments while temperature-controlled and dangerous goods shipments continue as normal.' }
+    ];
+
+    const rewritingTasks = [
+      { id: 'rw1', title: 'Task 1: Softening Criticism',
+        instruction: 'Rewrite this blunt sentence in a polite, professional style for a memo:',
+        sourcePrompt: '“The regulatory team and the sales administration did not talk to each other before we changed the export procedure, so 14% of our perfumes and aerosols got the wrong tariff codes and no safety data sheets.”',
+        modelResponse: '“One might argue that earlier discussion between the regulatory team and the sales administration would have prevented this confusion, as a first check suggests that roughly fourteen percent of perfumes and aerosol sprays might have been classified incorrectly or sent without the required Safety Data Sheets.”',
+        devicesUsed: [
+          'One might argue ... would have prevented (impersonal subject + past modal, instead of direct blame)',
+          'roughly fourteen percent (approximation)',
+          'might have been classified incorrectly (possibility, not certainty)'
+        ] },
+      { id: 'rw2', title: 'Task 2: Showing the Right Level of Probability',
+        instruction: 'Rewrite this alarmist sentence using modals and approximate words:',
+        sourcePrompt: '“Port delays will ruin our temperature-sensitive products, and twelve pallets of gift sets are going to arrive too late to sell.”',
+        modelResponse: '“If port congestion continues, delays could expose temperature-sensitive products to heat or cold, and approximately twelve pallets of gift sets might arrive after the importers’ deadlines, which may lead to rejected deliveries.”',
+        devicesUsed: [
+          'could expose (possible risk instead of “will ruin”)',
+          'approximately twelve pallets (approximation)',
+          'might arrive / may lead to (possible results, not facts)'
+        ] },
+      { id: 'rw3', title: 'Task 3: Giving Advice Politely',
+        instruction: 'Rewrite this aggressive sentence for senior managers:',
+        sourcePrompt: '“End the contract with the forwarder now because they are useless, and make sure the quality manager signs everything because current approvals are a joke.”',
+        modelResponse: '“It would perhaps be premature to end the contract at this stage; however, legal counsel ought to review our transport agreements, and future shipment approvals should probably require a signature from both the quality manager and the export manager.”',
+        devicesUsed: [
+          'It would perhaps be premature (gentle warning against acting too fast)',
+          'ought to review (advice, not an order)',
+          'should probably require (softer rule that hints at past weak checks)'
+        ] },
+      { id: 'rw4', title: 'Task 4: Understanding the Hidden Meaning',
+        instruction: 'Read this sentence from the memo. In 2–3 sentences, explain what really happened in plain English, and say which words create polite distance:',
+        sourcePrompt: '“Over the last two quarters, delivery confirmations appear to have been accepted on the basis of optimistic status reports rather than checked proof of delivery and temperature records.”',
+        modelResponse: 'Plain English: For the last six months, staff accepted the forwarder’s positive reports without checking proof that the goods arrived and stayed at the right temperature. The phrase “appear to have been accepted” keeps distance (it is not a direct accusation), the passive voice hides who accepted the reports, and “optimistic status reports” is a polite way of saying the reports were not reliable.',
+        devicesUsed: [
+          'appear to have been accepted (hedge + passive voice: no one is named)',
+          'optimistic status reports (polite expression for unreliable reports)'
+        ] }
+    ];
+
+    // ---------------------------------------------------------------
+    // 5. STATE & TIMER
+    // ---------------------------------------------------------------
+    let currentStep = 1, timerSeconds = 0, timerInterval = null, isTimerRunning = false;
+    let selectedLeftId = null, userPairs = {}, part2AScore = null;
+    let userClassifications = {}, part2BScore = null;
+    let currentMemoMode = 'reader', clozeScore = null, step4MCQScore = null;
+
+    function formatTime(t) {
+      return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (isTimerRunning) {
+        clearInterval(timerInterval); isTimerRunning = false; btn.textContent = 'Resume';
+        btn.classList.remove('bg-amber-600', 'hover:bg-amber-500'); btn.classList.add('bg-blue-600', 'hover:bg-blue-500');
+      } else {
+        isTimerRunning = true; btn.textContent = 'Pause';
+        btn.classList.remove('bg-blue-600', 'hover:bg-blue-500'); btn.classList.add('bg-amber-600', 'hover:bg-amber-500');
+        timerInterval = setInterval(() => { timerSeconds++; document.getElementById('timer-display').textContent = formatTime(timerSeconds); }, 1000);
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerInterval); isTimerRunning = false; timerSeconds = 0;
+      document.getElementById('timer-display').textContent = '00:00';
+      const btn = document.getElementById('timer-toggle-btn');
+      btn.textContent = 'Start';
+      btn.classList.remove('bg-amber-600', 'hover:bg-amber-500'); btn.classList.add('bg-blue-600', 'hover:bg-blue-500');
+    }
+
+    // ---------------------------------------------------------------
+    // 6. NAVIGATION
+    // ---------------------------------------------------------------
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      document.querySelectorAll('.step-section').forEach((sec, idx) => sec.classList.toggle('hidden', idx + 1 !== stepNum));
+      document.querySelectorAll('.step-tab').forEach((tab, idx) => {
+        const num = idx + 1;
+        const dot = document.getElementById('tab-status-' + num);
+        if (num === stepNum) {
+          tab.classList.add('bg-white', 'text-navy-900', 'shadow-sm', 'border-slate-200');
+          tab.classList.remove('text-slate-300', 'hover:bg-slate-800', 'border-transparent');
+          dot.classList.remove('bg-slate-600', 'bg-emerald-400'); dot.classList.add('bg-blue-600');
+        } else {
+          tab.classList.remove('bg-white', 'text-navy-900', 'shadow-sm', 'border-slate-200');
+          tab.classList.add('text-slate-300', 'hover:bg-slate-800', 'border-transparent');
+          dot.classList.remove('bg-blue-600', 'bg-blue-400');
+          const done = (num === 1) || (num === 2 && part2AScore !== null && part2BScore !== null) ||
+                       (num === 3 && clozeScore !== null) || (num === 4 && step4MCQScore !== null);
+          dot.classList.toggle('bg-emerald-400', done);
+          dot.classList.toggle('bg-slate-600', !done);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateGlobalScoreboards() {
+      document.getElementById('summary-2a').textContent = part2AScore !== null ? part2AScore + ' / 10' : '— / 10';
+      document.getElementById('summary-2b').textContent = part2BScore !== null ? part2BScore + ' / 9' : '— / 9';
+      document.getElementById('summary-3').textContent = clozeScore !== null ? clozeScore + ' / 12' : '— / 12';
+      document.getElementById('summary-4a').textContent = step4MCQScore !== null ? step4MCQScore + ' / 8' : '— / 8';
+      document.getElementById('step2-total-score').textContent =
+        (part2AScore !== null || part2BScore !== null) ? ((part2AScore || 0) + (part2BScore || 0)) + ' / 19' : '— / 19';
+      document.getElementById('step4-mcq-score').textContent = step4MCQScore !== null ? step4MCQScore + ' / 8' : '— / 8';
+    }
+
+    // ---------------------------------------------------------------
+    // 7. STEP 1 RENDERING
+    // ---------------------------------------------------------------
+    function renderStudyCards(filter = 'all') {
+      const container = document.getElementById('study-cards-container');
+      const groups = [
+        { key: 'probability', title: 'Category 1: Probability',
+          subtitle: 'Modals and adverbs that show how likely something is, so that we do not promise more than we know.',
+          badgeClass: 'badge-prob', headerBg: 'bg-blue-50/70 border-blue-200' },
+        { key: 'criticism', title: 'Category 2: Veiled Criticism',
+          subtitle: 'Blaming colleagues, forwarders or other departments directly causes conflict. These expressions point out problems without blame.',
+          badgeClass: 'badge-crit', headerBg: 'bg-amber-50/70 border-amber-200' },
+        { key: 'caution', title: 'Category 3: Polite Caution',
+          subtitle: 'Orders can sound rude to senior managers or other departments. These expressions turn a warning or recommendation into a polite suggestion.',
+          badgeClass: 'badge-caut', headerBg: 'bg-teal-50/70 border-teal-200' }
+      ];
+      const visible = filter === 'all' ? groups : groups.filter(g => g.key === filter);
+      container.innerHTML = visible.map(group => {
+        const items = studyItems.filter(i => i.category === group.key);
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b ${group.headerBg}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-base sm:text-lg font-bold text-navy-900">${group.title}</h4>
+                <span class="${group.badgeClass} text-xs font-semibold px-2.5 py-0.5 rounded-full">${items.length} expressions</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">${group.subtitle}</p>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${items.map(item => `
+                <div class="p-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start hover:bg-slate-50/70 transition">
+                  <div class="lg:col-span-3"><span class="${group.badgeClass} inline-block px-3 py-1 rounded-lg text-sm font-bold">${item.expression}</span></div>
+                  <div class="lg:col-span-5 space-y-1.5">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">In the memo</div>
+                    ${item.excerpts.map(ex => `<p class="text-xs sm:text-sm font-serif text-slate-800 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2">${ex}</p>`).join('')}
+                  </div>
+                  <div class="lg:col-span-4">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">What it does</div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.functionText}</p>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function filterStudyCards(filter) {
+      document.querySelectorAll('.study-filter-btn').forEach(btn => {
+        const on = btn.getAttribute('data-filter') === filter;
+        ['ring-2', 'ring-offset-1', 'ring-navy-900'].forEach(c => btn.classList.toggle(c, on));
+      });
+      renderStudyCards(filter);
+    }
+
+    // ---------------------------------------------------------------
+    // 8. STEP 2A
+    // ---------------------------------------------------------------
+    function renderPart2A(checkedResults = null) {
+      const leftC = document.getElementById('match-left-list');
+      const rightC = document.getElementById('match-right-list');
+      document.getElementById('part2a-status-pill').textContent = Object.keys(userPairs).length + ' / 10 Paired';
+
+      leftC.innerHTML = part2APairs.map(item => {
+        const isSelected = selectedLeftId === item.id;
+        const pairedRightId = userPairs[item.id];
+        let border = 'border-slate-200 bg-white hover:border-blue-400';
+        let badge = `<span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>`;
+        if (checkedResults) {
+          if (checkedResults[item.id]) { border = 'border-emerald-400 bg-emerald-50/60'; badge = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">✓</span>`; }
+          else { border = 'border-rose-400 bg-rose-50/60'; badge = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0">✕</span>`; }
+        } else if (isSelected) {
+          border = 'border-blue-600 bg-blue-50 ring-2 ring-blue-500/30';
+          badge = `<span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>`;
+        } else if (pairedRightId) {
+          border = 'border-indigo-300 bg-indigo-50/40';
+          badge = `<span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>`;
+        }
+        const ri = pairedRightId ? part2ARightOrder.indexOf(pairedRightId) : -1;
+        const letter = ri >= 0 ? String.fromCharCode(65 + ri) : null;
+        return `
+          <button type="button" onclick="handleLeftClick(${item.id})" class="w-full text-left p-3.5 rounded-xl border ${border} transition flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">${badge}<span class="text-xs sm:text-sm font-semibold text-navy-900 leading-snug">${item.expression}</span></div>
+            ${letter ? `<span class="shrink-0 px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold">→ ${letter}</span>` : ''}
+          </button>`;
+      }).join('');
+
+      rightC.innerHTML = part2ARightOrder.map((rightId, idx) => {
+        const item = part2APairs.find(p => p.id === rightId);
+        const letter = String.fromCharCode(65 + idx);
+        const linkedLeftId = Object.keys(userPairs).find(k => userPairs[k] === rightId);
+        let border = 'border-slate-200 bg-white hover:border-blue-400';
+        let badge = `<span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">${letter}</span>`;
+        if (checkedResults && linkedLeftId) {
+          if (checkedResults[linkedLeftId]) { border = 'border-emerald-400 bg-emerald-50/60'; badge = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${letter}</span>`; }
+          else { border = 'border-rose-400 bg-rose-50/60'; badge = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${letter}</span>`; }
+        } else if (linkedLeftId) {
+          border = 'border-indigo-300 bg-indigo-50/40';
+          badge = `<span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${letter}</span>`;
+        } else if (selectedLeftId !== null) {
+          border = 'border-blue-200 bg-blue-50/20 hover:border-blue-500 hover:bg-blue-50/60';
+        }
+        return `
+          <button type="button" onclick="handleRightClick(${rightId})" class="w-full text-left p-3.5 rounded-xl border ${border} transition flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">${badge}<span class="text-xs sm:text-sm text-slate-700 leading-snug">${item.functionText}</span></div>
+            ${linkedLeftId ? `<span class="shrink-0 px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold">#${linkedLeftId}</span>` : ''}
+          </button>`;
+      }).join('');
+    }
+    function handleLeftClick(leftId) {
+      if (selectedLeftId === leftId) selectedLeftId = null;
+      else if (userPairs[leftId] && selectedLeftId === null) { delete userPairs[leftId]; selectedLeftId = leftId; }
+      else selectedLeftId = leftId;
+      document.getElementById('part2a-feedback').textContent = '';
+      renderPart2A();
+    }
+    function handleRightClick(rightId) {
+      const existingLeft = Object.keys(userPairs).find(k => userPairs[k] === rightId);
+      if (selectedLeftId === null) {
+        if (existingLeft) { delete userPairs[existingLeft]; renderPart2A(); }
+        return;
+      }
+      if (existingLeft) delete userPairs[existingLeft];
+      userPairs[selectedLeftId] = rightId;
+      selectedLeftId = null;
+      document.getElementById('part2a-feedback').textContent = '';
+      renderPart2A();
+    }
+    function checkPart2A() {
+      const results = {}; let correct = 0;
+      part2APairs.forEach(item => { const ok = userPairs[item.id] === item.id; results[item.id] = ok; if (ok) correct++; });
+      part2AScore = correct;
+      renderPart2A(results); updateGlobalScoreboards();
+      document.getElementById('part2a-feedback').innerHTML = correct === 10
+        ? '<span class="text-emerald-700">Excellent! 10 / 10 correct.</span>'
+        : `<span class="text-amber-700">Score: ${correct} / 10. Unlink the red pairs and try again, or check the answer key.</span>`;
+    }
+    function resetPart2A() {
+      selectedLeftId = null; userPairs = {}; part2AScore = null;
+      document.getElementById('part2a-feedback').textContent = '';
+      renderPart2A(); updateGlobalScoreboards();
+    }
+    function togglePart2AExplanations() {
+      const drawer = document.getElementById('part2a-key-drawer');
+      const btn = document.getElementById('btn-2a-explain');
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden'); btn.textContent = 'Hide Answer Key';
+        document.getElementById('part2a-key-list').innerHTML = part2APairs.map(p => {
+          const letter = String.fromCharCode(65 + part2ARightOrder.indexOf(p.id));
+          return `<div class="bg-white border border-slate-200 rounded-lg p-3"><div class="font-bold text-navy-900 mb-1">${p.id} → ${letter}: ${p.expression}</div><div class="text-slate-600">${p.functionText}</div></div>`;
+        }).join('');
+      } else { drawer.classList.add('hidden'); btn.textContent = 'Show Answer Key'; }
+    }
+
+    // ---------------------------------------------------------------
+    // 9. STEP 2B
+    // ---------------------------------------------------------------
+    function renderPart2B(showFeedback = false) {
+      const container = document.getElementById('classify-matrix-container');
+      const categories = [
+        { key: 'probability', label: 'Probability', activeClass: 'bg-blue-600 text-white border-blue-600' },
+        { key: 'criticism', label: 'Veiled Criticism', activeClass: 'bg-amber-600 text-white border-amber-600' },
+        { key: 'caution', label: 'Polite Caution', activeClass: 'bg-teal-600 text-white border-teal-600' }
+      ];
+      container.innerHTML = part2BItems.map((item, idx) => {
+        const chosen = userClassifications[item.id];
+        const isCorrect = chosen === item.answer;
+        let rowBorder = 'border-slate-200 bg-slate-50/40';
+        if (showFeedback) rowBorder = isCorrect ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40';
+        return `
+          <div class="p-4 rounded-xl border ${rowBorder} transition">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex items-start gap-2.5"><span class="text-xs font-bold text-slate-400 mt-0.5">${idx + 1}.</span><span class="text-xs sm:text-sm font-medium text-navy-900">${item.phrase}</span></div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                ${categories.map(cat => {
+                  const style = chosen === cat.key ? cat.activeClass : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+                  return `<button type="button" onclick="selectClassification('${item.id}', '${cat.key}')" class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${style}">${cat.label}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            ${showFeedback ? `<div class="mt-2.5 pt-2.5 border-t border-slate-200/70 text-xs flex items-start gap-2 ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}"><span class="font-bold shrink-0">${isCorrect ? '✓ Correct:' : '✕ Incorrect:'}</span><span>${item.rationale}</span></div>` : ''}
+          </div>`;
+      }).join('');
+    }
+    function selectClassification(itemId, key) {
+      userClassifications[itemId] = key;
+      document.getElementById('part2b-feedback').textContent = '';
+      renderPart2B(false);
+    }
+    function checkPart2B() {
+      let correct = 0;
+      part2BItems.forEach(i => { if (userClassifications[i.id] === i.answer) correct++; });
+      part2BScore = correct; renderPart2B(true); updateGlobalScoreboards();
+      document.getElementById('part2b-feedback').innerHTML = correct === 9
+        ? '<span class="text-emerald-700">Perfect! 9 / 9 correct.</span>'
+        : `<span class="text-amber-700">Score: ${correct} / 9. Read the explanations below each item.</span>`;
+    }
+    function resetPart2B() {
+      userClassifications = {}; part2BScore = null;
+      document.getElementById('part2b-feedback').textContent = '';
+      renderPart2B(false); updateGlobalScoreboards();
+    }
+
+    // ---------------------------------------------------------------
+    // 10. STEP 3: MEMO
+    // ---------------------------------------------------------------
+    function renderMemoContent() {
+      const readerBody = document.getElementById('memo-reader-body');
+      const clozeBody = document.getElementById('memo-cloze-body');
+      const H = (k, c, t) => `<span onclick="inspectMemoPhrase('${k}', this)" class="memo-highlight hl-${c}">${t}</span>`;
+
+      readerBody.innerHTML = `
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">1. Transport and Temperature Risks</h4>
+          <p>
+            Our review of last quarter’s shipments suggests that the January export program ${H('may-1','prob','may present')} more risk of delay than we expected. The freight forwarder says that most containers will leave on time, but our latest checks imply that port congestion in two destination ports ${H('might-1','prob','might cause')} arrivals to be several days late. ${H('admittedly-1','caut','Admittedly')}, a short delay ${H('admittedly-1','prob','would not necessarily')} affect our delivery deadlines; however, even a two-day wait in a very hot or very cold port ${H('could-1','prob','could damage')} temperature-sensitive products such as creams and serums. Under the current schedule, our export warehouse ${H('ought-1','caut','ought to keep')} a larger stock of finished products until sailings are confirmed, though doing so ${H('ought-1','prob','would inevitably')} reduce the shelf life that importers receive on arrival.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">2. Customs Documents and Dangerous Goods</h4>
+          <p>
+            Equally worrying is the mismatch between our product lists, dangerous goods declarations and customs tariff codes for three export markets. When the new export procedure was introduced, the export coordinators ${H('presumably-1','crit','presumably assumed')} that the forwarder would check all ingredient lists and product registration documents for each country. In practice, a first check shows that ${H('roughly-1','prob','roughly')} fourteen percent of perfumes and aerosol sprays ${H('roughly-1','prob','might have been')} classified incorrectly or sent without the required Safety Data Sheets. ${H('should-inv','caut','Should')} customs officers see these errors as a systematic problem rather than simple paperwork mistakes, the company ${H('should-inv','prob','could conceivably')} face blocked shipments, extra inspections and later demands for additional customs duties. ${H('one-might','crit','One might argue')} that earlier discussion between the regulatory team, the dangerous goods adviser and the sales administration ${H('one-might','crit','would have prevented')} this confusion; nevertheless, management ${H('should-1','caut','should prioritize')} a manual check of all air waybills, bills of lading and batch certificates before the next shipments leave.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">3. Delivery Deadlines and Shelf Life</h4>
+          <p>
+            From a customer point of view, these risks come at a difficult moment, because importers now set stricter delivery deadlines and shorter promotion periods. Although on-time delivery last quarter remained ${H('broadly-1','prob','broadly on target')}, urgent air shipments ${H('broadly-1','prob','may become')} necessary if ports stay congested. The planning team has ${H('tentatively-1','prob','tentatively estimated')} that ${H('tentatively-1','prob','approximately')} twelve pallets of seasonal gift sets could arrive after the importers’ promotion deadlines. While such a late arrival ${H('ostensibly-1','crit','would ostensibly be')} only a scheduling problem rather than a loss of product, it ${H('ostensibly-1','prob','could nonetheless')} lead to rejected deliveries and to products that are too close to their expiry date to sell. Consequently, the export team ${H('might-consider','caut','might consider asking')} importers for more flexible delivery dates, or at least reserving extra air-cargo space for the most important launch products.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">4. Forwarder and Carrier Oversight</h4>
+          <p>
+            A frank review of our relationship with the freight forwarder and carriers also raises some questions. Over the last two quarters, delivery confirmations appear to have been accepted on the basis of optimistic status reports rather than checked proof of delivery and temperature records. The forwarder has repeatedly promised that the missing customs documents and temperature logs will be complete before the next sailings; yet our own quality inspectors suggest that several temperature records are still incomplete. It ${H('would-perhaps','caut','would perhaps')} be premature to end the contract at this stage, as doing so ${H('would-perhaps','caut','might upset')} the key contacts we depend on during the busiest weeks. Still, legal counsel ${H('ought-2','caut','ought to review')} our transport agreements to make sure the forwarder is responsible for damage caused by heat or cold, and future shipment approvals ${H('ought-2','crit','should probably require')} a signature from both the quality manager and the export manager.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">5. Recommended Measures</h4>
+          <p>
+            To reduce these risks without slowing down our export growth, the Export Management Team ${H('may-wish','caut','may wish to adopt')} a step-by-step approach rather than shipping to all markets at once. Specifically, starting with products that do not need temperature control, such as powders and dry make-up, ${H('may-wish','prob','would allow')} the team to correct document and labeling errors on low-risk shipments while temperature-controlled and dangerous goods shipments continue as normal. At the same time, export coordinators ${H('should-2','caut','should book')} ${H('should-2','prob','roughly')} ten percent of extra space on ships and flights in advance, to deal with possible re-inspections, urgent air shipments or re-labeling. While these precautions ${H('should-2','prob','will inevitably')} mean some extra planning and handling work, they are a sensible protection against much more serious problems, such as spoiled batches, refused deliveries and damage to our reputation with importers.
+          </p>
+        </section>
+      `;
+
+      const makeSelect = (id) => {
+        const item = clozeItems.find(c => c.id === id);
+        const opts = [item.options[id % 3], item.options[(id + 1) % 3], item.options[(id + 2) % 3]];
+        return `<span class="inline-flex items-center align-baseline mx-0.5"><select id="cloze-select-${id}" aria-label="Blank ${id}" class="px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 text-navy-900 font-semibold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"><option value="">[${id}] Choose...</option>${opts.map(o => `<option value="${o}">${o}</option>`).join('')}</select></span>`;
+      };
+
+      clozeBody.innerHTML = `
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">1. Transport and Temperature Risks</h4>
+          <p>
+            Our review of last quarter’s shipments suggests that the January export program ${makeSelect(1)} more risk of delay than we expected. The freight forwarder says that most containers will leave on time, but our latest checks imply that port congestion in two destination ports might cause arrivals to be several days late. ${makeSelect(2)}, a short delay would not necessarily affect our delivery deadlines; however, even a two-day wait in a very hot or very cold port could damage temperature-sensitive products such as creams and serums. Under the current schedule, our export warehouse ${makeSelect(3)} a larger stock of finished products until sailings are confirmed, though doing so would inevitably reduce the shelf life that importers receive on arrival.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">2. Customs Documents and Dangerous Goods</h4>
+          <p>
+            Equally worrying is the mismatch between our product lists, dangerous goods declarations and customs tariff codes for three export markets. When the new export procedure was introduced, the export coordinators ${makeSelect(4)} that the forwarder would check all ingredient lists and product registration documents for each country. In practice, a first check shows that roughly fourteen percent of perfumes and aerosol sprays might have been classified incorrectly or sent without the required Safety Data Sheets. Should customs officers see these errors as a systematic problem rather than simple paperwork mistakes, the company ${makeSelect(5)} face blocked shipments, extra inspections and later demands for additional customs duties. ${makeSelect(6)} that earlier discussion between the regulatory team, the dangerous goods adviser and the sales administration would have prevented this confusion; nevertheless, management should prioritize a manual check of all air waybills, bills of lading and batch certificates before the next shipments leave.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">3. Delivery Deadlines and Shelf Life</h4>
+          <p>
+            From a customer point of view, these risks come at a difficult moment, because importers now set stricter delivery deadlines and shorter promotion periods. Although on-time delivery last quarter remained broadly on target, urgent air shipments may become necessary if ports stay congested. The planning team has ${makeSelect(7)} that approximately twelve pallets of seasonal gift sets could arrive after the importers’ promotion deadlines. While such a late arrival ${makeSelect(8)} only a scheduling problem rather than a loss of product, it could nonetheless lead to rejected deliveries and to products that are too close to their expiry date to sell. Consequently, the export team ${makeSelect(9)} asking importers for more flexible delivery dates, or at least reserving extra air-cargo space for the most important launch products.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">4. Forwarder and Carrier Oversight</h4>
+          <p>
+            A frank review of our relationship with the freight forwarder and carriers also raises some questions. Over the last two quarters, delivery confirmations appear to have been accepted on the basis of optimistic status reports rather than checked proof of delivery and temperature records. The forwarder has repeatedly promised that the missing customs documents and temperature logs will be complete before the next sailings; yet our own quality inspectors suggest that several temperature records are still incomplete. It ${makeSelect(10)} be premature to end the contract at this stage, as doing so might upset the key contacts we depend on during the busiest weeks. Still, legal counsel ought to review our transport agreements to make sure the forwarder is responsible for damage caused by heat or cold, and future shipment approvals ${makeSelect(11)} a signature from both the quality manager and the export manager.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">5. Recommended Measures</h4>
+          <p>
+            To reduce these risks without slowing down our export growth, the Export Management Team ${makeSelect(12)} a step-by-step approach rather than shipping to all markets at once. Specifically, starting with products that do not need temperature control, such as powders and dry make-up, would allow the team to correct document and labeling errors on low-risk shipments while temperature-controlled and dangerous goods shipments continue as normal. At the same time, export coordinators should book roughly ten percent of extra space on ships and flights in advance, to deal with possible re-inspections, urgent air shipments or re-labeling. While these precautions will inevitably mean some extra planning and handling work, they are a sensible protection against much more serious problems, such as spoiled batches, refused deliveries and damage to our reputation with importers.
+          </p>
+        </section>
+      `;
+    }
+
+    function inspectMemoPhrase(key, el) {
+      const data = memoAnnotations[key];
+      if (!data) return;
+      document.querySelectorAll('.memo-highlight').forEach(n => n.classList.remove('active-selected'));
+      if (el) el.classList.add('active-selected');
+      const badge = document.getElementById('inspector-badge');
+      badge.textContent = data.catLabel;
+      badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full ';
+      badge.classList.add(data.cat === 'probability' ? 'badge-prob' : data.cat === 'criticism' ? 'badge-crit' : 'badge-caut');
+      document.getElementById('inspector-content').innerHTML = `
+        <div class="space-y-3.5">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Selected phrase</div>
+            <div class="text-base font-bold text-navy-900 mt-0.5">“${data.phrase}”</div>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">What it does</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${data.effect}</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-rose-50/60 border border-rose-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-700 mb-1">Why not say it directly?</div>
+            <p class="text-xs text-slate-700 leading-relaxed">${data.blunt}</p>
+          </div>
+        </div>`;
+    }
+
+    function setMemoMode(mode) {
+      currentMemoMode = mode;
+      const rb = document.getElementById('mode-reader-btn'), cb = document.getElementById('mode-cloze-btn');
+      const isReader = mode === 'reader';
+      rb.classList.toggle('bg-navy-900', isReader); rb.classList.toggle('text-white', isReader); rb.classList.toggle('shadow-sm', isReader); rb.classList.toggle('text-slate-700', !isReader);
+      cb.classList.toggle('bg-navy-900', !isReader); cb.classList.toggle('text-white', !isReader); cb.classList.toggle('shadow-sm', !isReader); cb.classList.toggle('text-slate-700', isReader);
+      document.getElementById('memo-reader-body').classList.toggle('hidden', !isReader);
+      document.getElementById('memo-cloze-body').classList.toggle('hidden', isReader);
+      document.getElementById('reader-toolbar').classList.toggle('hidden', !isReader);
+      document.getElementById('cloze-toolbar').classList.toggle('hidden', isReader);
+      document.getElementById('inspector-card').classList.toggle('hidden', !isReader);
+    }
+    function toggleMemoHighlights() {
+      const on = document.getElementById('toggle-highlights-checkbox').checked;
+      const body = document.getElementById('memo-reader-body');
+      body.classList.toggle('highlights-active', on);
+      body.classList.toggle('highlights-off', !on);
+    }
+
+    function checkClozeAnswers() {
+      let correct = 0;
+      const list = document.getElementById('cloze-rationale-list');
+      list.innerHTML = '';
+      clozeItems.forEach(item => {
+        const sel = document.getElementById('cloze-select-' + item.id);
+        const ok = sel.value === item.correct;
+        if (ok) correct++;
+        sel.className = ok
+          ? 'px-2 py-0.5 rounded-md border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm'
+          : 'px-2 py-0.5 rounded-md border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xs sm:text-sm';
+        list.innerHTML += `
+          <div class="p-2.5 rounded-lg border ${ok ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'}">
+            <div class="font-bold ${ok ? 'text-emerald-800' : 'text-rose-800'}">Blank [${item.id}]: ${ok ? '✓ ' + item.correct : '✕ Correct: ' + item.correct}</div>
+            <div class="text-slate-600 mt-0.5">${item.rationale}</div>
+          </div>`;
+      });
+      clozeScore = correct;
+      document.getElementById('cloze-score-pill').textContent = `Score: ${correct} / 12`;
+      document.getElementById('cloze-rationale-card').classList.remove('hidden');
+      updateGlobalScoreboards();
+    }
+    function resetClozeAnswers() {
+      clozeItems.forEach(item => {
+        const sel = document.getElementById('cloze-select-' + item.id);
+        sel.value = '';
+        sel.className = 'px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 text-navy-900 font-semibold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500';
+      });
+      clozeScore = null;
+      document.getElementById('cloze-score-pill').textContent = 'Score: — / 12';
+      document.getElementById('cloze-rationale-card').classList.add('hidden');
+      updateGlobalScoreboards();
+    }
+
+    // ---------------------------------------------------------------
+    // 11. STEP 4
+    // ---------------------------------------------------------------
+    function renderStep4MCQs() {
+      document.getElementById('mcq-container').innerHTML = step4MCQs.map((q, idx) => `
+        <div id="mcq-card-${q.id}" class="p-5 rounded-xl border border-slate-200 bg-slate-50/40 space-y-3.5 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded">Question ${idx + 1} • ${q.category}</span>
+            <span id="mcq-status-${q.id}" class="text-xs font-bold"></span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-navy-900 leading-snug">${q.question}</p>
+          <div class="space-y-2">
+            ${q.options.map((opt, i) => `
+              <label class="flex items-start gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:border-blue-400 cursor-pointer transition">
+                <input type="radio" name="${q.id}" value="${i}" class="mt-0.5 w-4 h-4 border-slate-300" />
+                <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">${opt}</span>
+              </label>`).join('')}
+          </div>
+          <div id="mcq-rationale-${q.id}" class="hidden p-3.5 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+        </div>`).join('');
+    }
+    function checkPart4A() {
+      let correct = 0;
+      step4MCQs.forEach(q => {
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        const card = document.getElementById('mcq-card-' + q.id);
+        const status = document.getElementById('mcq-status-' + q.id);
+        const box = document.getElementById('mcq-rationale-' + q.id);
+        const ok = (selected ? parseInt(selected.value, 10) : -1) === q.correctIndex;
+        if (ok) correct++;
+        card.classList.remove('border-slate-200', 'border-emerald-400', 'border-rose-400', 'bg-slate-50/40', 'bg-emerald-50/30', 'bg-rose-50/30');
+        card.classList.add(ok ? 'border-emerald-400' : 'border-rose-400', ok ? 'bg-emerald-50/30' : 'bg-rose-50/30');
+        status.innerHTML = ok ? '<span class="text-emerald-700">✓ Correct</span>' : '<span class="text-rose-700">✕ Incorrect</span>';
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="font-bold text-navy-900 mb-1">Correct answer: ${q.options[q.correctIndex]}</div><div>${q.rationale}</div>`;
+      });
+      step4MCQScore = correct; updateGlobalScoreboards();
+      document.getElementById('part4a-feedback').innerHTML = correct === 8
+        ? '<span class="text-emerald-700">Excellent! 8 / 8.</span>'
+        : `<span class="text-amber-700">Score: ${correct} / 8. Read the explanations above.</span>`;
+    }
+    function resetPart4A() {
+      step4MCQs.forEach(q => {
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach(r => r.checked = false);
+        document.getElementById('mcq-card-' + q.id).className = 'p-5 rounded-xl border border-slate-200 bg-slate-50/40 space-y-3.5 transition';
+        document.getElementById('mcq-status-' + q.id).textContent = '';
+        document.getElementById('mcq-rationale-' + q.id).classList.add('hidden');
+      });
+      step4MCQScore = null;
+      document.getElementById('part4a-feedback').textContent = '';
+      updateGlobalScoreboards();
+    }
+
+    function renderRewritingTasks() {
+      document.getElementById('rewriting-tasks-container').innerHTML = rewritingTasks.map(task => `
+        <div class="p-5 sm:p-6 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+          <div>
+            <h4 class="text-base font-bold text-navy-900">${task.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">${task.instruction}</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-white border-l-4 border-amber-500 border-y border-r border-slate-200 text-xs sm:text-sm font-medium text-slate-800">${task.sourcePrompt}</div>
+          <div>
+            <label for="textarea-${task.id}" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Your answer</label>
+            <textarea id="textarea-${task.id}" rows="3" placeholder="Write your version here..." class="w-full rounded-lg border border-slate-300 bg-white p-3 text-xs sm:text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <button type="button" onclick="toggleModelResponse('${task.id}')" id="btn-model-${task.id}" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold transition">Show Model Answer</button>
+          <div id="model-box-${task.id}" class="hidden p-4 rounded-xl bg-white border border-emerald-200 space-y-3 shadow-sm">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Model answer</div>
+              <p class="text-xs sm:text-sm font-serif text-navy-900 leading-relaxed bg-emerald-50/50 p-3 rounded-lg border border-emerald-100">${task.modelResponse}</p>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Language used</div>
+              <ul class="space-y-1 text-xs text-slate-700 list-disc list-inside">${task.devicesUsed.map(d => `<li>${d}</li>`).join('')}</ul>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+    function toggleModelResponse(taskId) {
+      const box = document.getElementById('model-box-' + taskId);
+      const btn = document.getElementById('btn-model-' + taskId);
+      const hidden = box.classList.toggle('hidden');
+      btn.textContent = hidden ? 'Show Model Answer' : 'Hide Model Answer';
+    }
+
+    // ---------------------------------------------------------------
+    // 12. INIT
+    // ---------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      filterStudyCards('all');
+      renderPart2A();
+      renderPart2B(false);
+      renderMemoContent();
+      renderStep4MCQs();
+      renderRewritingTasks();
+      goToStep(1);
+    });
+  </script>
+</body>
+</html>
