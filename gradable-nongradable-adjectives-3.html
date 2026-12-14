@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2 English Review: Gradable &amp; Non-Gradable Adjectives (40 Questions)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dce2ec;
+      --text: #1e293b;
+      --text-muted: #5a677d;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Top Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-b2 {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stat-pill.score-pill {
+      background: var(--primary-light);
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: #e2e8f0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #0ea5e9);
+      transition: width 0.25s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 26px auto 60px;
+      padding: 0 20px;
+    }
+
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .intro-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+
+    .intro-card p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .tip-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+
+    /* Filter Navigation */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .nav-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Sections */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .section-card.hidden {
+      display: none;
+    }
+
+    .section-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .section-header h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .section-score-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    /* Question Items */
+    .q-item {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-item.is-correct {
+      background: #f0fdf4;
+      border-color: var(--success-border);
+    }
+
+    .q-item.is-incorrect {
+      background: #fef2f2;
+      border-color: var(--error-border);
+    }
+
+    .q-prompt {
+      font-weight: 500;
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+
+    .q-num {
+      display: inline-block;
+      min-width: 26px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Section 1: MCQ Options */
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 9px;
+    }
+
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .mcq-opt:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .mcq-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .mcq-opt.correct-opt {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .mcq-opt.wrong-opt {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+      text-decoration: line-through;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mcq-opt.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mcq-opt.correct-opt .opt-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .mcq-opt.wrong-opt .opt-letter {
+      background: var(--error);
+      color: #fff;
+    }
+
+    /* Section 2: Correct / Incorrect */
+    .ci-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ci-btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ci-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .ci-btn.active-c {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .ci-btn.active-i {
+      background: #475569;
+      border-color: #475569;
+      color: #fff;
+    }
+
+    .ci-correction-wrap {
+      display: none;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .ci-correction-wrap.visible {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ci-correction-wrap label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .text-input {
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+      min-width: 240px;
+      transition: border-color 0.15s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Section 3: News Story Drag & Drop */
+    .word-bank-sticky {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .word-bank-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 38px;
+    }
+
+    .word-chip {
+      background: var(--surface);
+      border: 1.5px solid #94a3b8;
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      transition: transform 0.12s, background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .word-chip:active {
+      cursor: grabbing;
+    }
+
+    .word-chip.selected-chip {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+    }
+
+    .word-chip.used {
+      opacity: 0.32;
+      pointer-events: none;
+      border-style: dashed;
+    }
+
+    .news-article {
+      background: #fffdf9;
+      border: 1px solid #e2ddd5;
+      border-radius: 10px;
+      padding: 22px 24px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.03rem;
+      line-height: 1.95;
+      color: #1f2937;
+    }
+
+    .news-kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b91c1c;
+      margin-bottom: 4px;
+    }
+
+    .news-headline {
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #1f2937;
+      line-height: 1.3;
+    }
+
+    .news-article p {
+      margin: 0 0 14px;
+    }
+
+    .news-article p:last-child {
+      margin-bottom: 0;
+    }
+
+    .drop-gap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 122px;
+      height: 30px;
+      padding: 0 10px;
+      margin: 0 3px;
+      vertical-align: middle;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 2px dashed #94a3b8;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .drop-gap:hover,
+    .drop-gap.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .drop-gap.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .drop-gap.gap-correct {
+      border-style: solid;
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .drop-gap.gap-incorrect {
+      border-style: solid;
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .cloze-feedback-list {
+      margin-top: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cloze-feedback-list.visible {
+      display: flex;
+    }
+
+    /* Section 4: Key Word Transformation */
+    .kwt-orig {
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .kwt-keyword {
+      display: inline-block;
+      background: #1e293b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      padding: 2px 9px;
+      border-radius: 5px;
+      margin: 4px 0 8px;
+    }
+
+    .kwt-target {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.96rem;
+    }
+
+    .kwt-input {
+      padding: 6px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-family: inherit;
+      width: 245px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .kwt-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .word-counter {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text-muted);
+    }
+
+    .word-counter.valid-count {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .word-counter.invalid-count {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    /* Explanations */
+    .feedback-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 13px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box.fb-correct {
+      background: var(--success-bg);
+      color: #14532d;
+      border-left: 3px solid var(--success);
+    }
+
+    .feedback-box.fb-incorrect {
+      background: var(--error-bg);
+      color: #7f1d1d;
+      border-left: 3px solid var(--error);
+    }
+
+    /* Action Buttons */
+    .section-actions,
+    .global-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: #fff;
+      color: var(--error);
+      border: 1.5px solid #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fef2f2;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+    }
+
+    .summary-card.visible {
+      display: block;
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-total {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .summary-tile-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-tile-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .section-card, .intro-card {
+        padding: 18px 16px;
+      }
+      .kwt-input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="badge-b2">CEFR B2</span>
+        <h1>Gradable &amp; Non-Gradable Adjectives</h1>
+      </div>
+      <div class="stats-bar">
+        <span class="stat-pill" id="answeredStat">Answered: 0 / 40</span>
+        <span class="stat-pill score-pill" id="scoreStat">Score: — / 40</span>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro-card">
+      <h2>B2 Grammar &amp; Collocation Mastery (40 Questions)</h2>
+      <p>Test your command of gradable, extreme, and absolute (non-gradable) adjectives alongside their matching intensifiers across four exam-style task types.</p>
+      <div class="tip-box">
+        <strong>Quick Reminder:</strong> Gradable adjectives pair with degree adverbs (<em>very, extremely, fairly, bitterly, deeply, highly</em>). Extreme and absolute adjectives pair with totality/limit adverbs (<em>absolutely, completely, utterly, virtually, practically, nearly</em>). <em>Really</em> and <em>quite</em> work with both—though <em>quite</em> shifts meaning from "fairly" to "completely"!
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Section Filter">
+      <button class="nav-tab active" data-filter="all">All Sections (1–40)</button>
+      <button class="nav-tab" data-filter="sec1">1. Multiple Choice (1–12)</button>
+      <button class="nav-tab" data-filter="sec2">2. Correct / Incorrect (13–22)</button>
+      <button class="nav-tab" data-filter="sec3">3. News Cloze Drag &amp; Drop (23–30)</button>
+      <button class="nav-tab" data-filter="sec4">4. Key Word Transformation (31–40)</button>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section class="section-card" id="sec1">
+      <div class="section-header">
+        <div>
+          <h3>Section 1: Multiple Choice — Choose the Best Option (1–12)</h3>
+          <p class="section-subtitle">Select the option (A, B, C, or D) that completes each sentence naturally and grammatically.</p>
+        </div>
+        <span class="section-score-tag" id="sec1Score">0 / 12</span>
+      </div>
+      <div id="sec1Container"></div>
+      <div class="section-actions">
+        <button class="btn btn-primary" onclick="gradeSection(1)">Check Section 1</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section-card" id="sec2">
+      <div class="section-header">
+        <div>
+          <h3>Section 2: Correct or Incorrect? (13–22)</h3>
+          <p class="section-subtitle">Decide whether the <strong>bold</strong> phrase is grammatically and collocationally correct. If incorrect, write a corrected version.</p>
+        </div>
+        <span class="section-score-tag" id="sec2Score">0 / 10</span>
+      </div>
+      <div id="sec2Container"></div>
+      <div class="section-actions">
+        <button class="btn btn-primary" onclick="gradeSection(2)">Check Section 2</button>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section-card" id="sec3">
+      <div class="section-header">
+        <div>
+          <h3>Section 3: News Story Cloze — Drag &amp; Drop (23–30)</h3>
+          <p class="section-subtitle">Drag <strong>eight</strong> words from the word bank into the gaps (or click a word, then click a gap). Five distractors are extra. Click a filled gap to remove a word.</p>
+        </div>
+        <span class="section-score-tag" id="sec3Score">0 / 8</span>
+      </div>
+
+      <div class="word-bank-sticky">
+        <div class="word-bank-title">
+          <span>Word Bank (13 words — 8 needed, 5 distractors)</span>
+          <span style="font-weight:500; text-transform:none;">Tip: Drag &amp; drop or tap-to-place</span>
+        </div>
+        <div class="word-bank" id="wordBank"></div>
+      </div>
+
+      <article class="news-article">
+        <div class="news-kicker">Transport &amp; Weather Desk</div>
+        <h4 class="news-headline">Commuters Stranded as Sudden April Blizzard Halts Rail Network</h4>
+        <p>
+          <strong>NORTHBRIDGE</strong> — Thousands of rail passengers were left stranded overnight after an unseasonal spring storm brought regional train services to a standstill. By midnight, temperatures on the exposed platforms had plunged to minus eight degrees, leaving waiting travelers utterly <span class="drop-gap" data-gap="23" tabindex="0">(23)</span> as heating systems failed across three major stations.
+        </p>
+        <p>
+          Inside the main concourse at Central Station, waiting areas were completely <span class="drop-gap" data-gap="24" tabindex="0">(24)</span> with delayed commuters seeking shelter, making it virtually <span class="drop-gap" data-gap="25" tabindex="0">(25)</span> for staff to reach the information desks. Many passengers grew increasingly <span class="drop-gap" data-gap="26" tabindex="0">(26)</span> as departure boards flickered off without explanation, and several commuters told reporters they were deeply <span class="drop-gap" data-gap="27" tabindex="0">(27)</span> at the lack of emergency replacement buses.
+        </p>
+        <p>
+          Rail operator spokespeople admitted early this morning that clearing the iced-over overhead lines had proved extremely <span class="drop-gap" data-gap="28" tabindex="0">(28)</span> due to gale-force winds. Emergency engineers warned that it was absolutely <span class="drop-gap" data-gap="29" tabindex="0">(29)</span> to restore power to the signaling grid before attempting to move any stranded carriages. Transport officials noted that the disruption was practically <span class="drop-gap" data-gap="30" tabindex="0">(30)</span> to the grid failure recorded during the winter storm of 2021.
+        </p>
+      </article>
+
+      <div class="cloze-feedback-list" id="clozeFeedbackList"></div>
+
+      <div class="section-actions">
+        <button class="btn btn-primary" onclick="gradeSection(3)">Check Section 3</button>
+        <button class="btn btn-secondary" onclick="clearCloze()">Clear Gaps</button>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section-card" id="sec4">
+      <div class="section-header">
+        <div>
+          <h3>Section 4: Key Word Transformation (31–40)</h3>
+          <p class="section-subtitle">Complete the second sentence so it has a similar meaning to the first, using the word given in <strong>CAPITALS</strong>. Use between <strong>two and five words</strong>.</p>
+        </div>
+        <span class="section-score-tag" id="sec4Score">0 / 10</span>
+      </div>
+      <div id="sec4Container"></div>
+      <div class="section-actions">
+        <button class="btn btn-primary" onclick="gradeSection(4)">Check Section 4</button>
+      </div>
+    </section>
+
+    <!-- GLOBAL CONTROLS -->
+    <div class="global-actions">
+      <button class="btn btn-primary" style="padding: 12px 24px; font-size: 1rem;" onclick="gradeAll()">Submit &amp; Check All 40 Questions</button>
+      <button class="btn btn-secondary" onclick="revealAllAnswers()">Reveal Answer Key</button>
+      <button class="btn btn-danger" onclick="resetAll()">Reset All</button>
+    </div>
+
+    <!-- SUMMARY CARD -->
+    <div class="summary-card" id="summaryCard">
+      <div class="summary-header">
+        <div>
+          <h3 style="margin:0 0 4px;">Final Review Results</h3>
+          <p id="summaryMessage" style="margin:0; color: var(--text-muted);"></p>
+        </div>
+        <div class="summary-total" id="summaryTotal">0 / 40</div>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-tile">
+          <div class="summary-tile-label">Section 1: Multiple Choice</div>
+          <div class="summary-tile-val" id="sumSec1">0 / 12</div>
+        </div>
+        <div class="summary-tile">
+          <div class="summary-tile-label">Section 2: Correct / Incorrect</div>
+          <div class="summary-tile-val" id="sumSec2">0 / 10</div>
+        </div>
+        <div class="summary-tile">
+          <div class="summary-tile-label">Section 3: News Story Cloze</div>
+          <div class="summary-tile-val" id="sumSec3">0 / 8</div>
+        </div>
+        <div class="summary-tile">
+          <div class="summary-tile-label">Section 4: Key Word Trans.</div>
+          <div class="summary-tile-val" id="sumSec4">0 / 10</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* ================= DATA ================= */
+    const sec1Data = [
+      {
+        id: 1,
+        prompt: "After trekking through the snowstorm for six hours without a break, the rescue team were ______ exhausted.",
+        options: ["very", "utterly", "slightly", "bitterly"],
+        answer: 1,
+        explanation: "<strong>B) utterly</strong> — <em>Exhausted</em> is an extreme non-gradable adjective; <em>very</em>, <em>slightly</em>, and <em>bitterly</em> require gradable adjectives."
+      },
+      {
+        id: 2,
+        prompt: "Despite the marketing team's hype, the final product turned out to be ______ identical to last year's model.",
+        options: ["very", "deeply", "virtually", "fairly"],
+        answer: 2,
+        explanation: "<strong>C) virtually</strong> — <em>Identical</em> is an absolute non-gradable adjective; <em>virtually</em> (= almost completely) modifies non-gradable adjectives."
+      },
+      {
+        id: 3,
+        prompt: "The board's decision to reject the merger was ______; not a single member voted in favor.",
+        options: ["very unanimous", "slightly unanimous", "completely unanimous", "more unanimous"],
+        answer: 2,
+        explanation: "<strong>C) completely unanimous</strong> — <em>Unanimous</em> is absolute/non-gradable and pairs with <em>completely</em>, not degree adverbs or comparatives."
+      },
+      {
+        id: 4,
+        prompt: "Although the prototype looks promising, scaling it up for mass production within three months is ______ impossible.",
+        options: ["extremely", "highly", "fairly", "practically"],
+        answer: 3,
+        explanation: "<strong>D) practically</strong> — <em>Impossible</em> is non-gradable; <em>extremely</em>, <em>highly</em>, and <em>fairly</em> collocate with gradable adjectives like <em>unlikely</em>."
+      },
+      {
+        id: 5,
+        prompt: "Residents in the northern district were ______ disappointed when the city council cancelled the new tram line.",
+        options: ["bitterly", "utterly", "totally", "virtually"],
+        answer: 0,
+        explanation: "<strong>A) bitterly</strong> — <em>Bitterly disappointed</em> is a standard gradable collocation; <em>utterly/totally/virtually</em> require non-gradable <em>devastated</em>."
+      },
+      {
+        id: 6,
+        prompt: "This manuscript is ______—it is the only surviving copy written in the author's own hand.",
+        options: ["very unique", "extremely unique", "truly unique", "more unique"],
+        answer: 2,
+        explanation: "<strong>C) truly unique</strong> — <em>Unique</em> ('one of a kind') is non-gradable in standard usage and rejects <em>very</em>, <em>extremely</em>, and <em>more</em>."
+      },
+      {
+        id: 7,
+        prompt: "When the professor said our deadline extension request was \"quite impossible,\" she meant it was ______ impossible to approve.",
+        options: ["fairly", "completely", "slightly", "moderately"],
+        answer: 1,
+        explanation: "<strong>B) completely</strong> — Before a non-gradable adjective like <em>impossible</em>, <em>quite</em> means <em>completely / 100%</em>."
+      },
+      {
+        id: 8,
+        prompt: "Forensic art experts confirmed that the canvas was ______; no restoration work had ever been carried out on it.",
+        options: ["very original", "completely original", "slightly original", "more original"],
+        answer: 1,
+        explanation: "<strong>B) completely original</strong> — When <em>original</em> means 'authentic / in its first untouched state', it is non-gradable."
+      },
+      {
+        id: 9,
+        prompt: "The mountain pass becomes ______ dangerous in late November due to sudden blizzards.",
+        options: ["absolutely", "completely", "totally", "extremely"],
+        answer: 3,
+        explanation: "<strong>D) extremely</strong> — <em>Dangerous</em> is gradable; <em>absolutely/completely/totally</em> require non-gradable adjectives like <em>lethal</em> or <em>impassable</em>."
+      },
+      {
+        id: 10,
+        prompt: "By the time the ferry finally docked, the passengers were ______ starving.",
+        options: ["really", "very", "deeply", "bitterly"],
+        answer: 0,
+        explanation: "<strong>A) really</strong> — <em>Really</em> collocates naturally with both gradable and non-gradable adjectives like <em>starving</em>; <em>very/deeply/bitterly</em> do not."
+      },
+      {
+        id: 11,
+        prompt: "Economists agree it is ______ unlikely that interest rates will drop before the end of the fiscal year.",
+        options: ["utterly", "highly", "completely", "absolutely"],
+        answer: 1,
+        explanation: "<strong>B) highly</strong> — <em>Highly unlikely</em> is a fixed B2 collocation with a gradable adjective."
+      },
+      {
+        id: 12,
+        prompt: "The abandoned warehouse was ______ empty except for a few broken crates stacked in the corner.",
+        options: ["very", "slightly", "nearly", "fairly"],
+        answer: 2,
+        explanation: "<strong>C) nearly</strong> — <em>Empty</em> is absolute/non-gradable and takes limit adverbs like <em>nearly/almost/completely</em>, not <em>very/slightly/fairly</em>."
+      }
+    ];
+
+    const sec2Data = [
+      {
+        id: 13,
+        html: "The documentary about deep-sea exploration was <strong>absolutely fascinating</strong>, especially the footage of hydrothermal vents.",
+        isCorrect: true,
+        sampleCorrection: "",
+        explanation: "<strong>Correct</strong> — <em>Fascinating</em> is an extreme/non-gradable adjective and pairs naturally with <em>absolutely</em>."
+      },
+      {
+        id: 14,
+        html: "Having worked a double shift in the emergency room, Dr. Patel looked <strong>very exhausted</strong> when she got home.",
+        isCorrect: false,
+        sampleCorrection: "completely / utterly / really exhausted (or very tired)",
+        explanation: "<strong>Incorrect</strong> — <em>Exhausted</em> is an extreme adjective and does not take <em>very</em>. Use <em>completely / utterly / really exhausted</em> (or <em>very tired</em>)."
+      },
+      {
+        id: 15,
+        html: "Your analysis of the Q3 sales figures is <strong>quite right</strong>—we completely overlooked the seasonal dip.",
+        isCorrect: true,
+        sampleCorrection: "",
+        explanation: "<strong>Correct</strong> — <em>Right</em> is non-gradable, and <em>quite right</em> means 'completely right'."
+      },
+      {
+        id: 16,
+        html: "Among all the proposals submitted to the committee, Elena's strategy was by far the <strong>most unique</strong>.",
+        isCorrect: false,
+        sampleCorrection: "most original / most innovative / truly unique",
+        explanation: "<strong>Incorrect</strong> — <em>Unique</em> is absolute/non-gradable and does not form superlatives in standard usage. Use <em>most original</em> or <em>truly unique</em>."
+      },
+      {
+        id: 17,
+        html: "Temperatures in the highlands dropped to minus twenty, so the hikers were <strong>bitterly cold</strong> all night.",
+        isCorrect: true,
+        sampleCorrection: "",
+        explanation: "<strong>Correct</strong> — <em>Cold</em> is gradable and collocates strongly with <em>bitterly</em>."
+      },
+      {
+        id: 18,
+        html: "Once the battery reaches zero percent, the device is <strong>slightly dead</strong> and needs ten minutes on the charger before rebooting.",
+        isCorrect: false,
+        sampleCorrection: "completely / totally / utterly dead",
+        explanation: "<strong>Incorrect</strong> — <em>Dead</em> is an absolute/non-gradable adjective and cannot be modified by <em>slightly</em>. Use <em>completely / totally dead</em>."
+      },
+      {
+        id: 19,
+        html: "Local residents were <strong>deeply shocked</strong> to hear that the historic theater had been destroyed in an overnight fire.",
+        isCorrect: true,
+        sampleCorrection: "",
+        explanation: "<strong>Correct</strong> — <em>Deeply shocked</em> is a standard collocation."
+      },
+      {
+        id: 20,
+        html: "Without protective shielding, stepping onto the reactor floor would be <strong>very fatal</strong>.",
+        isCorrect: false,
+        sampleCorrection: "inevitably / certainly / immediately fatal (or very dangerous)",
+        explanation: "<strong>Incorrect</strong> — <em>Fatal</em> is an absolute/non-gradable adjective and cannot take <em>very</em>. Use <em>inevitably / immediately fatal</em> or <em>very dangerous</em>."
+      },
+      {
+        id: 21,
+        html: "That's a <strong>very original</strong> approach to urban gardening—I've never seen vertical hydroponics mounted on bus shelters before.",
+        isCorrect: true,
+        sampleCorrection: "",
+        explanation: "<strong>Correct</strong> — When <em>original</em> means 'creative/novel', it is gradable and pairs well with <em>very</em>."
+      },
+      {
+        id: 22,
+        html: "The assembly instructions in the manual were <strong>extremely impossible</strong> to follow without a diagram.",
+        isCorrect: false,
+        sampleCorrection: "virtually / practically / completely impossible",
+        explanation: "<strong>Incorrect</strong> — <em>Impossible</em> is non-gradable and rejects <em>extremely</em>. Use <em>virtually / practically / completely impossible</em>."
+      }
+    ];
+
+    const wordBankWords = [
+      "angry", "cold", "crowded", "devastated", "difficult",
+      "freezing", "furious", "identical", "important", "impossible",
+      "packed", "upset", "vital"
+    ];
+
+    const sec3Answers = {
+      23: {
+        answer: "freezing",
+        explanation: "<strong>(23) freezing</strong> — <em>Utterly</em> requires a non-gradable extreme adjective, ruling out gradable <em>cold</em>."
+      },
+      24: {
+        answer: "packed",
+        explanation: "<strong>(24) packed</strong> — <em>Completely</em> requires a non-gradable adjective, ruling out gradable <em>crowded</em>."
+      },
+      25: {
+        answer: "impossible",
+        explanation: "<strong>(25) impossible</strong> — <em>Virtually</em> modifies non-gradable adjectives, ruling out gradable <em>difficult</em>."
+      },
+      26: {
+        answer: "angry",
+        explanation: "<strong>(26) angry</strong> — <em>Increasingly</em> expresses rising degree, requiring gradable <em>angry</em> rather than non-gradable <em>furious</em>."
+      },
+      27: {
+        answer: "upset",
+        explanation: "<strong>(27) upset</strong> — <em>Deeply</em> collocates with gradable emotional states like <em>upset</em>, not non-gradable <em>devastated</em>."
+      },
+      28: {
+        answer: "difficult",
+        explanation: "<strong>(28) difficult</strong> — <em>Extremely</em> requires a gradable adjective, ruling out non-gradable <em>impossible</em>."
+      },
+      29: {
+        answer: "vital",
+        explanation: "<strong>(29) vital</strong> — <em>Absolutely</em> requires a non-gradable adjective, ruling out gradable <em>important</em>."
+      },
+      30: {
+        answer: "identical",
+        explanation: "<strong>(30) identical</strong> — <em>Practically</em> pairs with non-gradable <em>identical</em> (followed by <em>to</em>)."
+      }
+    };
+
+    const sec4Data = [
+      {
+        id: 31,
+        orig: "The kitchen was very dirty after the party, so it took hours to clean.",
+        keyword: "ABSOLUTELY",
+        prefix: "The kitchen",
+        suffix: "after the party, so it took hours to clean.",
+        accepted: ["was absolutely filthy"],
+        model: "was absolutely filthy",
+        explanation: "<em>Very dirty</em> (gradable) transforms to <em>absolutely filthy</em> (non-gradable extreme adjective)."
+      },
+      {
+        id: 32,
+        orig: "Nobody had ever seen a sculpture quite like Maya's before.",
+        keyword: "TRULY",
+        prefix: "Maya's sculpture",
+        suffix: "; nobody had ever seen anything like it.",
+        accepted: ["was truly unique"],
+        model: "was truly unique",
+        explanation: "<em>Unique</em> is non-gradable and collocates naturally with <em>truly</em>."
+      },
+      {
+        id: 33,
+        orig: "It was very cold in the auditorium because the heating had broken down.",
+        keyword: "BITTERLY",
+        prefix: "The auditorium",
+        suffix: "because the heating had broken down.",
+        accepted: ["was bitterly cold"],
+        model: "was bitterly cold",
+        explanation: "<em>Bitterly cold</em> is the standard high-level collocation for <em>very cold</em>."
+      },
+      {
+        id: 34,
+        orig: "The two witness statements were almost the same in every detail.",
+        keyword: "VIRTUALLY",
+        prefix: "The two witness statements",
+        suffix: "in every detail.",
+        accepted: ["were virtually identical"],
+        model: "were virtually identical",
+        explanation: "<em>Almost the same</em> transforms to <em>virtually identical</em> (limit adverb + absolute adjective)."
+      },
+      {
+        id: 35,
+        orig: "Jack was very angry when he discovered that his flight had been overbooked.",
+        keyword: "UTTERLY",
+        prefix: "Jack",
+        suffix: "when he discovered that his flight had been overbooked.",
+        accepted: ["was utterly furious"],
+        model: "was utterly furious",
+        explanation: "<em>Very angry</em> (gradable) transforms to <em>utterly furious</em> (extreme adjective)."
+      },
+      {
+        id: 36,
+        orig: "It is very unlikely that the tunnel will reopen before next spring.",
+        keyword: "HIGHLY",
+        prefix: "Reopening the tunnel before next spring",
+        suffix: ".",
+        accepted: ["is highly unlikely"],
+        model: "is highly unlikely",
+        explanation: "<em>Very unlikely</em> becomes the fixed B2 collocation <em>highly unlikely</em>."
+      },
+      {
+        id: 37,
+        orig: "We were very hungry by the time our delayed flight finally landed.",
+        keyword: "COMPLETELY",
+        prefix: "We",
+        suffix: "by the time our delayed flight finally landed.",
+        accepted: ["were completely starving"],
+        model: "were completely starving",
+        explanation: "<em>Very hungry</em> (gradable) becomes <em>completely starving</em> (extreme adjective)."
+      },
+      {
+        id: 38,
+        orig: "Reaching the summit without supplemental oxygen is almost impossible for amateur climbers.",
+        keyword: "PRACTICALLY",
+        prefix: "Reaching the summit without supplemental oxygen",
+        suffix: "for amateur climbers.",
+        accepted: ["is practically impossible"],
+        model: "is practically impossible",
+        explanation: "<em>Almost impossible</em> transforms to <em>practically impossible</em>."
+      },
+      {
+        id: 39,
+        orig: "The audience found the comedian's routine very funny from start to finish.",
+        keyword: "SIMPLY",
+        prefix: "The comedian's routine",
+        suffix: "from start to finish.",
+        accepted: ["was simply hilarious"],
+        model: "was simply hilarious",
+        explanation: "<em>Very funny</em> (gradable) becomes <em>simply hilarious</em> (extreme adjective)."
+      },
+      {
+        id: 40,
+        orig: "Parents were very concerned when the school announced plans to cut music classes.",
+        keyword: "DEEPLY",
+        prefix: "Parents",
+        suffix: "when the school announced plans to cut music classes.",
+        accepted: ["were deeply concerned"],
+        model: "were deeply concerned",
+        explanation: "<em>Deeply concerned</em> is the natural collocation replacing <em>very concerned</em>."
+      }
+    ];
+
+    /* ================= STATE ================= */
+    const state = {
+      sec1: {}, // id -> optionIndex
+      sec2: {}, // id -> { choice: 'C'|'I', correction: '' }
+      sec3: {}, // gapId -> word
+      sec4: {}, // id -> text
+      selectedWord: null,
+      scores: { 1: null, 2: null, 3: null, 4: null }
+    };
+
+    const letters = ["A", "B", "C", "D"];
+
+    /* ================= RENDERING ================= */
+    function renderSec1() {
+      const container = document.getElementById("sec1Container");
+      container.innerHTML = sec1Data.map(q => `
+        <div class="q-item" id="qcard-${q.id}">
+          <div class="q-prompt"><span class="q-num">${q.id}.</span> ${q.prompt}</div>
+          <div class="mcq-grid">
+            ${q.options.map((opt, idx) => `
+              <button type="button" class="mcq-opt" data-q="${q.id}" data-idx="${idx}" onclick="selectMcq(${q.id}, ${idx})">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="fb-${q.id}"></div>
+        </div>
+      `).join("");
+    }
+
+    function renderSec2() {
+      const container = document.getElementById("sec2Container");
+      container.innerHTML = sec2Data.map(q => `
+        <div class="q-item" id="qcard-${q.id}">
+          <div class="q-prompt"><span class="q-num">${q.id}.</span> ${q.html}</div>
+          <div class="ci-controls">
+            <button type="button" class="ci-btn" id="ci-c-${q.id}" onclick="selectCI(${q.id}, 'C')">Correct (C)</button>
+            <button type="button" class="ci-btn" id="ci-i-${q.id}" onclick="selectCI(${q.id}, 'I')">Incorrect (I)</button>
+            <div class="ci-correction-wrap" id="ci-wrap-${q.id}">
+              <label for="ci-input-${q.id}">Corrected phrase (optional):</label>
+              <input type="text" class="text-input" id="ci-input-${q.id}" placeholder="e.g., completely exhausted" oninput="updateCICorrection(${q.id}, this.value)" />
+            </div>
+          </div>
+          <div class="feedback-box" id="fb-${q.id}"></div>
+        </div>
+      `).join("");
+    }
+
+    function renderWordBank() {
+      const bank = document.getElementById("wordBank");
+      const usedWords = new Set(Object.values(state.sec3));
+      bank.innerHTML = wordBankWords.map(w => {
+        const isUsed = usedWords.has(w);
+        const isSelected = state.selectedWord === w;
+        return `
+          <div class="word-chip ${isUsed ? 'used' : ''} ${isSelected ? 'selected-chip' : ''}"
+               draggable="${!isUsed}"
+               data-word="${w}"
+               onclick="toggleSelectWord('${w}')">
+            ${w}
+          </div>
+        `;
+      }).join("");
+
+      bank.querySelectorAll(".word-chip").forEach(chip => {
+        chip.addEventListener("dragstart", e => {
+          const word = chip.dataset.word;
+          e.dataTransfer.setData("text/plain", word);
+          state.selectedWord = word;
+        });
+      });
+    }
+
+    function setupClozeGaps() {
+      document.querySelectorAll(".drop-gap").forEach(gap => {
+        const gapId = Number(gap.dataset.gap);
+
+        gap.addEventListener("dragover", e => {
+          e.preventDefault();
+          gap.classList.add("drag-over");
+        });
+
+        gap.addEventListener("dragleave", () => {
+          gap.classList.remove("drag-over");
+        });
+
+        gap.addEventListener("drop", e => {
+          e.preventDefault();
+          gap.classList.remove("drag-over");
+          const word = e.dataTransfer.getData("text/plain");
+          if (word && wordBankWords.includes(word)) {
+            placeWordInGap(gapId, word);
+          }
+        });
+
+        gap.addEventListener("click", () => {
+          if (state.selectedWord) {
+            placeWordInGap(gapId, state.selectedWord);
+          } else if (state.sec3[gapId]) {
+            delete state.sec3[gapId];
+            refreshClozeUI();
+            updateProgress();
+          }
+        });
+      });
+    }
+
+    function renderSec4() {
+      const container = document.getElementById("sec4Container");
+      container.innerHTML = sec4Data.map(q => `
+        <div class="q-item" id="qcard-${q.id}">
+          <div class="q-prompt"><span class="q-num">${q.id}.</span> ${q.orig}</div>
+          <div><span class="kwt-keyword">${q.keyword}</span></div>
+          <div class="kwt-target">
+            <span>${q.prefix}</span>
+            <input type="text" class="kwt-input" id="kwt-input-${q.id}" placeholder="2–5 words" oninput="updateKwt(${q.id}, this.value)" />
+            <span>${q.suffix}</span>
+            <span class="word-counter" id="wc-${q.id}">0 words</span>
+          </div>
+          <div class="feedback-box" id="fb-${q.id}"></div>
+        </div>
+      `).join("");
+    }
+
+    /* ================= INTERACTIONS ================= */
+    function selectMcq(qId, idx) {
+      state.sec1[qId] = idx;
+      const card = document.getElementById(`qcard-${qId}`);
+      card.classList.remove("is-correct", "is-incorrect");
+      card.querySelectorAll(".mcq-opt").forEach((btn, i) => {
+        btn.classList.remove("selected", "correct-opt", "wrong-opt");
+        if (i === idx) btn.classList.add("selected");
+      });
+      document.getElementById(`fb-${qId}`).classList.remove("visible");
+      updateProgress();
+    }
+
+    function selectCI(qId, choice) {
+      if (!state.sec2[qId]) state.sec2[qId] = { choice: null, correction: "" };
+      state.sec2[qId].choice = choice;
+
+      const btnC = document.getElementById(`ci-c-${qId}`);
+      const btnI = document.getElementById(`ci-i-${qId}`);
+      const wrap = document.getElementById(`ci-wrap-${qId}`);
+      const card = document.getElementById(`qcard-${qId}`);
+
+      card.classList.remove("is-correct", "is-incorrect");
+      document.getElementById(`fb-${qId}`).classList.remove("visible");
+
+      btnC.classList.toggle("active-c", choice === "C");
+      btnI.classList.toggle("active-i", choice === "I");
+      wrap.classList.toggle("visible", choice === "I");
+
+      updateProgress();
+    }
+
+    function updateCICorrection(qId, val) {
+      if (!state.sec2[qId]) state.sec2[qId] = { choice: "I", correction: "" };
+      state.sec2[qId].correction = val;
+    }
+
+    function toggleSelectWord(word) {
+      state.selectedWord = (state.selectedWord === word) ? null : word;
+      renderWordBank();
+    }
+
+    function placeWordInGap(gapId, word) {
+      // Remove word from any previous gap if somehow duplicated
+      for (const [g, w] of Object.entries(state.sec3)) {
+        if (w === word) delete state.sec3[g];
+      }
+      state.sec3[gapId] = word;
+      state.selectedWord = null;
+      refreshClozeUI();
+      updateProgress();
+    }
+
+    function refreshClozeUI() {
+      document.querySelectorAll(".drop-gap").forEach(gap => {
+        const gapId = Number(gap.dataset.gap);
+        const val = state.sec3[gapId];
+        gap.classList.remove("filled", "gap-correct", "gap-incorrect");
+        if (val) {
+          gap.textContent = val;
+          gap.classList.add("filled");
+          gap.title = "Click to remove";
+        } else {
+          gap.textContent = `(${gapId})`;
+          gap.title = "Drop word here or click after selecting a word";
+        }
+      });
+      document.getElementById("clozeFeedbackList").classList.remove("visible");
+      renderWordBank();
+    }
+
+    function clearCloze() {
+      state.sec3 = {};
+      state.selectedWord = null;
+      state.scores[3] = null;
+      document.getElementById("sec3Score").textContent = "0 / 8";
+      refreshClozeUI();
+      updateProgress();
+    }
+
+    function updateKwt(qId, val) {
+      state.sec4[qId] = val;
+      const words = val.trim() ? val.trim().split(/\s+/) : [];
+      const wc = document.getElementById(`wc-${qId}`);
+      wc.textContent = `${words.length} ${words.length === 1 ? 'word' : 'words'}`;
+      wc.classList.remove("valid-count", "invalid-count");
+      if (words.length >= 2 && words.length <= 5) {
+        wc.classList.add("valid-count");
+      } else if (words.length > 0) {
+        wc.classList.add("invalid-count");
+      }
+
+      const card = document.getElementById(`qcard-${qId}`);
+      card.classList.remove("is-correct", "is-incorrect");
+      document.getElementById(`fb-${qId}`).classList.remove("visible");
+      updateProgress();
+    }
+
+    /* ================= PROGRESS & GRADING ================= */
+    function updateProgress() {
+      const c1 = Object.keys(state.sec1).length;
+      const c2 = Object.values(state.sec2).filter(v => v && v.choice).length;
+      const c3 = Object.keys(state.sec3).length;
+      const c4 = Object.values(state.sec4).filter(v => v && v.trim().length > 0).length;
+      const total = c1 + c2 + c3 + c4;
+
+      document.getElementById("answeredStat").textContent = `Answered: ${total} / 40`;
+      document.getElementById("progressFill").style.width = `${(total / 40) * 100}%`;
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[.,!?;:"'’()-]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function gradeSection(secNum) {
+      if (secNum === 1) {
+        let score = 0;
+        sec1Data.forEach(q => {
+          const userAns = state.sec1[q.id];
+          const isRight = userAns === q.answer;
+          if (isRight) score++;
+
+          const card = document.getElementById(`qcard-${q.id}`);
+          card.classList.remove("is-correct", "is-incorrect");
+          card.classList.add(isRight ? "is-correct" : "is-incorrect");
+
+          card.querySelectorAll(".mcq-opt").forEach((btn, i) => {
+            btn.classList.remove("correct-opt", "wrong-opt");
+            if (i === q.answer) btn.classList.add("correct-opt");
+            else if (i === userAns && !isRight) btn.classList.add("wrong-opt");
+          });
+
+          const fb = document.getElementById(`fb-${q.id}`);
+          fb.className = `feedback-box visible ${isRight ? 'fb-correct' : 'fb-incorrect'}`;
+          fb.innerHTML = `${isRight ? '✓ ' : '✗ '}${q.explanation}`;
+        });
+        state.scores[1] = score;
+        document.getElementById("sec1Score").textContent = `${score} / 12`;
+      }
+
+      if (secNum === 2) {
+        let score = 0;
+        sec2Data.forEach(q => {
+          const entry = state.sec2[q.id] || {};
+          const expected = q.isCorrect ? "C" : "I";
+          const isRight = entry.choice === expected;
+          if (isRight) score++;
+
+          const card = document.getElementById(`qcard-${q.id}`);
+          card.classList.remove("is-correct", "is-incorrect");
+          card.classList.add(isRight ? "is-correct" : "is-incorrect");
+
+          const fb = document.getElementById(`fb-${q.id}`);
+          fb.className = `feedback-box visible ${isRight ? 'fb-correct' : 'fb-incorrect'}`;
+          let extra = "";
+          if (!q.isCorrect && entry.correction && entry.correction.trim()) {
+            extra = `<br><em>Your correction:</em> "${entry.correction.trim()}" — <em>Model options:</em> ${q.sampleCorrection}`;
+          } else if (!q.isCorrect) {
+            extra = `<br><em>Model corrections:</em> ${q.sampleCorrection}`;
+          }
+          fb.innerHTML = `${isRight ? '✓ ' : '✗ '}${q.explanation}${extra}`;
+        });
+        state.scores[2] = score;
+        document.getElementById("sec2Score").textContent = `${score} / 10`;
+      }
+
+      if (secNum === 3) {
+        let score = 0;
+        const fbList = document.getElementById("clozeFeedbackList");
+        fbList.innerHTML = "";
+        Object.entries(sec3Answers).forEach(([gapIdStr, info]) => {
+          const gapId = Number(gapIdStr);
+          const userWord = state.sec3[gapId];
+          const isRight = userWord === info.answer;
+          if (isRight) score++;
+
+          const gapEl = document.querySelector(`.drop-gap[data-gap="${gapId}"]`);
+          gapEl.classList.remove("gap-correct", "gap-incorrect");
+          gapEl.classList.add(isRight ? "gap-correct" : "gap-incorrect");
+
+          const item = document.createElement("div");
+          item.className = `feedback-box visible ${isRight ? 'fb-correct' : 'fb-incorrect'}`;
+          const userNote = userWord ? `Your answer: <strong>${userWord}</strong>. ` : `Unanswered. `;
+          item.innerHTML = `${isRight ? '✓ ' : '✗ '}${isRight ? '' : userNote}${info.explanation}`;
+          fbList.appendChild(item);
+        });
+        fbList.classList.add("visible");
+        state.scores[3] = score;
+        document.getElementById("sec3Score").textContent = `${score} / 8`;
+      }
+
+      if (secNum === 4) {
+        let score = 0;
+        sec4Data.forEach(q => {
+          const raw = state.sec4[q.id] || "";
+          const norm = normalizeText(raw);
+          const words = raw.trim() ? raw.trim().split(/\s+/) : [];
+          const validLen = words.length >= 2 && words.length <= 5;
+          const isRight = validLen && q.accepted.some(a => normalizeText(a) === norm);
+          if (isRight) score++;
+
+          const card = document.getElementById(`qcard-${q.id}`);
+          card.classList.remove("is-correct", "is-incorrect");
+          card.classList.add(isRight ? "is-correct" : "is-incorrect");
+
+          const fb = document.getElementById(`fb-${q.id}`);
+          fb.className = `feedback-box visible ${isRight ? 'fb-correct' : 'fb-incorrect'}`;
+          fb.innerHTML = `${isRight ? '✓ ' : '✗ '}<strong>Answer:</strong> ${q.model} — ${q.explanation}`;
+        });
+        state.scores[4] = score;
+        document.getElementById("sec4Score").textContent = `${score} / 10`;
+      }
+
+      updateTotalScoreDisplay();
+    }
+
+    function updateTotalScoreDisplay() {
+      const vals = Object.values(state.scores);
+      if (vals.some(v => v !== null)) {
+        const sum = vals.reduce((acc, v) => acc + (v || 0), 0);
+        document.getElementById("scoreStat").textContent = `Score: ${sum} / 40`;
+      }
+    }
+
+    function gradeAll() {
+      [1, 2, 3, 4].forEach(gradeSection);
+      const total = (state.scores[1] || 0) + (state.scores[2] || 0) + (state.scores[3] || 0) + (state.scores[4] || 0);
+      const pct = Math.round((total / 40) * 100);
+
+      document.getElementById("summaryTotal").textContent = `${total} / 40 (${pct}%)`;
+      document.getElementById("sumSec1").textContent = `${state.scores[1]} / 12`;
+      document.getElementById("sumSec2").textContent = `${state.scores[2]} / 10`;
+      document.getElementById("sumSec3").textContent = `${state.scores[3]} / 8`;
+      document.getElementById("sumSec4").textContent = `${state.scores[4]} / 10`;
+
+      let msg = "";
+      if (pct >= 90) msg = "Outstanding C1-ready control of gradable and non-gradable collocations!";
+      else if (pct >= 75) msg = "Solid B2 mastery! Review any missed extreme or absolute modifiers below.";
+      else if (pct >= 55) msg = "Good progress. Focus on distinguishing gradable adverbs (very, extremely, deeply) from limit adverbs (utterly, virtually, completely).";
+      else msg = "Keep practicing! Read through the explanations for each item to lock in the collocation patterns.";
+
+      document.getElementById("summaryMessage").textContent = msg;
+      const summary = document.getElementById("summaryCard");
+      summary.classList.add("visible");
+      summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function revealAllAnswers() {
+      sec1Data.forEach(q => { state.sec1[q.id] = q.answer; });
+      sec2Data.forEach(q => {
+        state.sec2[q.id] = { choice: q.isCorrect ? "C" : "I", correction: q.sampleCorrection };
+        const btnC = document.getElementById(`ci-c-${q.id}`);
+        const btnI = document.getElementById(`ci-i-${q.id}`);
+        const wrap = document.getElementById(`ci-wrap-${q.id}`);
+        const inp = document.getElementById(`ci-input-${q.id}`);
+        btnC.classList.toggle("active-c", q.isCorrect);
+        btnI.classList.toggle("active-i", !q.isCorrect);
+        wrap.classList.toggle("visible", !q.isCorrect);
+        if (!q.isCorrect) inp.value = q.sampleCorrection;
+      });
+      Object.entries(sec3Answers).forEach(([gapId, info]) => {
+        state.sec3[Number(gapId)] = info.answer;
+      });
+      refreshClozeUI();
+      sec4Data.forEach(q => {
+        state.sec4[q.id] = q.model;
+        const inp = document.getElementById(`kwt-input-${q.id}`);
+        inp.value = q.model;
+        updateKwt(q.id, q.model);
+      });
+      updateProgress();
+      gradeAll();
+    }
+
+    function resetAll() {
+      state.sec1 = {};
+      state.sec2 = {};
+      state.sec3 = {};
+      state.sec4 = {};
+      state.selectedWord = null;
+      state.scores = { 1: null, 2: null, 3: null, 4: null };
+
+      renderSec1();
+      renderSec2();
+      refreshClozeUI();
+      renderSec4();
+
+      document.getElementById("sec1Score").textContent = "0 / 12";
+      document.getElementById("sec2Score").textContent = "0 / 10";
+      document.getElementById("sec3Score").textContent = "0 / 8";
+      document.getElementById("sec4Score").textContent = "0 / 10";
+      document.getElementById("scoreStat").textContent = "Score: — / 40";
+      document.getElementById("summaryCard").classList.remove("visible");
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ================= TABS ================= */
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const filter = tab.dataset.filter;
+        ["sec1", "sec2", "sec3", "sec4"].forEach(id => {
+          const el = document.getElementById(id);
+          el.classList.toggle("hidden", filter !== "all" && filter !== id);
+        });
+      });
+    });
+
+    /* ================= INIT ================= */
+    renderSec1();
+    renderSec2();
+    renderWordBank();
+    setupClozeGaps();
+    renderSec4();
+    updateProgress();
+  </script>
+</body>
+</html>
