@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Present Continuous in the Pharmaceutical Industry (Low B1) — Interactive Practice</title>
+<style>
+  :root {
+    --primary: #0f5c6e;
+    --primary-dark: #0a4250;
+    --primary-light: #e6f4f6;
+    --primary-mid: #1a7d93;
+    --accent: #0d9488;
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --text: #1e293b;
+    --text-muted: #526275;
+    --border: #d7e1e8;
+    --ok: #15803d;
+    --ok-bg: #ecfdf3;
+    --ok-border: #86efac;
+    --err: #b91c1c;
+    --err-bg: #fef2f2;
+    --err-border: #fca5a5;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fcd34d;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 6px 20px rgba(15, 42, 58, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* Header */
+  .site-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, var(--primary-mid) 100%);
+    color: #ffffff;
+    padding: 20px 20px 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    color: #d6eef2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill-header {
+    background: rgba(255,255,255,0.18);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .header-student {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 200px;
+  }
+  .header-student label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #cbe7ec;
+    font-weight: 600;
+  }
+  .header-student input {
+    background: rgba(255,255,255,0.95);
+    border: none;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 0.9rem;
+    color: var(--text);
+    outline: none;
+  }
+  .header-student input:focus {
+    box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.55);
+  }
+
+  /* Navigation Tabs */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+  .nav-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 13px 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.16s ease;
+  }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  .live-stats {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.85rem;
+    padding: 6px 0;
+  }
+  .stat-chip {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .stat-chip.good {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1060px;
+    margin: 22px auto 48px;
+    padding: 0 16px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Card Base */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+  }
+  .card h3 {
+    margin: 14px 0 8px;
+    font-size: 1.02rem;
+    color: var(--primary);
+  }
+  .muted { color: var(--text-muted); font-size: 0.92rem; }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.14s ease;
+    font-family: inherit;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #fff;
+  }
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #fff;
+  }
+  .btn-sm { padding: 5px 10px; font-size: 0.81rem; }
+
+  /* Presentation / Guide Styles */
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+  .guide-table th, .guide-table td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .guide-table th {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .hl {
+    color: var(--primary-dark);
+    font-weight: 700;
+    background: var(--primary-light);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .watchout-box {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-left: 4px solid var(--warn);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-top: 10px;
+    font-size: 0.92rem;
+  }
+  .example-row {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 0.91rem;
+  }
+  .example-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .glossary-search {
+    width: 100%;
+    max-width: 340px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+  }
+  .glossary-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    background: var(--surface-alt);
+    font-size: 0.87rem;
+  }
+  .glossary-item strong { color: var(--primary-dark); display: block; margin-bottom: 2px; }
+
+  /* Controls Bar (Quiz Tab) */
+  .controls-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  select.control-select {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .pill-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .mix-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .mix-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    background: #e2e8f0;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Jump Grid */
+  .jump-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 16px;
+  }
+  .jump-dot {
+    width: 30px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .jump-dot.current { outline: 2px solid var(--primary); color: var(--primary); }
+  .jump-dot.answered { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+  .jump-dot.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+  .jump-dot.incorrect { background: var(--err-bg); border-color: var(--err-border); color: var(--err); }
+
+  /* Question Card */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease;
+  }
+  .q-card.state-correct { border-color: var(--ok-border); border-left: 5px solid var(--ok); }
+  .q-card.state-incorrect { border-color: var(--err-border); border-left: 5px solid var(--err); }
+
+  .q-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .q-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .q-num {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .type-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .type-mcq { background: #e0e7ff; color: #3730a3; }
+  .type-gap { background: #fce7f3; color: #9d174d; }
+  .type-dnd { background: #fef3c7; color: #92400e; }
+  .type-tf  { background: #dcfce7; color: #166534; }
+  .focus-tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .ref-tag {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .q-instruction {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 0 0 8px;
+  }
+  .q-prompt {
+    font-size: 1.07rem;
+    font-weight: 500;
+    color: var(--text);
+    margin: 0 0 14px;
+    line-height: 1.65;
+  }
+  .tf-statement {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 15px;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0 0 10px;
+  }
+
+  /* MCQ Options */
+  .mcq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .mcq-opt {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.14s ease;
+    font-family: inherit;
+  }
+  .mcq-opt:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .mcq-opt.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .mcq-opt.correct-choice {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-weight: 700;
+  }
+  .mcq-opt.wrong-choice {
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: var(--err);
+    font-weight: 700;
+  }
+  .opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Gap Fill */
+  .gap-input {
+    display: inline-block;
+    border: 2px solid var(--primary-mid);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    background: #fff;
+    min-width: 145px;
+    max-width: 220px;
+    margin: 0 3px;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .gap-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 92, 110, 0.18);
+  }
+  .gap-input.is-correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .gap-input.is-incorrect {
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: var(--err);
+  }
+  .gap-input-sm { min-width: 95px; max-width: 135px; }
+
+  /* Drag and Drop */
+  .dnd-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 112px;
+    min-height: 36px;
+    padding: 3px 12px;
+    margin: 0 4px;
+    border: 2px dashed var(--primary-mid);
+    border-radius: 8px;
+    background: #f0f9ff;
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.95rem;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .dnd-slot.drag-over {
+    background: #ccfbf1;
+    border-color: var(--accent);
+    transform: scale(1.03);
+  }
+  .dnd-slot.filled {
+    border-style: solid;
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .dnd-slot.is-correct {
+    border-style: solid;
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .dnd-slot.is-incorrect {
+    border-style: solid;
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: var(--err);
+  }
+  .dnd-slot-empty {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .dnd-bank-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 10px 0 6px;
+  }
+  .dnd-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 54px;
+  }
+  .dnd-tile {
+    padding: 7px 14px;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: grab;
+    box-shadow: 0 2px 4px rgba(15,23,42,0.05);
+    user-select: none;
+    transition: all 0.14s ease;
+    font-family: inherit;
+  }
+  .dnd-tile:hover:not(:disabled) {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .dnd-tile:active { cursor: grabbing; }
+  .dnd-tile.selected {
+    border-color: var(--accent);
+    background: #ccfbf1;
+    color: var(--primary-dark);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+  }
+  .dnd-tile.used {
+    opacity: 0.35;
+    border-style: dashed;
+    pointer-events: none;
+  }
+
+  /* True / False */
+  .tf-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .tf-btn {
+    flex: 1;
+    min-width: 150px;
+    max-width: 240px;
+    padding: 12px 18px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-alt);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.14s ease;
+    font-family: inherit;
+  }
+  .tf-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .tf-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+  .tf-btn.correct-choice {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .tf-btn.wrong-choice {
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: var(--err);
+  }
+
+  /* Card Actions & Feedback */
+  .q-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .hint-box {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: #78350f;
+    font-size: 0.88rem;
+  }
+  .feedback-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 0.91rem;
+    line-height: 1.5;
+  }
+  .feedback-box.ok {
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: #14532d;
+  }
+  .feedback-box.err {
+    background: var(--err-bg);
+    border: 1px solid var(--err-border);
+    color: #7f1d1d;
+  }
+  .feedback-title { font-weight: 700; display: block; margin-bottom: 3px; }
+  .single-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  /* Results Dashboard */
+  .score-hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: center;
+  }
+  .score-circle-wrap {
+    text-align: center;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    border: 1px solid #b6e0e7;
+  }
+  .score-big {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.1;
+  }
+  .score-sub { font-size: 0.9rem; color: var(--primary); font-weight: 600; margin-top: 4px; }
+  .bar-row {
+    margin-bottom: 12px;
+  }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.87rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    background: #e2e8f0;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-val {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+  .bar-val.high { background: var(--ok); }
+  .bar-val.mid { background: #d97706; }
+  .bar-val.low { background: var(--err); }
+
+  .review-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 10px;
+  }
+  .review-table th, .review-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .review-table th { background: var(--surface-alt); color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; }
+  .status-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .status-pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .status-pill.err { background: var(--err-bg); color: var(--err); }
+  .status-pill.skip { background: #f1f5f9; color: #475569; }
+
+  .footer-bar {
+    text-align: center;
+    padding: 20px 16px 32px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Print Area (Hidden on screen) */
+  #print-sheet { display: none; }
+
+  @media (max-width: 640px) {
+    .brand h1 { font-size: 1.1rem; }
+    .tab-btn { padding: 11px 10px; font-size: 0.84rem; }
+    .q-card { padding: 15px 15px; }
+    .gap-input { min-width: 115px; }
+    .live-stats { width: 100%; justify-content: flex-start; padding-bottom: 10px; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+    .site-header, .nav-bar, .container, .footer-bar { display: none !important; }
+    #print-sheet { display: block !important; padding: 0; }
+    .print-header { border-bottom: 2px solid #0f5c6e; padding-bottom: 10px; margin-bottom: 16px; }
+    .print-header h1 { margin: 0 0 4px; font-size: 16pt; color: #0a4250; }
+    .print-meta { font-size: 9.5pt; color: #333; }
+    .print-q { margin-bottom: 11px; padding-bottom: 8px; border-bottom: 1px solid #ddd; page-break-inside: avoid; }
+    .print-q strong { color: #0f5c6e; }
+    .print-line { border-bottom: 1px solid #333; display: inline-block; width: 140px; }
+    .print-key { page-break-before: always; }
+    .print-opts { margin: 4px 0 0 18px; font-size: 10pt; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6"></path>
+          <path d="M10 3v6.5L4.5 18.2A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.8L14 9.5V3"></path>
+          <path d="M7.5 15h9"></path>
+        </svg>
+      </div>
+      <div>
+        <h1>Present Continuous in the Pharmaceutical Industry</h1>
+        <p class="brand-sub">
+          <span class="pill-header">CEFR Low B1</span>
+          <span class="pill-header">40 Questions</span>
+          <span class="pill-header">Fisher-Yates Shuffle</span>
+          <span>Offline Interactive Trainer &amp; Assessment</span>
+        </p>
+      </div>
+    </div>
+    <div class="header-student">
+      <label for="student-name">Learner Name (Optional)</label>
+      <input type="text" id="student-name" placeholder="e.g. Claire Moreau" autocomplete="name" />
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Main sections">
+  <div class="nav-inner">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="guide">
+        📘 Grammar Guide
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">
+        🧪 40-Question Test
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="results">
+        📊 Results &amp; Print
+      </button>
+    </div>
+    <div class="live-stats">
+      <span class="stat-chip" id="stat-progress">Answered: 0 / 40</span>
+      <span class="stat-chip good" id="stat-score">Score: 0 / 0</span>
+      <span class="stat-chip" id="stat-timer" title="Click to start or pause timer" style="cursor:pointer;">⏱ 00:00</span>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: GRAMMAR GUIDE ==================== -->
+  <section id="panel-guide" class="panel active" role="tabpanel">
+    <div class="card">
+      <h2>Quick Presentation: The Present Continuous</h2>
+      <p class="muted">
+        Read this short guide first, then switch to the <strong>40-Question Test</strong> tab to practice with four exercise types:
+        <em>Multiple Choice</em>, <em>Gap Fill</em>, <em>Drag &amp; Drop</em>, and <em>True / False</em>.
+        Every time you start or click <strong>Shuffle (Fisher-Yates)</strong>, the question order, answer choices, and drag-and-drop tiles are mixed again.
+      </p>
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary" onclick="switchTab('quiz')">Start the 40-Question Test →</button>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+      <div class="card" style="margin-bottom:0;">
+        <h3>1. Form: be + verb-ing</h3>
+        <table class="guide-table">
+          <thead>
+            <tr><th>Type</th><th>Structure &amp; Pharma Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Affirmative (+)</strong></td>
+              <td>I <span class="hl">am updating</span> the SOP.<br>She / The chemist <span class="hl">is checking</span> the pH.<br>We / Operators <span class="hl">are wearing</span> gloves.</td>
+            </tr>
+            <tr>
+              <td><strong>Negative (−)</strong></td>
+              <td>I <span class="hl">'m not testing</span> Batch #12.<br>The autoclave <span class="hl">isn't running</span> today.<br>Suppliers <span class="hl">aren't sending</span> vials this week.</td>
+            </tr>
+            <tr>
+              <td><strong>Question (?)</strong></td>
+              <td><span class="hl">Is</span> the auditor <span class="hl">reviewing</span> the records?<br><span class="hl">Are</span> you <span class="hl">calibrating</span> the pipette?<br>Where <span class="hl">is</span> she <span class="hl">storing</span> the samples?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <h3>2. Spelling Rules for -ing</h3>
+        <table class="guide-table">
+          <thead>
+            <tr><th>Rule</th><th>Examples</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Normal verbs</strong><br><span class="muted">add -ing</span></td>
+              <td>check → check<strong>ing</strong><br>test → test<strong>ing</strong><br>weigh → weigh<strong>ing</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Silent final -e</strong><br><span class="muted">drop -e, add -ing</span></td>
+              <td>prepare → prepar<strong>ing</strong><br>produce → produc<strong>ing</strong><br>release → releas<strong>ing</strong>, store → stor<strong>ing</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Short CVC verb</strong><br><span class="muted">double last letter</span></td>
+              <td>run → ru<strong>nn</strong>ing, stop → sto<strong>pp</strong>ing<br>plan → pla<strong>nn</strong>ing, ship → shi<strong>pp</strong>ing<br>put → pu<strong>tt</strong>ing</td>
+            </tr>
+            <tr>
+              <td><strong>Verbs ending -ie</strong><br><span class="muted">change -ie to -y</span></td>
+              <td>tie → t<strong>ying</strong><br>lie → l<strong>ying</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h3>3. When Do We Use the Present Continuous?</h3>
+      <div class="guide-grid" style="margin-bottom:0;">
+        <div class="example-row">
+          <span class="example-label">Right now (moment of speaking)</span>
+          <p style="margin:4px 0 2px;">Look! The tablet press <span class="hl">is producing</span> too much dust.</p>
+          <span class="muted">Signal words: <em>now, right now, at the moment, Look!, Listen!</em></span>
+        </div>
+        <div class="example-row">
+          <span class="example-label">Temporary projects (around now)</span>
+          <p style="margin:4px 0 2px;">This month, we <span class="hl">are developing</span> a new capsule formulation.</p>
+          <span class="muted">Signal words: <em>today, this week, this month, this quarter, currently</em></span>
+        </div>
+        <div class="example-row">
+          <span class="example-label">Fixed future arrangements</span>
+          <p style="margin:4px 0 2px;">The QA team <span class="hl">is visiting</span> the sterile lab <strong>next Wednesday at 14:00</strong>.</p>
+          <span class="muted">Planned events with a known date/time or calendar booking.</span>
+        </div>
+        <div class="example-row">
+          <span class="example-label">Changing situations / trends</span>
+          <p style="margin:4px 0 2px;">Global demand for generic painkillers <span class="hl">is increasing</span> steadily.</p>
+          <span class="muted">Common verbs: <em>increase, decrease, grow, improve, rise, change</em></span>
+        </div>
+      </div>
+
+      <div class="watchout-box">
+        <strong>⚠ Stative Verbs Watch-out (Usually NOT -ing):</strong><br>
+        Verbs describing states, facts, feelings, or possession normally use the <strong>Present Simple</strong>, NOT Present Continuous:
+        <em>know, understand, need, want, contain, believe, remember, agree, belong, cost, seem</em>.<br>
+        ✅ <em>Each tablet <strong>contains</strong> 500 mg of paracetamol.</em> &nbsp;|&nbsp;
+        ❌ <em>Each tablet is containing 500 mg...</em><br>
+        ✅ <em>I <strong>need</strong> more batch data first.</em> &nbsp;|&nbsp;
+        ❌ <em>I am needing more batch data first.</em>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4. Mini Pharmaceutical Vocabulary Glossary (Low B1)</h3>
+      <input type="text" class="glossary-search" id="glossary-filter" placeholder="Search pharma word (e.g. batch, sterile, SOP)..." />
+      <div class="glossary-grid" id="glossary-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: INTERACTIVE QUIZ ==================== -->
+  <section id="panel-quiz" class="panel" role="tabpanel">
+    <div class="controls-card">
+      <div class="controls-row">
+        <div class="controls-group">
+          <label for="order-mode" class="muted" style="font-weight:600; font-size:0.84rem;">Order:</label>
+          <select id="order-mode" class="control-select">
+            <option value="mixed">All Mixed (Fisher-Yates)</option>
+            <option value="grouped">Grouped by Type (Shuffled inside)</option>
+          </select>
+
+          <label for="view-mode" class="muted" style="font-weight:600; font-size:0.84rem;">Layout:</label>
+          <select id="view-mode" class="control-select">
+            <option value="single">One Question at a Time</option>
+            <option value="all">All Questions (Scroll)</option>
+          </select>
+        </div>
+        <div class="controls-group">
+          <button class="btn btn-accent" id="btn-shuffle" title="Re-shuffle all questions, MCQ options, and drag-and-drop tiles">
+            🔀 Shuffle (Fisher-Yates)
+          </button>
+          <button class="btn btn-primary" id="btn-check-all">
+            ✓ Check All Answers
+          </button>
+          <button class="btn" id="btn-reset-quiz">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="filter-pills" id="filter-pills">
+          <button class="pill-btn active" data-filter="all">All (40)</button>
+          <button class="pill-btn" data-filter="mcq">Multiple Choice (10)</button>
+          <button class="pill-btn" data-filter="gap">Gap Fill (10)</button>
+          <button class="pill-btn" data-filter="dnd">Drag &amp; Drop (10)</button>
+          <button class="pill-btn" data-filter="tf">True / False (10)</button>
+        </div>
+        <div class="mix-meta">
+          <span>Active Mix: <span class="mix-badge" id="mix-id">#----</span></span>
+          <span id="shuffle-info">Order &amp; options randomized</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap" aria-label="Test progress">
+      <div class="progress-fill" id="progress-bar"></div>
+    </div>
+
+    <div class="jump-grid" id="jump-grid" aria-label="Jump to question"></div>
+
+    <div id="quiz-container"></div>
+
+    <div class="single-nav" id="single-nav" style="display:none;">
+      <button class="btn" id="btn-prev">← Previous</button>
+      <span class="muted" id="single-counter" style="font-weight:600;">Question 1 of 40</span>
+      <button class="btn btn-primary" id="btn-next">Next →</button>
+    </div>
+
+    <div class="card" style="margin-top:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+      <div>
+        <strong>Finished answering?</strong>
+        <span class="muted">Check everything and open your detailed breakdown, missed-question retry, and printable report.</span>
+      </div>
+      <div class="controls-group">
+        <button class="btn btn-primary" id="btn-finish-bottom">Finish &amp; View Results →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: RESULTS & PRINT ==================== -->
+  <section id="panel-results" class="panel" role="tabpanel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0;">Results &amp; Diagnostics</h2>
+          <p class="muted" id="results-subtitle" style="margin:3px 0 0;">Complete and check questions in the test tab to see your breakdown.</p>
+        </div>
+        <div class="controls-group">
+          <button class="btn btn-accent" id="btn-retry-missed" disabled>↺ Retry Missed Questions</button>
+          <button class="btn" id="btn-export-csv">⬇ Export CSV</button>
+          <button class="btn" id="btn-print-report">🖨 Print Report</button>
+          <button class="btn" id="btn-print-worksheet">📄 Print Blank Worksheet</button>
+          <button class="btn" id="btn-print-key">🔑 Print Teacher Key</button>
+        </div>
+      </div>
+
+      <div class="score-hero">
+        <div class="score-circle-wrap">
+          <div class="score-big" id="res-pct">0%</div>
+          <div class="score-sub" id="res-fraction">0 / 40 checked correct</div>
+          <div class="muted" id="res-band" style="margin-top:6px; font-size:0.84rem;">No answers checked yet.</div>
+        </div>
+        <div>
+          <h3 style="margin-top:0;">By Exercise Type</h3>
+          <div id="bars-by-type"></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0;">By Grammar Focus</h3>
+          <div id="bars-by-focus"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Question-by-Question Review (Current Shuffle Order)</h3>
+      <div style="overflow-x:auto;">
+        <table class="review-table" id="review-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Ref</th>
+              <th>Type</th>
+              <th>Focus</th>
+              <th>Status</th>
+              <th>Your Answer</th>
+              <th>Correct Answer</th>
+            </tr>
+          </thead>
+          <tbody id="review-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="footer-bar">
+  Present Continuous (Low B1 · Pharmaceutical Industry) · Unbiased Fisher-Yates shuffle · 100% self-contained offline HTML
+</div>
+
+<!-- Print Output Area -->
+<div id="print-sheet"></div>
+
+<script>
+"use strict";
+
+/* =========================================================================
+   1. EMBEDDED DATA (40 QUESTIONS + PHARMA GLOSSARY)
+   ========================================================================= */
+const QUESTION_BANK = [
+  {
+    "id": "Q01",
+    "type": "mcq",
+    "focus": "Action Right Now",
+    "prompt": "Right now, the chemist _______ the pH level of the liquid solution in Lab 2.",
+    "options": [
+      "is checking",
+      "checks",
+      "are checking",
+      "checking"
+    ],
+    "answer": "is checking",
+    "hint": "Look at the time expression 'Right now' and the singular subject 'the chemist'.",
+    "explanation": "Use 'is + verb-ing' for an action happening at the moment of speaking with a singular subject."
+  },
+  {
+    "id": "Q02",
+    "type": "mcq",
+    "focus": "Spelling (-ing)",
+    "prompt": "Please wait outside the cleanroom. Dr. Patel _______ a sterile sample.",
+    "options": [
+      "is preparing",
+      "is prepareing",
+      "prepares",
+      "are preparing"
+    ],
+    "answer": "is preparing",
+    "hint": "When a verb ends in a silent '-e' (prepare), what happens before adding '-ing'?",
+    "explanation": "Drop the final silent '-e' before adding '-ing': prepare -> preparing. Dr. Patel is singular, so use 'is preparing'."
+  },
+  {
+    "id": "Q03",
+    "type": "mcq",
+    "focus": "Negative Form",
+    "prompt": "The packaging operators _______ the evening shift today because the machine broke down.",
+    "options": [
+      "aren't working",
+      "isn't working",
+      "don't working",
+      "aren't work"
+    ],
+    "answer": "aren't working",
+    "hint": "'The packaging operators' is plural. How do we form the negative present continuous?",
+    "explanation": "With plural subjects in the negative present continuous, use 'are not / aren't + verb-ing'."
+  },
+  {
+    "id": "Q04",
+    "type": "mcq",
+    "focus": "Question Form",
+    "prompt": "_______ the new quality inspector _______ the warehouse records at the moment?",
+    "options": [
+      "Is / reviewing",
+      "Are / reviewing",
+      "Does / reviewing",
+      "Is / review"
+    ],
+    "answer": "Is / reviewing",
+    "hint": "Match the singular subject 'the new quality inspector' with the correct auxiliary verb and '-ing' form.",
+    "explanation": "Present continuous yes/no questions follow the pattern: Am / Is / Are + subject + verb-ing?"
+  },
+  {
+    "id": "Q05",
+    "type": "mcq",
+    "focus": "Temporary Situation",
+    "prompt": "This month, our lead scientist _______ a new capsule formulation for lower temperatures.",
+    "options": [
+      "is developing",
+      "develops",
+      "developed",
+      "is develop"
+    ],
+    "answer": "is developing",
+    "hint": "'This month' signals a temporary project happening around now.",
+    "explanation": "Use the present continuous for temporary projects or situations around the present time (this week, this month, currently)."
+  },
+  {
+    "id": "Q06",
+    "type": "mcq",
+    "focus": "Future Arrangement",
+    "prompt": "We _______ the regulatory auditors from Madrid next Thursday at 9:30 AM.",
+    "options": [
+      "are meeting",
+      "meet",
+      "met",
+      "are meet"
+    ],
+    "answer": "are meeting",
+    "hint": "Notice the fixed date and time in the future: 'next Thursday at 9:30 AM'.",
+    "explanation": "We use the present continuous ('are meeting') for fixed future arrangements with a known time or place."
+  },
+  {
+    "id": "Q07",
+    "type": "mcq",
+    "focus": "Changing Trend",
+    "prompt": "Global demand for generic painkillers _______ steadily this year.",
+    "options": [
+      "is increasing",
+      "increases",
+      "is increase",
+      "are increasing"
+    ],
+    "answer": "is increasing",
+    "hint": "'Demand' is an uncountable (singular) noun, and this describes a changing trend.",
+    "explanation": "Use the present continuous to describe changing or developing situations. 'Demand' takes 'is', and 'increase' drops '-e' -> 'increasing'."
+  },
+  {
+    "id": "Q08",
+    "type": "mcq",
+    "focus": "Stative Verbs",
+    "prompt": "Sorry, I can't help with the spreadsheet. I _______ more information about the batch error first.",
+    "options": [
+      "need",
+      "am needing",
+      "needing",
+      "are needing"
+    ],
+    "answer": "need",
+    "hint": "Think carefully: is 'need' an action verb or a stative verb?",
+    "explanation": "'Need' is a stative verb describing a state, not an action. It is normally used in the present simple ('need'), not the continuous."
+  },
+  {
+    "id": "Q09",
+    "type": "mcq",
+    "focus": "Now vs. Routine",
+    "prompt": "Every morning, Marco _______ the temperature log, but today he _______ the pressure valves.",
+    "options": [
+      "checks / is testing",
+      "is checking / tests",
+      "checks / tests",
+      "is checking / is testing"
+    ],
+    "answer": "checks / is testing",
+    "hint": "Compare 'Every morning' (routine) with 'today' (temporary action).",
+    "explanation": "Use present simple ('checks') for routines/habits and present continuous ('is testing') for temporary actions happening today."
+  },
+  {
+    "id": "Q10",
+    "type": "mcq",
+    "focus": "Spelling (-ing)",
+    "prompt": "The logistics manager _______ fifty crates of vaccines to Lyon this afternoon.",
+    "options": [
+      "is shipping",
+      "is shiping",
+      "ships",
+      "are shiping"
+    ],
+    "answer": "is shipping",
+    "hint": "Short verb ending in consonant-vowel-consonant (s-h-i-p). What happens to the 'p'?",
+    "explanation": "For short one-syllable verbs ending in consonant-vowel-consonant, double the final consonant: ship -> shipping."
+  },
+  {
+    "id": "Q11",
+    "type": "gap",
+    "focus": "Spelling (-ing)",
+    "instruction": "Complete with the present continuous form of the verb in brackets.",
+    "template": "Look! The tablet press {{0}} (produce) too much dust. Stop the line!",
+    "gaps": [
+      {
+        "answers": [
+          "is producing",
+          "'s producing"
+        ],
+        "placeholder": "is / are + verb-ing"
+      }
+    ],
+    "hint": "Singular subject ('The tablet press') + drop the silent '-e' in 'produce'.",
+    "explanation": "'produce' ends in '-e', so drop it before '-ing': is producing."
+  },
+  {
+    "id": "Q12",
+    "type": "gap",
+    "focus": "Action Right Now",
+    "instruction": "Complete with the present continuous form of the verb in brackets.",
+    "template": "The lab technicians {{0}} (wear) safety goggles and blue gloves right now.",
+    "gaps": [
+      {
+        "answers": [
+          "are wearing"
+        ],
+        "placeholder": "is / are + verb-ing"
+      }
+    ],
+    "hint": "'The lab technicians' is plural. Use 'are' + verb-ing.",
+    "explanation": "Plural subject + 'are' + wearing -> 'are wearing'."
+  },
+  {
+    "id": "Q13",
+    "type": "gap",
+    "focus": "Negative Form",
+    "instruction": "Complete with the negative present continuous form.",
+    "template": "The autoclave {{0}} (not / run) at the moment because maintenance is inside.",
+    "gaps": [
+      {
+        "answers": [
+          "isn't running",
+          "is not running"
+        ],
+        "placeholder": "negative form"
+      }
+    ],
+    "hint": "Use 'isn't' or 'is not', and remember to double the 'n' in 'run'.",
+    "explanation": "'run' is a short CVC verb, so double the final 'n': isn't running / is not running."
+  },
+  {
+    "id": "Q14",
+    "type": "gap",
+    "focus": "Spelling (-ing)",
+    "instruction": "Complete with the present continuous form of the verb in brackets.",
+    "template": "I {{0}} (update) the batch release report before the QA manager calls.",
+    "gaps": [
+      {
+        "answers": [
+          "am updating",
+          "'m updating"
+        ],
+        "placeholder": "am + verb-ing"
+      }
+    ],
+    "hint": "With 'I', use 'am'. Drop the final '-e' in 'update'.",
+    "explanation": "Use 'am updating' (or contraction ''m updating') for an action in progress."
+  },
+  {
+    "id": "Q15",
+    "type": "gap",
+    "focus": "Question Form",
+    "instruction": "Complete the present continuous question with one word in each gap.",
+    "template": "Where {{0}} the supervisor {{1}} (store) the cold-chain vials today?",
+    "gaps": [
+      {
+        "answers": [
+          "is"
+        ],
+        "placeholder": "aux verb"
+      },
+      {
+        "answers": [
+          "storing"
+        ],
+        "placeholder": "verb-ing"
+      }
+    ],
+    "hint": "Wh-word + is + subject + verb-ing. Drop the '-e' in 'store'.",
+    "explanation": "Question order: Where + is + the supervisor + storing? (Drop '-e': store -> storing)."
+  },
+  {
+    "id": "Q16",
+    "type": "gap",
+    "focus": "Temporary Situation",
+    "instruction": "Complete with the present continuous form of the verb in brackets.",
+    "template": "At the moment, the company {{0}} (plan) a new sterile filling area in Building C.",
+    "gaps": [
+      {
+        "answers": [
+          "is planning"
+        ],
+        "placeholder": "is / are + verb-ing"
+      }
+    ],
+    "hint": "'plan' ends in consonant-vowel-consonant (l-a-n). Double the final consonant!",
+    "explanation": "Short CVC verb 'plan' doubles the final 'n': is planning."
+  },
+  {
+    "id": "Q17",
+    "type": "gap",
+    "focus": "Negative Form",
+    "instruction": "Complete with the negative present continuous form.",
+    "template": "The suppliers {{0}} (not / send) any raw materials this week because of the holiday.",
+    "gaps": [
+      {
+        "answers": [
+          "aren't sending",
+          "are not sending"
+        ],
+        "placeholder": "negative form"
+      }
+    ],
+    "hint": "'The suppliers' is plural. Use 'aren't' or 'are not' + 'sending'.",
+    "explanation": "Negative plural present continuous: aren't sending / are not sending."
+  },
+  {
+    "id": "Q18",
+    "type": "gap",
+    "focus": "Future Arrangement",
+    "instruction": "Complete with the present continuous form for a fixed future plan.",
+    "template": "We {{0}} (meet) the clinical trial director tomorrow morning at 10:00.",
+    "gaps": [
+      {
+        "answers": [
+          "are meeting",
+          "'re meeting"
+        ],
+        "placeholder": "is / are + verb-ing"
+      }
+    ],
+    "hint": "Plural subject 'We' + 'are' + 'meeting'.",
+    "explanation": "Fixed arrangements in the near future use the present continuous: are meeting / 're meeting."
+  },
+  {
+    "id": "Q19",
+    "type": "gap",
+    "focus": "Question Form",
+    "instruction": "Complete the present continuous question with one word in each gap.",
+    "template": "{{0}} you {{1}} (calibrate) the microscope right now?",
+    "gaps": [
+      {
+        "answers": [
+          "are"
+        ],
+        "placeholder": "Aux verb"
+      },
+      {
+        "answers": [
+          "calibrating"
+        ],
+        "placeholder": "verb-ing"
+      }
+    ],
+    "hint": "Subject is 'you'. Drop the final '-e' in 'calibrate'.",
+    "explanation": "Use 'Are you calibrating...?' for a yes/no question happening right now."
+  },
+  {
+    "id": "Q20",
+    "type": "gap",
+    "focus": "Stative Verbs",
+    "instruction": "Choose Present Simple OR Present Continuous for each gap.",
+    "template": "The syrup {{0}} (contain) 5 ml of vitamin C, so right now the operator {{1}} (add) lemon extract.",
+    "gaps": [
+      {
+        "answers": [
+          "contains"
+        ],
+        "placeholder": "contain form"
+      },
+      {
+        "answers": [
+          "is adding",
+          "'s adding"
+        ],
+        "placeholder": "add form"
+      }
+    ],
+    "hint": "'contain' is a stative verb (fact/property). 'add' happens right now!",
+    "explanation": "Use present simple ('contains') for the stative verb 'contain', and present continuous ('is adding') for the action happening right now."
+  },
+  {
+    "id": "Q21",
+    "type": "dnd",
+    "focus": "Action Right Now",
+    "instruction": "Drag the two correct words into the gaps (present continuous).",
+    "template": "The chemist [[0]] [[1]] the active ingredient in the fume hood right now.",
+    "answers": [
+      "is",
+      "weighing"
+    ],
+    "tiles": [
+      "is",
+      "are",
+      "weighing",
+      "weigh",
+      "weighed"
+    ],
+    "hint": "'The chemist' is singular, and 'right now' signals verb-ing.",
+    "explanation": "Singular subject + 'is' + verb-ing: 'is weighing'."
+  },
+  {
+    "id": "Q22",
+    "type": "dnd",
+    "focus": "Action Right Now",
+    "instruction": "Drag the two correct words into the gaps (present continuous).",
+    "template": "Two interns [[0]] [[1]] the expiry dates on those boxes at the moment.",
+    "answers": [
+      "are",
+      "checking"
+    ],
+    "tiles": [
+      "are",
+      "is",
+      "checking",
+      "check",
+      "checks"
+    ],
+    "hint": "'Two interns' is plural.",
+    "explanation": "Plural subject + 'are' + verb-ing: 'are checking'."
+  },
+  {
+    "id": "Q23",
+    "type": "dnd",
+    "focus": "Negative Form",
+    "instruction": "Drag the two correct words to complete the negative sentence.",
+    "template": "The packaging machine [[0]] [[1]] properly today, so call engineering. (negative)",
+    "answers": [
+      "isn't",
+      "working"
+    ],
+    "tiles": [
+      "isn't",
+      "aren't",
+      "working",
+      "work",
+      "works"
+    ],
+    "hint": "Singular machine + negative auxiliary + '-ing' verb.",
+    "explanation": "Singular negative present continuous: 'isn't working'."
+  },
+  {
+    "id": "Q24",
+    "type": "dnd",
+    "focus": "Future Arrangement",
+    "instruction": "Drag the two correct words to complete the question.",
+    "template": "[[0]] the auditors [[1]] the cleanroom tomorrow afternoon?",
+    "answers": [
+      "Are",
+      "visiting"
+    ],
+    "tiles": [
+      "Are",
+      "Is",
+      "visiting",
+      "visit",
+      "visits"
+    ],
+    "hint": "'the auditors' is plural, and 'tomorrow afternoon' is a fixed future plan.",
+    "explanation": "Present continuous question with plural subject: 'Are the auditors visiting...?'"
+  },
+  {
+    "id": "Q25",
+    "type": "dnd",
+    "focus": "Action Right Now",
+    "instruction": "Drag the two correct words into the gaps (present continuous).",
+    "template": "I [[0]] [[1]] the safety protocol before the shift starts.",
+    "answers": [
+      "am",
+      "reading"
+    ],
+    "tiles": [
+      "am",
+      "is",
+      "reading",
+      "read",
+      "reads"
+    ],
+    "hint": "Which form of 'be' always goes with 'I'?",
+    "explanation": "With 'I', use 'am' + verb-ing: 'I am reading'."
+  },
+  {
+    "id": "Q26",
+    "type": "dnd",
+    "focus": "Question Form",
+    "instruction": "Drag the two correct words to complete the question.",
+    "template": "[[0]] Dr. Bernard [[1]] a new antibiotic formulation this year?",
+    "answers": [
+      "Is",
+      "developing"
+    ],
+    "tiles": [
+      "Is",
+      "Are",
+      "developing",
+      "develop",
+      "develops"
+    ],
+    "hint": "Singular person ('Dr. Bernard') + temporary project ('this year').",
+    "explanation": "Question with singular subject: 'Is Dr. Bernard developing...?'"
+  },
+  {
+    "id": "Q27",
+    "type": "dnd",
+    "focus": "Negative Form",
+    "instruction": "Drag the two correct words to complete the negative sentence.",
+    "template": "We [[0]] [[1]] the faulty batch because it failed quality control. (negative)",
+    "answers": [
+      "aren't",
+      "releasing"
+    ],
+    "tiles": [
+      "aren't",
+      "isn't",
+      "releasing",
+      "release",
+      "releaseing"
+    ],
+    "hint": "Drop the silent '-e' from 'release' before adding '-ing'.",
+    "explanation": "Negative plural form + spelling rule (drop '-e'): 'aren't releasing'."
+  },
+  {
+    "id": "Q28",
+    "type": "dnd",
+    "focus": "Spelling (-ing)",
+    "instruction": "Drag the two correct words into the gaps (check spelling!).",
+    "template": "Right now, the nurse [[0]] [[1]] the blood samples inside the cold room.",
+    "answers": [
+      "is",
+      "putting"
+    ],
+    "tiles": [
+      "is",
+      "are",
+      "putting",
+      "puting",
+      "puts"
+    ],
+    "hint": "'put' is a short CVC verb (p-u-t). Double the final 't'!",
+    "explanation": "Double the 't' in 'put' -> 'putting'. With singular 'the nurse': 'is putting'."
+  },
+  {
+    "id": "Q29",
+    "type": "dnd",
+    "focus": "Now vs. Routine",
+    "instruction": "Drag the correct verb phrase and time expression (happening now).",
+    "template": "Please wait a minute — the factory manager [[0]] the temperature logs [[1]].",
+    "answers": [
+      "is reviewing",
+      "right now"
+    ],
+    "tiles": [
+      "is reviewing",
+      "reviews",
+      "right now",
+      "every morning",
+      "yesterday"
+    ],
+    "hint": "'Please wait a minute' means the action is happening at this moment.",
+    "explanation": "'is reviewing' pairs with 'right now' for an action happening at the moment of speaking."
+  },
+  {
+    "id": "Q30",
+    "type": "dnd",
+    "focus": "Future Arrangement",
+    "instruction": "Drag the correct verb phrase and time expression (fixed future plan).",
+    "template": "It is on the calendar! The courier [[0]] the clinical trial kits [[1]].",
+    "answers": [
+      "is collecting",
+      "next Monday"
+    ],
+    "tiles": [
+      "is collecting",
+      "collects",
+      "collected",
+      "next Monday",
+      "last night"
+    ],
+    "hint": "'It is on the calendar!' signals a fixed future arrangement.",
+    "explanation": "Use present continuous ('is collecting') with a future time marker ('next Monday') for scheduled arrangements."
+  },
+  {
+    "id": "Q31",
+    "type": "tf",
+    "focus": "Spelling (-ing)",
+    "statement": "\"Look at the screen — the machine is stopping because of an overheat alarm.\"",
+    "question": "Is this sentence grammatically correct and spelled properly?",
+    "answer": true,
+    "hint": "Check the spelling of 'stop' + '-ing' and the auxiliary verb.",
+    "explanation": "TRUE. 'stop' is a short CVC verb, so it doubles the 'p' -> 'stopping'. 'is stopping' is correct for an action happening now."
+  },
+  {
+    "id": "Q32",
+    "type": "tf",
+    "focus": "Stative Verbs",
+    "statement": "\"Each tablet is containing 500 mg of paracetamol.\"",
+    "question": "Is this sentence grammatically correct?",
+    "answer": false,
+    "hint": "Think: can we normally use 'contain' in the continuous (-ing) form?",
+    "explanation": "FALSE. 'contain' is a stative verb describing a permanent fact/property. Correct form: 'Each tablet contains 500 mg of paracetamol.'"
+  },
+  {
+    "id": "Q33",
+    "type": "tf",
+    "focus": "Action Right Now",
+    "statement": "\"The pharmacists checking the fridge temperature at the moment.\"",
+    "question": "Is this sentence grammatically correct?",
+    "answer": false,
+    "hint": "Is there a helping verb ('am / is / are') before 'checking'?",
+    "explanation": "FALSE. The auxiliary verb 'are' is missing. Correct form: 'The pharmacists are checking the fridge temperature at the moment.'"
+  },
+  {
+    "id": "Q34",
+    "type": "tf",
+    "focus": "Future Arrangement",
+    "statement": "\"The QA team is visiting the sterile lab next Wednesday at 14:00.\"",
+    "question": "Is this a correct use of the present continuous for a fixed future plan?",
+    "answer": true,
+    "hint": "Does the sentence include a clear, fixed future date and time?",
+    "explanation": "TRUE. We frequently use the present continuous for fixed future arrangements when a specific time or date is already planned."
+  },
+  {
+    "id": "Q35",
+    "type": "tf",
+    "focus": "Spelling (-ing)",
+    "statement": "\"The chemist is makeing a new cream sample.\"",
+    "question": "Is the '-ing' verb spelled correctly in this sentence?",
+    "answer": false,
+    "hint": "Look closely at 'make' + '-ing'. Should the 'e' stay?",
+    "explanation": "FALSE. Drop the silent final '-e' before adding '-ing'. The correct spelling is 'making' (not 'makeing')."
+  },
+  {
+    "id": "Q36",
+    "type": "tf",
+    "focus": "Temporary Situation",
+    "statement": "\"This quarter, we are working with a new supplier in Germany.\"",
+    "question": "Meaning check: This describes a temporary situation happening around now (not necessarily permanent).",
+    "answer": true,
+    "hint": "Think about the difference between 'We always work with...' and 'This quarter, we are working with...'.",
+    "explanation": "TRUE. 'This quarter' + present continuous indicates a temporary arrangement or project in progress around the present time."
+  },
+  {
+    "id": "Q37",
+    "type": "tf",
+    "focus": "Question Form",
+    "statement": "\"Does the operator wearing gloves in the cleanroom right now?\"",
+    "question": "Is this question grammatically correct?",
+    "answer": false,
+    "hint": "Do we use 'Does' or 'Is' with a verb ending in '-ing'?",
+    "explanation": "FALSE. Never use 'do / does' in present continuous questions. Correct form: 'Is the operator wearing gloves in the cleanroom right now?'"
+  },
+  {
+    "id": "Q38",
+    "type": "tf",
+    "focus": "Now vs. Routine",
+    "statement": "\"Right now, the quality engineer is testing Batch #402.\"",
+    "question": "Meaning check: The engineer always tests Batch #402 every day as a regular habit.",
+    "answer": false,
+    "hint": "What do 'Right now' and 'is testing' tell you about the timing?",
+    "explanation": "FALSE. 'Right now' + present continuous means the action is happening at the moment of speaking, NOT as a daily habit."
+  },
+  {
+    "id": "Q39",
+    "type": "tf",
+    "focus": "Stative Verbs",
+    "statement": "\"I am reading the updated SOP now, and I understand the new safety step.\"",
+    "question": "Are both verb tenses used correctly in this sentence?",
+    "answer": true,
+    "hint": "Compare 'read' (an action) with 'understand' (a mental state).",
+    "explanation": "TRUE. 'read' is an active verb happening now ('am reading'), while 'understand' is a stative verb ('understand', not 'am understanding')."
+  },
+  {
+    "id": "Q40",
+    "type": "tf",
+    "focus": "Spelling (-ing)",
+    "statement": "\"The warehouse workers are running a full inventory check today.\"",
+    "question": "Is this sentence grammatically correct and spelled properly?",
+    "answer": true,
+    "hint": "Check subject-verb agreement ('workers') and CVC doubling ('run' -> 'running').",
+    "explanation": "TRUE. Plural 'workers' takes 'are', and short CVC verb 'run' doubles the final 'n' to become 'running'."
+  }
+];
+const GLOSSARY = [
+  [
+    "active ingredient",
+    "the chemical substance in a medicine that makes it work"
+  ],
+  [
+    "autoclave",
+    "a machine that uses hot steam to sterilize lab equipment"
+  ],
+  [
+    "batch",
+    "a group of medicines produced at the same time"
+  ],
+  [
+    "calibrate",
+    "to check and adjust a measuring instrument accurately"
+  ],
+  [
+    "cleanroom",
+    "a very clean room where dust and bacteria are strictly controlled"
+  ],
+  [
+    "clinical trial",
+    "a careful test of a new medicine on volunteer patients"
+  ],
+  [
+    "cold-chain",
+    "keeping temperature-sensitive products (like vaccines) cold during transport"
+  ],
+  [
+    "expiry date",
+    "the last date a medicine is safe and effective to use"
+  ],
+  [
+    "formulation",
+    "the exact recipe of ingredients that makes up a medicine"
+  ],
+  [
+    "fume hood",
+    "a ventilated box in a lab that removes dangerous gases or dust"
+  ],
+  [
+    "packaging line",
+    "the conveyor system that puts tablets into blisters, bottles, or boxes"
+  ],
+  [
+    "protocol / SOP",
+    "written step-by-step safety and quality rules (Standard Operating Procedure)"
+  ],
+  [
+    "QA / QC",
+    "Quality Assurance (systems/rules) and Quality Control (lab testing)"
+  ],
+  [
+    "raw material",
+    "basic ingredients before manufacturing begins"
+  ],
+  [
+    "regulatory auditor",
+    "an official inspector who checks if the factory follows safety laws"
+  ],
+  [
+    "sterile",
+    "completely free of bacteria, viruses, or living germs"
+  ],
+  [
+    "tablet press",
+    "a machine that compresses powder into tablets"
+  ],
+  [
+    "vial",
+    "a small glass bottle used to hold liquid medicine or samples"
+  ]
+];
+
+/* =========================================================================
+   2. FISHER-YATES (KNUTH) UNBIASED SHUFFLE
+   ========================================================================= */
+function fisherYates(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function generateMixCode() {
+  return "#" + String(Math.floor(1000 + Math.random() * 9000));
+}
+
+/* =========================================================================
+   3. STATE
+   ========================================================================= */
+const TYPE_LABELS = {
+  mcq: "Multiple Choice",
+  gap: "Gap Fill",
+  dnd: "Drag & Drop",
+  tf:  "True / False"
+};
+
+const state = {
+  activeTab: "guide",
+  orderMode: "mixed",      // 'mixed' | 'grouped'
+  viewMode: "single",      // 'single' | 'all'
+  filterType: "all",       // 'all' | 'mcq' | 'gap' | 'dnd' | 'tf'
+  retryMode: false,
+  mixCode: "#0000",
+  deck: [],                // shuffled question IDs (working set)
+  shuffledOptions: {},     // id -> shuffled MCQ options
+  shuffledTiles: {},       // id -> shuffled DnD tiles
+  userAnswers: {},         // id -> value (string for mcq, array for gap/dnd, boolean for tf)
+  checked: {},             // id -> { isCorrect: bool, feedback: string }
+  hintsShown: {},          // id -> bool
+  currentIdx: 0,           // index inside visibleDeck()
+  selectedTile: null,      // { qid, tile } for tap-to-place DnD
+  timerSec: 0,
+  timerRunning: false,
+  timerHandle: null
+};
+
+const byId = {};
+QUESTION_BANK.forEach(q => { byId[q.id] = q; });
+
+/* =========================================================================
+   4. NORMALIZATION & CHECKING
+   ========================================================================= */
+function norm(str) {
+  return String(str || "")
+    .replace(/[’‘`]/g, "'")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatModelAnswer(q) {
+  if (q.type === "mcq") return q.answer;
+  if (q.type === "gap") return q.gaps.map(g => g.answers[0]).join(" / ");
+  if (q.type === "dnd") return q.answers.join(" | ");
+  if (q.type === "tf") return q.answer ? "True" : "False";
+  return "";
+}
+
+function formatUserAnswer(q) {
+  const ua = state.userAnswers[q.id];
+  if (ua === undefined || ua === null || ua === "") return "—";
+  if (q.type === "mcq") return String(ua);
+  if (q.type === "tf") return ua ? "True" : "False";
+  if (q.type === "gap" || q.type === "dnd") {
+    if (!Array.isArray(ua)) return "—";
+    const joined = ua.map(x => (x && String(x).trim() !== "" ? x : "___"));
+    if (joined.every(x => x === "___")) return "—";
+    return joined.join(" / ");
+  }
+  return String(ua);
+}
+
+function isAnswered(q) {
+  const ua = state.userAnswers[q.id];
+  if (q.type === "mcq") return typeof ua === "string" && ua.length > 0;
+  if (q.type === "tf") return typeof ua === "boolean";
+  if (q.type === "gap") return Array.isArray(ua) && ua.length === q.gaps.length && ua.every(v => v && v.trim() !== "");
+  if (q.type === "dnd") return Array.isArray(ua) && ua.length === q.answers.length && ua.every(v => v && v.trim() !== "");
+  return false;
+}
+
+function evaluateQuestion(q) {
+  let ok = false;
+  const ua = state.userAnswers[q.id];
+  if (q.type === "mcq") {
+    ok = ua === q.answer;
+  } else if (q.type === "tf") {
+    ok = ua === q.answer;
+  } else if (q.type === "gap") {
+    if (Array.isArray(ua) && ua.length === q.gaps.length) {
+      ok = q.gaps.every((g, idx) => {
+        const val = norm(ua[idx]);
+        return g.answers.some(a => norm(a) === val);
+      });
+    }
+  } else if (q.type === "dnd") {
+    if (Array.isArray(ua) && ua.length === q.answers.length) {
+      ok = q.answers.every((ans, idx) => ua[idx] === ans);
+    }
+  }
+  state.checked[q.id] = { isCorrect: ok };
+  return ok;
+}
+
+/* =========================================================================
+   5. DECK BUILDING & SHUFFLING
+   ========================================================================= */
+function buildNewDeck(subsetIds = null, clearResponses = false) {
+  const source = subsetIds ? subsetIds.slice() : QUESTION_BANK.map(q => q.id);
+  state.retryMode = !!subsetIds;
+  state.mixCode = generateMixCode();
+
+  if (state.orderMode === "grouped") {
+    const orderTypes = ["mcq", "gap", "dnd", "tf"];
+    let built = [];
+    orderTypes.forEach(t => {
+      const group = source.filter(id => byId[id].type === t);
+      built = built.concat(fisherYates(group));
+    });
+    state.deck = built;
+  } else {
+    state.deck = fisherYates(source);
+  }
+
+  // Shuffle MCQ options & DnD tiles independently via Fisher-Yates
+  state.shuffledOptions = {};
+  state.shuffledTiles = {};
+  state.deck.forEach(id => {
+    const q = byId[id];
+    if (q.type === "mcq") {
+      state.shuffledOptions[id] = fisherYates(q.options);
+    } else if (q.type === "dnd") {
+      state.shuffledTiles[id] = fisherYates(q.tiles);
+    }
+  });
+
+  if (clearResponses) {
+    state.userAnswers = {};
+    state.checked = {};
+    state.hintsShown = {};
+    state.selectedTile = null;
+    state.timerSec = 0;
+    updateTimerDisplay();
+  }
+
+  state.currentIdx = 0;
+  document.getElementById("mix-id").textContent = state.mixCode + (state.retryMode ? " (Retry)" : "");
+  updateShuffleInfo();
+  renderAll();
+}
+
+function updateShuffleInfo() {
+  const el = document.getElementById("shuffle-info");
+  const modeLabel = state.orderMode === "grouped" ? "Grouped by type, shuffled inside" : "All 4 types mixed";
+  el.textContent = state.retryMode
+    ? `Retry set (${state.deck.length} missed) · Fisher-Yates mixed`
+    : `${modeLabel} · Options & tiles mixed`;
+}
+
+function visibleDeck() {
+  if (state.filterType === "all") return state.deck;
+  return state.deck.filter(id => byId[id].type === state.filterType);
+}
+
+/* =========================================================================
+   6. TIMER & HEADER STATS
+   ========================================================================= */
+function updateTimerDisplay() {
+  const m = String(Math.floor(state.timerSec / 60)).padStart(2, "0");
+  const s = String(state.timerSec % 60).padStart(2, "0");
+  document.getElementById("stat-timer").textContent = (state.timerRunning ? "⏱ " : "⏸ ") + m + ":" + s;
+}
+
+function toggleTimer() {
+  if (state.timerRunning) {
+    state.timerRunning = false;
+    clearInterval(state.timerHandle);
+  } else {
+    state.timerRunning = true;
+    state.timerHandle = setInterval(() => {
+      state.timerSec += 1;
+      updateTimerDisplay();
+    }, 1000);
+  }
+  updateTimerDisplay();
+}
+
+function updateStats() {
+  const total = state.deck.length;
+  let answered = 0;
+  let checkedCount = 0;
+  let correctCount = 0;
+  state.deck.forEach(id => {
+    const q = byId[id];
+    if (isAnswered(q)) answered++;
+    if (state.checked[id]) {
+      checkedCount++;
+      if (state.checked[id].isCorrect) correctCount++;
+    }
+  });
+  document.getElementById("stat-progress").textContent = `Answered: ${answered} / ${total}`;
+  document.getElementById("stat-score").textContent = `Score: ${correctCount} / ${checkedCount}`;
+  const pct = total ? Math.round((answered / total) * 100) : 0;
+  document.getElementById("progress-bar").style.width = pct + "%";
+}
+
+/* =========================================================================
+   7. RENDERING
+   ========================================================================= */
+function switchTab(tabName) {
+  state.activeTab = tabName;
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    const active = btn.dataset.tab === tabName;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("panel-" + tabName).classList.add("active");
+  if (tabName === "results") {
+    renderResults();
+  }
+  if (tabName === "quiz" && !state.timerRunning && state.timerSec === 0) {
+    toggleTimer();
+  }
+}
+
+function renderGlossary(query = "") {
+  const list = document.getElementById("glossary-list");
+  const q = norm(query);
+  const filtered = GLOSSARY.filter(([term, def]) => !q || norm(term).includes(q) || norm(def).includes(q));
+  if (!filtered.length) {
+    list.innerHTML = `<p class="muted">No vocabulary matches "${escapeHtml(query)}".</p>`;
+    return;
+  }
+  list.innerHTML = filtered.map(([term, def]) =>
+    `<div class="glossary-item"><strong>${escapeHtml(term)}</strong><span>${escapeHtml(def)}</span></div>`
+  ).join("");
+}
+
+function renderJumpGrid(vDeck) {
+  const grid = document.getElementById("jump-grid");
+  grid.innerHTML = vDeck.map((id, i) => {
+    const q = byId[id];
+    const cls = ["jump-dot"];
+    if (state.viewMode === "single" && i === state.currentIdx) cls.push("current");
+    if (state.checked[id]) {
+      cls.push(state.checked[id].isCorrect ? "correct" : "incorrect");
+    } else if (isAnswered(q)) {
+      cls.push("answered");
+    }
+    return `<button class="${cls.join(" ")}" data-jump="${i}" title="${TYPE_LABELS[q.type]} (${q.id})">${i + 1}</button>`;
+  }).join("");
+
+  grid.querySelectorAll(".jump-dot").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.jump);
+      state.currentIdx = idx;
+      if (state.viewMode === "all") {
+        const el = document.getElementById("card-" + vDeck[idx]);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        renderQuizArea();
+      }
+    });
+  });
+}
+
+function buildQuestionCardHtml(q, displayNum) {
+  const chk = state.checked[q.id];
+  const cardClasses = ["q-card"];
+  if (chk) cardClasses.push(chk.isCorrect ? "state-correct" : "state-incorrect");
+
+  let bodyHtml = "";
+
+  if (q.type === "mcq") {
+    const opts = state.shuffledOptions[q.id] || q.options;
+    const letters = ["A", "B", "C", "D"];
+    const ua = state.userAnswers[q.id];
+    bodyHtml += `<p class="q-prompt">${escapeHtml(q.prompt)}</p>`;
+    bodyHtml += `<div class="mcq-grid">`;
+    opts.forEach((opt, i) => {
+      const cls = ["mcq-opt"];
+      if (chk) {
+        if (opt === q.answer) cls.push("correct-choice");
+        else if (ua === opt) cls.push("wrong-choice");
+      } else if (ua === opt) {
+        cls.push("selected");
+      }
+      bodyHtml += `<button type="button" class="${cls.join(" ")}" data-mcq-qid="${q.id}" data-mcq-val="${escapeHtml(opt)}">
+        <span class="opt-letter">${letters[i]}</span>
+        <span>${escapeHtml(opt)}</span>
+      </button>`;
+    });
+    bodyHtml += `</div>`;
+  }
+
+  else if (q.type === "gap") {
+    const ua = Array.isArray(state.userAnswers[q.id]) ? state.userAnswers[q.id] : q.gaps.map(() => "");
+    let htmlStr = escapeHtml(q.template);
+    q.gaps.forEach((g, idx) => {
+      const val = ua[idx] || "";
+      const inputCls = ["gap-input"];
+      if (q.gaps.length > 1) inputCls.push("gap-input-sm");
+      if (chk) {
+        const isThisOk = g.answers.some(a => norm(a) === norm(val));
+        inputCls.push(isThisOk ? "is-correct" : "is-incorrect");
+      }
+      const field = `<input type="text" class="${inputCls.join(" ")}" data-gap-qid="${q.id}" data-gap-idx="${idx}" value="${escapeHtml(val)}" placeholder="${escapeHtml(g.placeholder)}" autocomplete="off" spellcheck="false" />`;
+      htmlStr = htmlStr.replace(`{{${idx}}}`, field);
+    });
+    bodyHtml += `<p class="q-instruction">${escapeHtml(q.instruction)}</p>`;
+    bodyHtml += `<p class="q-prompt">${htmlStr}</p>`;
+  }
+
+  else if (q.type === "dnd") {
+    const ua = Array.isArray(state.userAnswers[q.id]) ? state.userAnswers[q.id] : q.answers.map(() => "");
+    const tiles = state.shuffledTiles[q.id] || q.tiles;
+    let htmlStr = escapeHtml(q.template);
+    q.answers.forEach((ans, idx) => {
+      const placed = ua[idx] || "";
+      const slotCls = ["dnd-slot"];
+      if (placed) slotCls.push("filled");
+      if (chk) slotCls.push(placed === ans ? "is-correct" : "is-incorrect");
+      const inner = placed ? escapeHtml(placed) : `<span class="dnd-slot-empty">drop #${idx + 1}</span>`;
+      const slotEl = `<span class="${slotCls.join(" ")}" tabindex="0" role="button" aria-label="Drop slot ${idx + 1}" data-slot-qid="${q.id}" data-slot-idx="${idx}" title="${placed ? "Click to remove" : "Drop a word here"}">${inner}</span>`;
+      htmlStr = htmlStr.replace(`[[${idx}]]`, slotEl);
+    });
+    bodyHtml += `<p class="q-instruction">${escapeHtml(q.instruction)} <span class="muted">(Drag &amp; drop, OR tap a word then tap a slot.)</span></p>`;
+    bodyHtml += `<p class="q-prompt">${htmlStr}</p>`;
+    bodyHtml += `<div class="dnd-bank-label">Word Bank (Shuffled)</div>`;
+    bodyHtml += `<div class="dnd-bank" data-bank-qid="${q.id}">`;
+    tiles.forEach(tile => {
+      const isUsed = ua.includes(tile);
+      const isSel = state.selectedTile && state.selectedTile.qid === q.id && state.selectedTile.tile === tile;
+      const tCls = ["dnd-tile"];
+      if (isUsed) tCls.push("used");
+      if (isSel) tCls.push("selected");
+      bodyHtml += `<button type="button" class="${tCls.join(" ")}" draggable="${!isUsed}" data-tile-qid="${q.id}" data-tile-val="${escapeHtml(tile)}">${escapeHtml(tile)}</button>`;
+    });
+    bodyHtml += `</div>`;
+  }
+
+  else if (q.type === "tf") {
+    const ua = state.userAnswers[q.id];
+    bodyHtml += `<div class="tf-statement">${escapeHtml(q.statement)}</div>`;
+    bodyHtml += `<p class="q-prompt" style="margin-bottom:12px;">${escapeHtml(q.question)}</p>`;
+    bodyHtml += `<div class="tf-row">`;
+    [true, false].forEach(val => {
+      const cls = ["tf-btn"];
+      if (chk) {
+        if (val === q.answer) cls.push("correct-choice");
+        else if (ua === val) cls.push("wrong-choice");
+      } else if (ua === val) {
+        cls.push("selected");
+      }
+      bodyHtml += `<button type="button" class="${cls.join(" ")}" data-tf-qid="${q.id}" data-tf-val="${val}">
+        ${val ? "✓ True" : "✗ False"}
+      </button>`;
+    });
+    bodyHtml += `</div>`;
+  }
+
+  const hintHtml = state.hintsShown[q.id]
+    ? `<div class="hint-box"><strong>💡 Hint:</strong> ${escapeHtml(q.hint)}</div>`
+    : "";
+
+  let feedbackHtml = "";
+  if (chk) {
+    const title = chk.isCorrect ? "✓ Correct!" : `✗ Not quite. Correct answer: ${escapeHtml(formatModelAnswer(q))}`;
+    feedbackHtml = `<div class="feedback-box ${chk.isCorrect ? "ok" : "err"}">
+      <span class="feedback-title">${title}</span>
+      <span>${escapeHtml(q.explanation)}</span>
+    </div>`;
+  }
+
+  return `<article class="${cardClasses.join(" ")}" id="card-${q.id}">
+    <div class="q-top">
+      <div class="q-badges">
+        <span class="q-num">Q${displayNum}</span>
+        <span class="type-badge type-${q.type}">${TYPE_LABELS[q.type]}</span>
+        <span class="focus-tag">${escapeHtml(q.focus)}</span>
+      </div>
+      <span class="ref-tag">Ref: ${q.id}</span>
+    </div>
+    ${bodyHtml}
+    ${hintHtml}
+    ${feedbackHtml}
+    <div class="q-actions">
+      <div class="controls-group">
+        <button type="button" class="btn btn-sm" data-hint-qid="${q.id}">${state.hintsShown[q.id] ? "Hide Hint" : "💡 Hint"}</button>
+        <button type="button" class="btn btn-sm" data-clear-qid="${q.id}">Clear</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" data-check-qid="${q.id}">Check Answer</button>
+    </div>
+  </article>`;
+}
+
+function bindCardEvents(container) {
+  // MCQ clicks
+  container.querySelectorAll("[data-mcq-qid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.mcqQid;
+      state.userAnswers[qid] = btn.dataset.mcqVal;
+      delete state.checked[qid];
+      renderQuizArea();
+    });
+  });
+
+  // TF clicks
+  container.querySelectorAll("[data-tf-qid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.tfQid;
+      state.userAnswers[qid] = btn.dataset.tfVal === "true";
+      delete state.checked[qid];
+      renderQuizArea();
+    });
+  });
+
+  // Gap inputs
+  container.querySelectorAll("[data-gap-qid]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const qid = inp.dataset.gapQid;
+      const idx = Number(inp.dataset.gapIdx);
+      const q = byId[qid];
+      if (!Array.isArray(state.userAnswers[qid])) {
+        state.userAnswers[qid] = q.gaps.map(() => "");
+      }
+      state.userAnswers[qid][idx] = inp.value;
+      if (state.checked[qid]) {
+        delete state.checked[qid];
+        const card = document.getElementById("card-" + qid);
+        if (card) card.classList.remove("state-correct", "state-incorrect");
+      }
+      updateStats();
+      renderJumpGrid(visibleDeck());
+    });
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const qid = inp.dataset.gapQid;
+        evaluateQuestion(byId[qid]);
+        renderQuizArea();
+      }
+    });
+  });
+
+  // DnD Tiles (Drag start + Click/Tap-to-place)
+  container.querySelectorAll("[data-tile-qid]").forEach(tileBtn => {
+    const qid = tileBtn.dataset.tileQid;
+    const val = tileBtn.dataset.tileVal;
+
+    tileBtn.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/plain", JSON.stringify({ qid, val }));
+      e.dataTransfer.effectAllowed = "move";
+    });
+
+    tileBtn.addEventListener("click", () => {
+      const q = byId[qid];
+      if (!Array.isArray(state.userAnswers[qid])) state.userAnswers[qid] = q.answers.map(() => "");
+      const arr = state.userAnswers[qid];
+      if (arr.includes(val)) return;
+
+      // Auto-place in first empty slot OR select if user wants to pick a slot
+      const emptyIdx = arr.indexOf("");
+      if (state.selectedTile && state.selectedTile.qid === qid && state.selectedTile.tile === val) {
+        if (emptyIdx !== -1) arr[emptyIdx] = val;
+        state.selectedTile = null;
+        delete state.checked[qid];
+        renderQuizArea();
+      } else if (emptyIdx !== -1 && arr.filter(x => x === "").length === 1) {
+        // Only 1 empty slot left -> place immediately for quick UX
+        arr[emptyIdx] = val;
+        state.selectedTile = null;
+        delete state.checked[qid];
+        renderQuizArea();
+      } else {
+        // Place directly on single tap if no slot selected? Better: select clearly AND auto-fill hint!
+        if (emptyIdx !== -1) {
+          arr[emptyIdx] = val;
+          state.selectedTile = null;
+          delete state.checked[qid];
+          renderQuizArea();
+        } else {
+          state.selectedTile = { qid, tile: val };
+          renderQuizArea();
+        }
+      }
+    });
+  });
+
+  // DnD Slots (Drop target + Click to remove)
+  container.querySelectorAll("[data-slot-qid]").forEach(slotEl => {
+    const qid = slotEl.dataset.slotQid;
+    const idx = Number(slotEl.dataset.slotIdx);
+
+    slotEl.addEventListener("dragover", e => {
+      e.preventDefault();
+      slotEl.classList.add("drag-over");
+    });
+    slotEl.addEventListener("dragleave", () => {
+      slotEl.classList.remove("drag-over");
+    });
+    slotEl.addEventListener("drop", e => {
+      e.preventDefault();
+      slotEl.classList.remove("drag-over");
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+        if (payload.qid !== qid) return;
+        const q = byId[qid];
+        if (!Array.isArray(state.userAnswers[qid])) state.userAnswers[qid] = q.answers.map(() => "");
+        // Remove tile if placed in another slot of same question
+        state.userAnswers[qid] = state.userAnswers[qid].map(x => x === payload.val ? "" : x);
+        state.userAnswers[qid][idx] = payload.val;
+        delete state.checked[qid];
+        state.selectedTile = null;
+        renderQuizArea();
+      } catch (err) { /* ignore invalid drops */ }
+    });
+
+    slotEl.addEventListener("click", () => {
+      const q = byId[qid];
+      if (!Array.isArray(state.userAnswers[qid])) state.userAnswers[qid] = q.answers.map(() => "");
+      if (state.selectedTile && state.selectedTile.qid === qid) {
+        state.userAnswers[qid] = state.userAnswers[qid].map(x => x === state.selectedTile.tile ? "" : x);
+        state.userAnswers[qid][idx] = state.selectedTile.tile;
+        state.selectedTile = null;
+        delete state.checked[qid];
+        renderQuizArea();
+      } else if (state.userAnswers[qid][idx]) {
+        state.userAnswers[qid][idx] = "";
+        delete state.checked[qid];
+        renderQuizArea();
+      }
+    });
+
+    slotEl.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        slotEl.click();
+      }
+    });
+  });
+
+  // Action buttons
+  container.querySelectorAll("[data-hint-qid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.hintQid;
+      state.hintsShown[qid] = !state.hintsShown[qid];
+      renderQuizArea();
+    });
+  });
+
+  container.querySelectorAll("[data-clear-qid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.clearQid;
+      delete state.userAnswers[qid];
+      delete state.checked[qid];
+      if (state.selectedTile && state.selectedTile.qid === qid) state.selectedTile = null;
+      renderQuizArea();
+    });
+  });
+
+  container.querySelectorAll("[data-check-qid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.checkQid;
+      evaluateQuestion(byId[qid]);
+      renderQuizArea();
+    });
+  });
+}
+
+function renderQuizArea() {
+  const vDeck = visibleDeck();
+  const container = document.getElementById("quiz-container");
+  const singleNav = document.getElementById("single-nav");
+
+  if (!vDeck.length) {
+    container.innerHTML = `<div class="card"><p class="muted">No questions in this filter. Choose "All" to see the current set.</p></div>`;
+    singleNav.style.display = "none";
+    renderJumpGrid(vDeck);
+    updateStats();
+    return;
+  }
+
+  if (state.currentIdx >= vDeck.length) state.currentIdx = vDeck.length - 1;
+  if (state.currentIdx < 0) state.currentIdx = 0;
+
+  if (state.viewMode === "single") {
+    const id = vDeck[state.currentIdx];
+    container.innerHTML = buildQuestionCardHtml(byId[id], state.currentIdx + 1);
+    singleNav.style.display = "flex";
+    document.getElementById("single-counter").textContent = `Question ${state.currentIdx + 1} of ${vDeck.length}`;
+    document.getElementById("btn-prev").disabled = state.currentIdx === 0;
+    document.getElementById("btn-next").disabled = state.currentIdx === vDeck.length - 1;
+  } else {
+    container.innerHTML = vDeck.map((id, i) => buildQuestionCardHtml(byId[id], i + 1)).join("");
+    singleNav.style.display = "none";
+  }
+
+  bindCardEvents(container);
+  renderJumpGrid(vDeck);
+  updateStats();
+}
+
+function renderResults() {
+  const total = state.deck.length;
+  let checkedCount = 0;
+  let correctCount = 0;
+  const byType = { mcq: { ok: 0, total: 0 }, gap: { ok: 0, total: 0 }, dnd: { ok: 0, total: 0 }, tf: { ok: 0, total: 0 } };
+  const byFocus = {};
+  const missedIds = [];
+
+  state.deck.forEach(id => {
+    const q = byId[id];
+    byType[q.type].total++;
+    if (!byFocus[q.focus]) byFocus[q.focus] = { ok: 0, total: 0 };
+    byFocus[q.focus].total++;
+
+    const chk = state.checked[id];
+    if (chk) {
+      checkedCount++;
+      if (chk.isCorrect) {
+        correctCount++;
+        byType[q.type].ok++;
+        byFocus[q.focus].ok++;
+      } else {
+        missedIds.push(id);
+      }
+    }
+  });
+
+  const pct = total ? Math.round((correctCount / total) * 100) : 0;
+  document.getElementById("res-pct").textContent = pct + "%";
+  document.getElementById("res-fraction").textContent = `${correctCount} / ${total} correct (${checkedCount} checked)`;
+
+  const name = document.getElementById("student-name").value.trim();
+  const sub = document.getElementById("results-subtitle");
+  sub.textContent = (name ? `Learner: ${name} · ` : "") + `Mix ${state.mixCode} · Time: ${document.getElementById("stat-timer").textContent.replace(/^[⏱⏸]\s*/, "")}`;
+
+  let band = "Click 'Check All Answers' in the test tab to grade all items.";
+  if (checkedCount > 0) {
+    if (pct >= 90) band = "Excellent! Strong command of Present Continuous (low B1).";
+    else if (pct >= 80) band = "Great work! Ready for workplace B1 communication.";
+    else if (pct >= 60) band = "Good progress — review the missed rules and try again.";
+    else band = "Keep practicing — revisit the Grammar Guide, then retry missed items.";
+  }
+  document.getElementById("res-band").textContent = band;
+
+  // Retry missed button
+  const retryBtn = document.getElementById("btn-retry-missed");
+  retryBtn.disabled = missedIds.length === 0;
+  retryBtn.textContent = missedIds.length ? `↺ Retry Missed (${missedIds.length})` : "↺ Retry Missed Questions";
+  retryBtn.onclick = () => {
+    if (!missedIds.length) return;
+    buildNewDeck(missedIds, true);
+    state.filterType = "all";
+    updateFilterPillUI();
+    switchTab("quiz");
+  };
+
+  // Bars helper
+  function buildBars(obj, labelMap) {
+    return Object.entries(obj)
+      .filter(([, v]) => v.total > 0)
+      .map(([k, v]) => {
+        const p = Math.round((v.ok / v.total) * 100);
+        const cls = p >= 80 ? "high" : p >= 55 ? "mid" : "low";
+        const label = labelMap ? labelMap[k] : k;
+        return `<div class="bar-row">
+          <div class="bar-head"><span>${escapeHtml(label)}</span><span>${v.ok} / ${v.total} (${p}%)</span></div>
+          <div class="bar-track"><div class="bar-val ${cls}" style="width:${p}%"></div></div>
+        </div>`;
+      }).join("");
+  }
+
+  document.getElementById("bars-by-type").innerHTML = buildBars(byType, TYPE_LABELS);
+  document.getElementById("bars-by-focus").innerHTML = buildBars(byFocus, null);
+
+  // Review table
+  const tbody = document.getElementById("review-tbody");
+  tbody.innerHTML = state.deck.map((id, i) => {
+    const q = byId[id];
+    const chk = state.checked[id];
+    const pill = chk
+      ? `<span class="status-pill ${chk.isCorrect ? "ok" : "err"}">${chk.isCorrect ? "Correct" : "Incorrect"}</span>`
+      : `<span class="status-pill skip">Unchecked</span>`;
+    return `<tr>
+      <td>${i + 1}</td>
+      <td><code>${q.id}</code></td>
+      <td>${TYPE_LABELS[q.type]}</td>
+      <td>${escapeHtml(q.focus)}</td>
+      <td>${pill}</td>
+      <td>${escapeHtml(formatUserAnswer(q))}</td>
+      <td>${chk ? escapeHtml(formatModelAnswer(q)) : "—"}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderAll() {
+  renderQuizArea();
+  if (state.activeTab === "results") renderResults();
+}
+
+function updateFilterPillUI() {
+  document.querySelectorAll(".pill-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === state.filterType);
+  });
+}
+
+/* =========================================================================
+   8. PRINT & EXPORT
+   ========================================================================= */
+function buildPrintHtml(mode) {
+  const name = document.getElementById("student-name").value.trim() || "____________________________";
+  const dateStr = new Date().toLocaleDateString();
+  const titleMap = {
+    report: "Results Report",
+    worksheet: "Student Worksheet (Blank)",
+    key: "Teacher Answer Key"
+  };
+
+  let html = `<div class="print-header">
+    <h1>Present Continuous — Pharmaceutical Industry (Low B1) · ${titleMap[mode]}</h1>
+    <div class="print-meta">Name: ${escapeHtml(name)} &nbsp;|&nbsp; Date: ${dateStr} &nbsp;|&nbsp; Mix: ${state.mixCode} &nbsp;|&nbsp; Items: ${state.deck.length}</div>
+  </div>`;
+
+  if (mode === "report") {
+    let correct = 0;
+    state.deck.forEach(id => { if (state.checked[id] && state.checked[id].isCorrect) correct++; });
+    const pct = state.deck.length ? Math.round((correct / state.deck.length) * 100) : 0;
+    html += `<p style="font-size:12pt;"><strong>Final Score: ${correct} / ${state.deck.length} (${pct}%)</strong></p>`;
+  }
+
+  state.deck.forEach((id, i) => {
+    const q = byId[id];
+    html += `<div class="print-q"><strong>Q${i + 1} (${TYPE_LABELS[q.type]} · ${q.id})</strong> — <em>${escapeHtml(q.focus)}</em><br>`;
+
+    if (q.type === "mcq") {
+      const opts = state.shuffledOptions[id] || q.options;
+      html += `${escapeHtml(q.prompt)}<div class="print-opts">` +
+        opts.map((o, idx) => `${String.fromCharCode(65 + idx)}) ${escapeHtml(o)}`).join(" &nbsp;&nbsp; ") +
+        `</div>`;
+    } else if (q.type === "gap") {
+      let line = escapeHtml(q.template).replace(/\{\{\d+\}\}/g, `<span class="print-line"></span>`);
+      html += `<em>${escapeHtml(q.instruction)}</em><br>${line}`;
+    } else if (q.type === "dnd") {
+      const tiles = state.shuffledTiles[id] || q.tiles;
+      let line = escapeHtml(q.template).replace(/\[\[\d+\]\]/g, `<span class="print-line"></span>`);
+      html += `<em>${escapeHtml(q.instruction)}</em><br>${line}<div class="print-opts">Word bank: [ ${tiles.map(escapeHtml).join(" · ")} ]</div>`;
+    } else if (q.type === "tf") {
+      html += `${escapeHtml(q.statement)}<br>${escapeHtml(q.question)} &nbsp; <strong>☐ True &nbsp; ☐ False</strong>`;
+    }
+
+    if (mode === "report") {
+      const chk = state.checked[id];
+      const status = chk ? (chk.isCorrect ? "✓ Correct" : "✗ Incorrect") : "Unchecked";
+      html += `<div style="margin-top:4px; font-size:9.5pt;"><em>Your answer:</em> ${escapeHtml(formatUserAnswer(q))} &nbsp;|&nbsp; <em>Key:</em> ${escapeHtml(formatModelAnswer(q))} &nbsp;|&nbsp; <strong>${status}</strong></div>`;
+    } else if (mode === "key") {
+      html += `<div style="margin-top:4px; font-size:9.5pt;"><strong>Answer:</strong> ${escapeHtml(formatModelAnswer(q))} — ${escapeHtml(q.explanation)}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  document.getElementById("print-sheet").innerHTML = html;
+  window.print();
+}
+
+function exportCsv() {
+  const name = document.getElementById("student-name").value.trim() || "Anonymous";
+  const rows = [
+    ["Learner", "MixCode", "Position", "RefID", "Type", "Focus", "Status", "UserAnswer", "CorrectAnswer"]
+  ];
+  state.deck.forEach((id, i) => {
+    const q = byId[id];
+    const chk = state.checked[id];
+    const st = chk ? (chk.isCorrect ? "Correct" : "Incorrect") : "Unchecked";
+    rows.push([
+      name, state.mixCode, i + 1, q.id, TYPE_LABELS[q.type], q.focus, st,
+      formatUserAnswer(q), formatModelAnswer(q)
+    ]);
+  });
+  const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `present_continuous_pharma_results_${state.mixCode.replace("#", "")}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* =========================================================================
+   9. INIT & GLOBAL EVENT LISTENERS
+   ========================================================================= */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.getElementById("stat-timer").addEventListener("click", toggleTimer);
+
+document.getElementById("glossary-filter").addEventListener("input", e => {
+  renderGlossary(e.target.value);
+});
+
+document.getElementById("order-mode").addEventListener("change", e => {
+  state.orderMode = e.target.value;
+  buildNewDeck(state.retryMode ? state.deck : null, false);
+});
+
+document.getElementById("view-mode").addEventListener("change", e => {
+  state.viewMode = e.target.value;
+  renderQuizArea();
+});
+
+document.querySelectorAll(".pill-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.filterType = btn.dataset.filter;
+    state.currentIdx = 0;
+    updateFilterPillUI();
+    renderQuizArea();
+  });
+});
+
+document.getElementById("btn-shuffle").addEventListener("click", () => {
+  buildNewDeck(state.retryMode ? state.deck : null, false);
+});
+
+document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+  if (confirm("Reset all answers and generate a fresh Fisher-Yates shuffle of all 40 questions?")) {
+    state.filterType = "all";
+    updateFilterPillUI();
+    buildNewDeck(null, true);
+  }
+});
+
+document.getElementById("btn-check-all").addEventListener("click", () => {
+  state.deck.forEach(id => evaluateQuestion(byId[id]));
+  renderAll();
+});
+
+document.getElementById("btn-finish-bottom").addEventListener("click", () => {
+  state.deck.forEach(id => evaluateQuestion(byId[id]));
+  switchTab("results");
+});
+
+document.getElementById("btn-prev").addEventListener("click", () => {
+  if (state.currentIdx > 0) { state.currentIdx--; renderQuizArea(); }
+});
+document.getElementById("btn-next").addEventListener("click", () => {
+  if (state.currentIdx < visibleDeck().length - 1) { state.currentIdx++; renderQuizArea(); }
+});
+
+document.getElementById("btn-export-csv").addEventListener("click", exportCsv);
+document.getElementById("btn-print-report").addEventListener("click", () => buildPrintHtml("report"));
+document.getElementById("btn-print-worksheet").addEventListener("click", () => buildPrintHtml("worksheet"));
+document.getElementById("btn-print-key").addEventListener("click", () => buildPrintHtml("key"));
+
+// Boot
+renderGlossary();
+buildNewDeck(null, true);
+</script>
+</body>
+</html>
